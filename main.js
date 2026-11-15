@@ -1,7 +1,7 @@
 // main.js
 import { margin, width, height } from './config.js';
 import { createScales, setupAxes } from './scaleHelper.js';
-import { renderChart } from './chartRenderer.js';
+import { renderChart } from './Multichart.js';
 
 // Initialize SVG container
 const svg = d3.select("#chart")
@@ -12,7 +12,7 @@ const svg = d3.select("#chart")
               .attr("transform", `translate(${margin.left},${margin.top})`);
 
 // Load CSV data and render chart
-d3.csv("testjs.csv").then(function(rawData) {
+d3.csv("roaduserbyyear.csv").then(function(rawData) {
     rawData.forEach(d => {
         d["Calendar year"] = +d["Calendar year"];
         d["Sum(Hospitalisations)"] = +d["Sum(Hospitalisations)"];
