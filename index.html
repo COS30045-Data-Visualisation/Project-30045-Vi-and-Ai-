@@ -18,6 +18,14 @@
     <h2 style="font-family: sans-serif; margin: 30px 0 10px;">Hospitalisations and Deaths (2011 – 2021)</h2>
     <div id="hospital-chart"></div>
 
+    <h2 style="font-family: sans-serif; margin: 30px 0 10px;">Hospitalisations by Age Group</h2>
+    <label id="year-filter-label" for="year-filter" style="font-family: sans-serif;"></label>
+    <select id="year-filter" aria-label="Year" style="margin-left: 6px;"></select>
+    <p style="font-family: sans-serif; color: #555; font-size: 13px; margin: 8px 0;">
+        In this bar chart, “All years” sums hospitalisations across 2011–2021 for each age group. Select a year to view that year’s counts.
+    </p>
+    <div id="agegroup-barchart"></div>
+
     <script type="module" src="js/main.js"></script>
 </body>
 </html>

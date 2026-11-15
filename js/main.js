@@ -1,7 +1,8 @@
 // main.js
 import { margin, width, height } from './config.js';
 import { createScales, setupAxes } from './scaleHelper.js';
-import { renderChart } from './Multichart.js';
+import { renderChart } from './Multilinechart.js';
+import { renderAgeGroupBarChart } from './bar-chart.js';
 
 // Initialize SVG container
 const svg = d3.select("#chart")
@@ -85,4 +86,21 @@ d3.csv("data/hospital.csv").then(function(rawData) {
     renderChart(hospitalSvg, groupedData, x, y, yAxisGroup, updateGrid, yGlobalMax, "Count");
 
     console.log("Hospitalisation and death chart loaded:", rawData.length, "years");
+});
+
+// Load age-group data and render a year-filtered bar chart
+d3.csv("data/agegroupbyyears.csv").then(function(rawData) {
+    const ageGroups = rawData.columns.filter(column => column !== "Calendar year");
+    const ageGroupData = rawData.flatMap(row =>
+        ageGroups.map(ageGroup => ({
+            year: +row["Calendar year"],
+            ageGroup,
+            hospitalisations: +row[ageGroup]
+        }))
+    );
+
+    renderAgeGroupBarChart(ageGroupData, ageGroups);
+    console.log("Age-group bar chart loaded:", ageGroupData.length, "observations");
+}).catch(error => {
+    console.error("Error loading age-group data:", error);
 });
