@@ -1,22 +1,28 @@
 
-/* ===== General ===== */
+/* ========================================= */
+/* 1. GENERAL SETTINGS */
+/* ========================================= */
 
 body {
     font-family: 'Lato', sans-serif;
     background-color: #fafafa;
-    color: Black;
+    color: black;
     margin: 0;
     padding: 0;
 }
 
 
-/* ===== Page Header ===== */
+/* ========================================= */
+/* 2. PAGE HEADER */
+/* ========================================= */
 
+/* Main Header Container */
 .page-header {
     text-align: center;
     padding: 30px 30px 20px;
 }
 
+/* Main Page Title */
 .page-title {
     font-size: 30px;
     font-weight: 700;
@@ -24,6 +30,7 @@ body {
     margin-bottom: 14px;
 }
 
+/* Page Subtitle */
 .page-subtitle {
     font-size: 22px;
     font-weight: 600;
@@ -31,12 +38,14 @@ body {
     margin-bottom: 16px;
 }
 
+/* Authors' Names */
 .author-info {
     font-size: 17px;
     font-weight: 400;
     margin-bottom: 8px;
 }
 
+/* Course Information */
 .course-info {
     font-size: 15px;
     color: black;
@@ -44,7 +53,9 @@ body {
 }
 
 
-/* ===== Divider ===== */
+/* ========================================= */
+/* 3. SECTION DIVIDER */
+/* ========================================= */
 
 .header-divider {
     width: 82%;
@@ -54,20 +65,25 @@ body {
 }
 
 
-/* ===== Introduction ===== */
+/* ========================================= */
+/* 4. INTRODUCTION SECTION */
+/* ========================================= */
 
+/* Introduction Container */
 .intro-container {
     width: 82%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
+/* Introduction Heading */
 .intro-heading {
     font-size: 21px;
     font-weight: 700;
     margin-bottom: 18px;
 }
 
+/* Introduction Paragraphs */
 .intro-text {
     font-size: 16px;
     font-weight: 400;
@@ -77,46 +93,87 @@ body {
 }
 
 
-/* ===== About the Data ===== */
+/* ========================================= */
+/* 5. ABOUT THE DATA */
+/* ========================================= */
 
-.intro-container h3 {
+/* Data Information Container */
+.data-info {
+    margin-top: 28px;
+}
+
+/* About the Data Heading */
+.data-info h3 {
     font-size: 17px;
     font-weight: 700;
-    margin-top: 28px;
+    margin-top: 0;
     margin-bottom: 12px;
 }
 
-.intro-container p strong {
-    font-weight: 700;
-}
-
-.intro-container h3 + p,
-.intro-container h3 + p + p {
+/* Data Source and Notes */
+.data-info p {
     font-size: 14px;
     line-height: 1.6;
     margin-bottom: 12px;
 }
 
+/* Bold Text in Data Information */
+.data-info p strong {
+    font-weight: 700;
+}
 
-/* ===== Content Section ===== */
 
+/* ========================================= */
+/* 6. DATA VISUALISATION SECTION */
+/* ========================================= */
+
+/* Main Content Container */
 .content-section {
     width: 82%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
+/* Main Section Heading */
 .section-heading {
     font-size: 23px;
     font-weight: 700;
     margin: 30px 0 20px;
 }
 
+/* Individual Chart Container */
+.chart-section {
+    margin-bottom: 36px;
+}
 
-/* ===== Responsive ===== */
+/* Individual Chart Heading */
+.chart-heading {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
 
+
+/* ========================================= */
+/* 7. FOOTER */
+/* ========================================= */
+
+.page-footer {
+    width: 82%;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    padding: 20px 0;
+}
+
+
+/* ========================================= */
+/* 8. RESPONSIVE DESIGN */
+/* ========================================= */
+
+/* Adjust Layout for Tablets and Mobile Devices */
 @media (max-width: 768px) {
 
+    /* Page Header */
     .page-header {
         padding: 24px 18px;
     }
@@ -129,6 +186,7 @@ body {
         font-size: 19px;
     }
 
+    /* Introduction and Main Content */
     .intro-container,
     .content-section {
         width: 90%;
@@ -136,6 +194,16 @@ body {
 
     .intro-text {
         font-size: 16px;
+    }
+
+    /* Section Divider */
+    .header-divider {
+        width: 90%;
+    }
+
+    /* Footer */
+    .page-footer {
+        width: 90%;
     }
 
 }
