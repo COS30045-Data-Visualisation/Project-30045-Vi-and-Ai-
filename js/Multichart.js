@@ -1,7 +1,7 @@
 // chartRenderer.js
 import { width, height, customColors, tooltip } from './config.js';
 
-export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax) {
+export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax, yAxisLabel = "Total Hospitalisations") {
     const color = d3.scaleOrdinal()
         .domain(data.map(d => d.key))
         .range(customColors);
@@ -32,7 +32,7 @@ export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax)
         .style("font-weight", "bold")
         .style("font-family", "sans-serif")
         .style("fill", "#333")
-        .text("Total Hospitalisations");
+        .text(yAxisLabel);
 
     // 2. Interactive instruction hint above Legend
     svg.append("text")
@@ -80,7 +80,7 @@ export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax)
                    .html(`
                        <div style="margin-bottom: 4px; color: #ffd166;"><strong>${d["Road user"]}</strong></div>
                        <div>📅 Year: <b>${d["Calendar year"]}</b></div>
-                       <div>🏥 Hospitalisations: <b>${d["Sum(Hospitalisations)"].toLocaleString()}</b></div>
+                       <div>🏥 ${d["Metric"] || "Hospitalisations"}: <b>${d["Sum(Hospitalisations)"].toLocaleString()}</b></div>
                    `);
         })
         .on("mousemove", function(event) {
