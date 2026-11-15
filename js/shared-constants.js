@@ -185,8 +185,14 @@ export function attachLineChartInteractions({
     function focusGroup(selectedKey) {
         focusedKey = selectedKey;
 
+        svg.selectAll(".legend")
+            .transition().duration(300)
+            .style("opacity", d => d.key === selectedKey ? 1 : 0.35);
         svg.selectAll(".legend text")
             .style("font-weight", d => d.key === selectedKey ? "bold" : "normal");
+        svg.selectAll(".series")
+            .transition().duration(300)
+            .style("opacity", d => d.key === selectedKey ? 1 : 0.15);
         svg.selectAll(".line").attr("stroke-width", 2.5);
         svg.selectAll(`.${toSafeClass(selectedKey)} .line`).attr("stroke-width", 4);
 
@@ -206,7 +212,13 @@ export function attachLineChartInteractions({
     function resetFocus() {
         focusedKey = null;
 
+        svg.selectAll(".legend")
+            .transition().duration(300)
+            .style("opacity", 1);
         svg.selectAll(".legend text").style("font-weight", "normal");
+        svg.selectAll(".series")
+            .transition().duration(300)
+            .style("opacity", 1);
         svg.selectAll(".line").attr("stroke-width", 2.5);
 
         y.domain([0, yGlobalMax]);
