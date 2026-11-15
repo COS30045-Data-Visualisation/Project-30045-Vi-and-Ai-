@@ -2,8 +2,7 @@ export const AGE_GROUP_BAR_CHART_LABELS = Object.freeze({
     filter: "Filter by year:",
     allYears: "All years",
     xAxis: "Age group",
-    yAxis: "Hospitalisations",
-    focusHint: "Click a bar to focus; click again to reset:"
+    yAxis: "Hospitalisations"
 });
 export const AGE_GROUP_BAR_COLOR = "#004C8C";
 export const AGE_GROUP_BAR_VALUE_COLOR = "#FFFFFF";
@@ -21,9 +20,36 @@ export const tooltip = d3.select("body")
     .style("pointer-events", "none")
     .style("opacity", 0);
 
+export function addAxisLabel(svg, text, x, y, transform) {
+    const label = svg.append("text")
+        .attr("x", x)
+        .attr("y", y)
+        .attr("text-anchor", "middle")
+        .style("font-size", "13px")
+        .style("font-weight", "bold")
+        .style("font-family", "sans-serif")
+        .style("fill", "#333");
+    if (transform) label.attr("transform", transform);
+    return label.text(text);
+}
+
+function positionTooltip(event) {
+    tooltip.style("left", `${event.pageX + 12}px`)
+        .style("top", `${event.pageY - 28}px`);
+}
+
+function attachTooltip(selection, format) {
+    selection
+        .on("mouseover.tooltip", (event, d) => tooltip.style("opacity", 1).html(format(d)))
+        .on("mousemove.tooltip", positionTooltip)
+        .on("mouseout.tooltip", () => tooltip.style("opacity", 0));
+}
+
+export const formatYearLabel = year =>
+    year === "all" ? AGE_GROUP_BAR_CHART_LABELS.allYears : year;
+
 export function formatAgeGroupBarTooltip(bin) {
-    const year = bin.year === "all" ? AGE_GROUP_BAR_CHART_LABELS.allYears : bin.year;
-    return `<strong>${bin.ageGroup}</strong><br/>${year}<br/>Hospitalisations: ${bin.hospitalisations.toLocaleString()}`;
+    return `<strong>${bin.ageGroup}</strong><br/>${formatYearLabel(bin.year)}<br/>Hospitalisations: ${bin.hospitalisations.toLocaleString()}`;
 }
 
 function formatLinePointTooltip(d) {
@@ -53,60 +79,17 @@ export function setupAgeGroupYearFilter({ filter, label, years, onChange }) {
     onChange(filter.property("value") || "all");
 }
 
-export function attachAgeGroupBarChartInteractions({
-    rectangles,
-    valueLabels,
-    y,
-    yAxis,
-    grid,
-    width,
-    height,
-    defaultYMax,
-    focusLabel,
-    selectedYear
-}) {
-    let focusedAgeGroup = null;
-
-    function updateFocus(ageGroup) {
-        focusedAgeGroup = ageGroup;
-        const selectedBar = rectangles.data().find(d => d.ageGroup === ageGroup);
-        const maxValue = selectedBar ? selectedBar.hospitalisations * 1.2 : defaultYMax;
-        y.domain([0, Math.max(1, maxValue)]).nice();
-
-        animateAgeGroupBarChart({
-            rectangles,
-            valueLabels,
-            y,
-            yAxis,
-            grid,
-            width,
-            height,
-            focusedAgeGroup
-        });
-
-        const yearLabel = selectedYear === "all" ? AGE_GROUP_BAR_CHART_LABELS.allYears : selectedYear;
-        focusLabel.text(ageGroup ? `${yearLabel} — Focused: ${ageGroup}` : yearLabel);
-    }
-
+export function attachAgeGroupBarChartHover(rectangles) {
     rectangles
-        .style("cursor", "pointer")
-        .on("mouseover", function(event, bin) {
+        .on("mouseover", function() {
             d3.select(this).transition().duration(150)
                 .attr("stroke", "#000").attr("stroke-width", 3);
-            tooltip.style("opacity", 1).html(formatAgeGroupBarTooltip(bin));
-        })
-        .on("mousemove", function(event) {
-            tooltip.style("left", `${event.pageX + 12}px`)
-                .style("top", `${event.pageY - 28}px`);
         })
         .on("mouseout", function() {
             d3.select(this).transition().duration(150)
                 .attr("stroke", "#fff").attr("stroke-width", 2);
-            tooltip.style("opacity", 0);
-        })
-        .on("click", function(event, bin) {
-            updateFocus(focusedAgeGroup === bin.ageGroup ? null : bin.ageGroup);
         });
+    attachTooltip(rectangles, formatAgeGroupBarTooltip);
 }
 
 export function animateAgeGroupBarChart({
@@ -116,20 +99,22 @@ export function animateAgeGroupBarChart({
     yAxis,
     grid,
     width,
-    height,
-    focusedAgeGroup = null
+    height
 }) {
+    const labelFits = d => height - y(d.hospitalisations) >= 24;
+
     yAxis.transition().duration(500).ease(d3.easeCubicInOut)
         .call(d3.axisLeft(y).ticks(6).tickFormat(d3.format(",")));
     grid.transition().duration(500).ease(d3.easeCubicInOut)
         .call(d3.axisLeft(y).tickSize(-width).tickFormat(""));
     rectangles.transition().duration(500).ease(d3.easeCubicInOut)
-        .style("opacity", d => !focusedAgeGroup || d.ageGroup === focusedAgeGroup ? 1 : 0.25)
+        .style("opacity", 1)
         .attr("y", d => y(d.hospitalisations))
         .attr("height", d => height - y(d.hospitalisations));
     valueLabels.transition().duration(500).ease(d3.easeCubicInOut)
-        .style("opacity", d => !focusedAgeGroup || d.ageGroup === focusedAgeGroup ? 1 : 0)
-        .attr("y", d => y(d.hospitalisations) + 20);
+        .style("opacity", 1)
+        .attr("y", d => Math.max(14, y(d.hospitalisations) + (labelFits(d) ? 20 : -5)))
+        .attr("fill", d => labelFits(d) ? AGE_GROUP_BAR_VALUE_COLOR : "#333");
 }
 
 export function attachLineChartInteractions({
@@ -155,20 +140,16 @@ export function attachLineChartInteractions({
             d3.select(this).attr("stroke-width", focusedKey === d.key ? 4 : 2.5);
         });
 
-    series.selectAll("circle")
+    const points = series.selectAll("circle");
+    points
         .style("cursor", "pointer")
-        .on("mouseover", function(event, d) {
+        .on("mouseover", function() {
             d3.select(this).attr("r", 6.5);
-            tooltip.style("opacity", 1).html(formatLinePointTooltip(d));
-        })
-        .on("mousemove", function(event) {
-            tooltip.style("left", `${event.pageX + 12}px`)
-                .style("top", `${event.pageY - 28}px`);
         })
         .on("mouseout", function() {
             d3.select(this).attr("r", 4);
-            tooltip.style("opacity", 0);
         });
+    attachTooltip(points, formatLinePointTooltip);
 
     function updateSeries() {
         svg.selectAll(".series path.line")
@@ -227,18 +208,9 @@ export function attachLineChartInteractions({
         updateSeries();
     }
 
-    svg.selectAll(".legend")
+    const legend = svg.selectAll(".legend");
+    legend
         .style("cursor", "pointer")
-        .on("mouseover", function(event, d) {
-            tooltip.style("opacity", 1).html(formatLegendTooltip(d.key, focusedKey === d.key));
-        })
-        .on("mousemove", function(event) {
-            tooltip.style("left", `${event.pageX + 12}px`)
-                .style("top", `${event.pageY - 28}px`);
-        })
-        .on("mouseout", function() {
-            tooltip.style("opacity", 0);
-        })
         .on("click", function(event, d) {
             if (focusedKey === d.key) {
                 resetFocus();
@@ -248,4 +220,5 @@ export function attachLineChartInteractions({
                 tooltip.html(formatLegendTooltip(d.key, true));
             }
         });
+    attachTooltip(legend, d => formatLegendTooltip(d.key, focusedKey === d.key));
 }

@@ -4,24 +4,33 @@
     <meta charset="UTF-8">
     <title>Hospitalisations by Road User (2011 - 2021)</title>
     <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        .intro { font-family: sans-serif; margin-bottom: 10px; }
+        .intro h2 { margin-bottom: 4px; }
+        .intro p { margin-top: 0; color: #555; font-size: 13.5px; }
+        .section-title { font-family: sans-serif; margin: 30px 0 10px; }
+        .control { font-family: sans-serif; }
+        .year-filter { margin-left: 6px; }
+        .description { color: #555; font-size: 13px; margin: 8px 0; }
+    </style>
 </head>
 <body>
-    <div style="font-family: sans-serif; margin-bottom: 10px;">
-        <h2 style="margin-bottom: 4px;">Hospitalisations Trend by Road User (2011 – 2021)</h2>
-        <p style="margin-top: 0; color: #555; font-size: 13.5px;">
+    <div class="intro">
+        <h2>Hospitalisations Trend by Road User (2011 – 2021)</h2>
+        <p>
             • <b>Hover</b> over any data point to inspect exact yearly figures. &nbsp;|&nbsp;
             • <b>Click</b> on a legend item on the right to focus and auto-scale the Y-axis for that group.
         </p>
     </div>
     <div id="chart"></div>
 
-    <h2 style="font-family: sans-serif; margin: 30px 0 10px;">Hospitalisations and Deaths (2011 – 2021)</h2>
+    <h2 class="section-title">Hospitalisations and Deaths (2011 – 2021)</h2>
     <div id="hospital-chart"></div>
 
-    <h2 style="font-family: sans-serif; margin: 30px 0 10px;">Hospitalisations by Age Group</h2>
-    <label id="year-filter-label" for="year-filter" style="font-family: sans-serif;"></label>
-    <select id="year-filter" aria-label="Year" style="margin-left: 6px;"></select>
-    <p style="font-family: sans-serif; color: #555; font-size: 13px; margin: 8px 0;">
+    <h2 class="section-title">Hospitalisations by Age Group</h2>
+    <label id="year-filter-label" class="control" for="year-filter"></label>
+    <select id="year-filter" class="year-filter" aria-label="Year"></select>
+    <p class="control description">
         In this bar chart, “All years” sums hospitalisations across 2011–2021 for each age group. Select a year to view that year’s counts.
     </p>
     <div id="agegroup-barchart"></div>

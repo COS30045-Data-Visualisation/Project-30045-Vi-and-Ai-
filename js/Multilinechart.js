@@ -1,5 +1,5 @@
 import { width, height, customColors } from './config.js';
-import { attachLineChartInteractions, LINE_CHART_LEGEND_HINT } from './shared-constants.js';
+import { addAxisLabel, attachLineChartInteractions, LINE_CHART_LEGEND_HINT } from './shared-constants.js';
 
 export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax, yAxisLabel = "Total Hospitalisations") {
     const color = d3.scaleOrdinal()
@@ -11,26 +11,8 @@ export function renderChart(svg, data, x, y, yAxisGroup, updateGrid, yGlobalMax,
         .x(v => x(v["Calendar year"]))
         .y(v => scaleY(v["Sum(Hospitalisations)"]));
 
-    svg.append("text")
-        .attr("x", width / 2)
-        .attr("y", height + 40)
-        .attr("text-anchor", "middle")
-        .style("font-size", "13px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333")
-        .text("Calendar Year");
-
-    svg.append("text")
-        .attr("transform", "rotate(-90)")
-        .attr("x", -height / 2)
-        .attr("y", -52)
-        .attr("text-anchor", "middle")
-        .style("font-size", "13px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333")
-        .text(yAxisLabel);
+    addAxisLabel(svg, "Calendar Year", width / 2, height + 40);
+    addAxisLabel(svg, yAxisLabel, -height / 2, -52, "rotate(-90)");
 
     svg.append("text")
         .attr("x", width + 20)

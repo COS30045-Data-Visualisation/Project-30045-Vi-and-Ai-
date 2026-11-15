@@ -3,8 +3,10 @@ import {
     AGE_GROUP_BAR_CHART_LABELS,
     AGE_GROUP_BAR_COLOR,
     AGE_GROUP_BAR_VALUE_COLOR,
+    addAxisLabel,
     animateAgeGroupBarChart,
-    attachAgeGroupBarChartInteractions,
+    attachAgeGroupBarChartHover,
+    formatYearLabel,
     setupAgeGroupYearFilter
 } from './shared-constants.js';
 
@@ -33,7 +35,7 @@ export function renderAgeGroupBarChart(data, ageGroups) {
         .attr("transform", `translate(0,${height})`);
     const yAxis = chart.append("g");
 
-    const focusLabel = chart.append("text")
+    const yearLabel = chart.append("text")
         .attr("x", width / 2)
         .attr("y", -10)
         .attr("text-anchor", "middle")
@@ -42,35 +44,8 @@ export function renderAgeGroupBarChart(data, ageGroups) {
         .style("font-family", "sans-serif")
         .style("fill", "#333");
 
-    chart.append("text")
-        .attr("x", width / 2)
-        .attr("y", height + 88)
-        .attr("text-anchor", "middle")
-        .style("font-size", "13px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333")
-        .text(AGE_GROUP_BAR_CHART_LABELS.xAxis);
-
-    chart.append("text")
-        .attr("transform", "rotate(-90)")
-        .attr("x", -height / 2)
-        .attr("y", -52)
-        .attr("text-anchor", "middle")
-        .style("font-size", "13px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333")
-        .text(AGE_GROUP_BAR_CHART_LABELS.yAxis);
-
-    chart.append("text")
-        .attr("x", width + 20)
-        .attr("y", -12)
-        .style("font-size", "11.5px")
-        .style("font-style", "italic")
-        .style("font-family", "sans-serif")
-        .style("fill", "#666")
-        .text(AGE_GROUP_BAR_CHART_LABELS.focusHint);
+    addAxisLabel(chart, AGE_GROUP_BAR_CHART_LABELS.xAxis, width / 2, height + 88);
+    addAxisLabel(chart, AGE_GROUP_BAR_CHART_LABELS.yAxis, -height / 2, -52, "rotate(-90)");
 
     const legend = chart.append("g")
         .attr("class", "legend")
@@ -95,16 +70,14 @@ export function renderAgeGroupBarChart(data, ageGroups) {
                 ? d3.sum(data.filter(d => d.ageGroup === ageGroup), d => d.hospitalisations)
                 : data.find(d => d.year === Number(selectedYear) && d.ageGroup === ageGroup).hospitalisations
         }));
-        const defaultYMax = d3.max(values, d => d.hospitalisations) * 1.1;
-        y.domain([0, defaultYMax]).nice();
+        y.domain([0, d3.max(values, d => d.hospitalisations) * 1.1]).nice();
 
         xAxis.call(d3.axisBottom(x))
             .selectAll(".tick text")
             .attr("transform", "rotate(-30)")
             .style("text-anchor", "end");
 
-        const yearLabel = selectedYear === "all" ? AGE_GROUP_BAR_CHART_LABELS.allYears : selectedYear;
-        focusLabel.text(yearLabel);
+        yearLabel.text(formatYearLabel(selectedYear));
 
         const rectangles = bars.selectAll("rect")
             .data(values, d => d.ageGroup)
@@ -136,35 +109,11 @@ export function renderAgeGroupBarChart(data, ageGroups) {
             .style("pointer-events", "none")
             .text(d => d.hospitalisations.toLocaleString());
 
-        animateAgeGroupBarChart({
-            rectangles,
-            valueLabels,
-            y,
-            yAxis,
-            grid,
-            width,
-            height
-        });
-
-        attachAgeGroupBarChartInteractions({
-            rectangles,
-            valueLabels,
-            y,
-            yAxis,
-            grid,
-            width,
-            height,
-            defaultYMax,
-            focusLabel,
-            selectedYear
-        });
+        const chartElements = { rectangles, valueLabels, y, yAxis, grid, width, height };
+        animateAgeGroupBarChart(chartElements);
+        attachAgeGroupBarChartHover(rectangles);
     }
 
-    const years = Array.from(new Set(data.map(d => d.year))).sort((a, b) => a - b);
-    setupAgeGroupYearFilter({
-        filter,
-        label: d3.select("#year-filter-label"),
-        years,
-        onChange: updateBarChart
-    });
+    const years = [...new Set(data.map(d => d.year))].sort((a, b) => a - b);
+    setupAgeGroupYearFilter({ filter, label: d3.select("#year-filter-label"), years, onChange: updateBarChart });
 }
