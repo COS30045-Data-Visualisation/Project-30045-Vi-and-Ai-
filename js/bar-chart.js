@@ -2,6 +2,7 @@ import { margin, width, height } from './config.js';
 import {
     AGE_GROUP_BAR_CHART_LABELS,
     AGE_GROUP_BAR_COLOR,
+    AGE_GROUP_BAR_HIGHLIGHT_COLOR,
     AGE_GROUP_BAR_VALUE_COLOR,
     addAxisLabel,
     animateAgeGroupBarChart,
@@ -50,17 +51,23 @@ export function renderAgeGroupBarChart(data, ageGroups) {
     const legend = chart.append("g")
         .attr("class", "legend")
         .attr("transform", `translate(${width + 20}, 18)`);
-    legend.append("rect")
-        .attr("width", 14)
-        .attr("height", 14)
-        .attr("rx", 3)
-        .attr("fill", AGE_GROUP_BAR_COLOR);
-    legend.append("text")
-        .attr("x", 20)
-        .attr("y", 11)
-        .text("Hospitalisations")
-        .style("font-size", "12.5px")
-        .style("font-family", "sans-serif");
+    [
+        { label: "Age groups", color: AGE_GROUP_BAR_COLOR },
+        { label: "Highest", color: AGE_GROUP_BAR_HIGHLIGHT_COLOR }
+    ].forEach((item, index) => {
+        const entry = legend.append("g").attr("transform", `translate(0, ${index * 22})`);
+        entry.append("rect")
+            .attr("width", 14)
+            .attr("height", 14)
+            .attr("rx", 3)
+            .attr("fill", item.color);
+        entry.append("text")
+            .attr("x", 20)
+            .attr("y", 11)
+            .text(item.label)
+            .style("font-size", "12.5px")
+            .style("font-family", "sans-serif");
+    });
 
     function updateBarChart(selectedYear) {
         const values = ageGroups.map(ageGroup => ({
@@ -70,6 +77,7 @@ export function renderAgeGroupBarChart(data, ageGroups) {
                 ? d3.sum(data.filter(d => d.ageGroup === ageGroup), d => d.hospitalisations)
                 : data.find(d => d.year === Number(selectedYear) && d.ageGroup === ageGroup).hospitalisations
         }));
+        const maxHospitalisations = d3.max(values, d => d.hospitalisations);
         y.domain([0, d3.max(values, d => d.hospitalisations) * 1.1]).nice();
 
         xAxis.call(d3.axisBottom(x))
@@ -89,7 +97,9 @@ export function renderAgeGroupBarChart(data, ageGroups) {
             )
             .attr("x", d => x(d.ageGroup))
             .attr("width", x.bandwidth())
-            .attr("fill", AGE_GROUP_BAR_COLOR)
+            .attr("fill", d => d.hospitalisations === maxHospitalisations
+                ? AGE_GROUP_BAR_HIGHLIGHT_COLOR
+                : AGE_GROUP_BAR_COLOR)
             .attr("stroke", "#fff")
             .attr("stroke-width", 2);
 

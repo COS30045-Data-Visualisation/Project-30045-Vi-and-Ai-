@@ -5,6 +5,7 @@ export const AGE_GROUP_BAR_CHART_LABELS = Object.freeze({
     yAxis: "Hospitalisations"
 });
 export const AGE_GROUP_BAR_COLOR = "#004C8C";
+export const AGE_GROUP_BAR_HIGHLIGHT_COLOR = "#D32F2F";
 export const AGE_GROUP_BAR_VALUE_COLOR = "#FFFFFF";
 export const LINE_CHART_LEGEND_HINT = "💡 Click a category below to focus:";
 
