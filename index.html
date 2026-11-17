@@ -162,8 +162,7 @@
 
 
                 <!-- D3 Chart Container -->
-                <div class="chart-container">
-                </div>
+                <div class="chart-container" id="hospital-chart"></div>
 
 
                 <!-- Chart Insights and Annotations -->
@@ -177,8 +176,7 @@
                         <div class="stat-card">
 
                             <p class="stat-description">
-                                Hospitalised injuries, 2011 to 2021
-                                (an increase of about 16.1%)
+                                Hospitalised injuries, +16.1%
                             </p>
 
                             <p class="stat-value">
@@ -192,16 +190,28 @@
                         <div class="stat-card">
 
                             <p class="stat-description">
-                                Hospitalised injuries in 2020, about
-                                4.8% lower than in 2019
+                                Road fatalities, −13.6%
                             </p>
 
                             <p class="stat-value">
-                                37,966
+                                1,300 → 1,123
                             </p>
 
                         </div>
 
+                        <!-- Statistic 3: Hospitalisations-to-Fatalities Ratio -->
+                        <div class="stat-card">
+
+                            <p class="stat-description">
+                                Hospitalisations vs road fatalities, 2021
+                            </p>
+
+                            <p class="stat-value">
+                                ~35 : 1
+                            </p>
+
+                        </div>
+  
                     </div>
 
 
@@ -210,7 +220,7 @@
 
                         <!-- Annotation Section Heading -->
                         <h4 class="annotation-heading">
-                            Chart Notes
+                            Annotation
                         </h4>
 
 
@@ -222,8 +232,8 @@
                             </h5>
 
                             <p class="annotation-text">
-                                Each point shows the number of hospitalised
-                                road crash injuries recorded in one year.
+                                Each point represents the actual number of hospitalised injuries 
+                                or road fatalities recorded in that year. Hover over a data point to view its exact value.
                             </p>
 
                         </div>
@@ -237,9 +247,8 @@
                             </h5>
 
                             <p class="annotation-text">
-                                Hospitalised injuries increased overall,
-                                with a decline in 2020 before rising again
-                                in 2021.
+                                Hospitalised injuries increased by <b>16.1%</b> between <b>2011</b> and <b>2021</b>, while road fatalities decreased by 
+                                <b>13.6%</b>. The two trends highlight different patterns in fatal and non-fatal road crash outcomes.
                             </p>
 
                         </div>
@@ -253,8 +262,11 @@
                             </h5>
 
                             <p class="annotation-text">
-                                These are raw counts, not adjusted for
-                                population growth over this period.
+                                <b>(1)</b> The index shows relative changes rather than actual counts; hover over the chart for
+                                exact figures. <b>(2)</b> Road fatalities include deaths within <b>30 days</b> of a crash, while
+                                hospitalised injuries exclude patients who die in hospital; the two datasets use
+                                different definitions. <b>(3)</b> These are raw counts and are not adjusted for population
+                                growth.
                             </p>
 
                         </div>
@@ -300,6 +312,13 @@
         <!-- Footer Content Will Be Added Here -->
 
     </footer>
+    
+    <!-- 1. Thư viện D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
 
+
+
+    <!-- 4. File điều khiển chính (chạy cuối cùng) -->
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>
