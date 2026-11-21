@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -211,7 +210,7 @@
                             </p>
 
                         </div>
-  
+
                     </div>
 
 
@@ -232,7 +231,7 @@
                             </h5>
 
                             <p class="annotation-text">
-                                Each point represents the actual number of hospitalised injuries 
+                                Each point represents the actual number of hospitalised injuries
                                 or road fatalities recorded in that year. Hover over a data point to view its exact value.
                             </p>
 
@@ -247,7 +246,7 @@
                             </h5>
 
                             <p class="annotation-text">
-                                Hospitalised injuries increased by <b>16.1%</b> between <b>2011</b> and <b>2021</b>, while road fatalities decreased by 
+                                Hospitalised injuries increased by <b>16.1%</b> between <b>2011</b> and <b>2021</b>, while road fatalities decreased by
                                 <b>13.6%</b>. The two trends highlight different patterns in fatal and non-fatal road crash outcomes.
                             </p>
 
@@ -289,7 +288,25 @@
             <!-- VISUALISATION 3: AGE GROUPS -->
             <!-- ========================================= -->
 
-            <!-- Age Group Visualisation Will Be Added Here -->
+            <section class="chart-section">
+
+                <div class="chart-intro">
+                    <h2 class="chart-heading">
+                        Which age groups are most affected?
+                    </h2>
+                    <p class="chart-subtitle">
+                        Hospitalised road crash injuries by age group, 2011–2021
+                    </p>
+                </div>
+
+                <div class="chart-controls">
+                    <label id="year-filter-label" for="year-filter"></label>
+                    <select id="year-filter"></select>
+                </div>
+
+                <div class="chart-container" id="agegroup-barchart"></div>
+
+            </section>
 
 
             <!-- ========================================= -->
@@ -312,13 +329,13 @@
         <!-- Footer Content Will Be Added Here -->
 
     </footer>
-    
-    <!-- 1. Thư viện D3.js -->
+
+    <!-- D3.js Library -->
     <script src="https://d3js.org/d3.v7.min.js"></script>
 
-
-
-    <!-- 4. File điều khiển chính (chạy cuối cùng) -->
+    <!-- Entry Module (imports shared.js, line-chart.js, bar-chart.js) -->
     <script type="module" src="js/main.js"></script>
+
 </body>
+
 </html>
