@@ -1,164 +1,74 @@
 import {
-    width,
-    height,
-    attachTooltip,
-    createBaseSvg,
-    addAxisLabel,
-    setupGridAndAxes
+    width, height, customColors, attachTooltip,
+    createBaseSvg, addAxisLabel, setupGridAndAxes, addLegendItem
 } from './shared.js';
 
-const LABELS = Object.freeze({
-    filter: "Filter by year:",
-    allYears: "All years",
-    xAxis: "Age group",
-    yAxis: "Hospitalisations"
-});
+/**
+ * Grouped bar chart.
+ * data: [{ category, series, value }]  (category = x group, series = bar in group)
+ * Returns { setFilter(key, value) } where key is "series" or "category" (null value = show all).
+ */
+export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "Value", colors = customColors } = {}) {
+    const svg = createBaseSvg(selector);
 
-const BAR_COLOR = "#004C8C";
-const BAR_HIGHLIGHT_COLOR = "#D32F2F";
-const BAR_VALUE_COLOR = "#FFFFFF";
-
-const formatYearLabel = year => (year === "all" ? LABELS.allYears : year);
-
-function formatBarTooltip(bin) {
-    return `<strong>${bin.ageGroup}</strong><br/>${formatYearLabel(bin.year)}<br/>Hospitalisations: ${bin.hospitalisations.toLocaleString()}`;
-}
-
-function attachBarHover(rectangles) {
-    rectangles
-        .on("mouseover", function () {
-            d3.select(this).transition().duration(150).attr("stroke", "#000").attr("stroke-width", 3);
-        })
-        .on("mouseout", function () {
-            d3.select(this).transition().duration(150).attr("stroke", "#fff").attr("stroke-width", 2);
-        });
-    attachTooltip(rectangles, formatBarTooltip);
-}
-
-function animateBarUpdate({ rectangles, valueLabels, y, yAxisGroup, updateGrid }) {
-    const labelFits = d => height - y(d.hospitalisations) >= 24;
-    const t = d3.transition().duration(500).ease(d3.easeCubicInOut);
-
-    yAxisGroup.transition(t).call(d3.axisLeft(y).ticks(6).tickFormat(d3.format(",")));
-    updateGrid(y, t);
-
-    rectangles.transition(t)
-        .style("opacity", 1)
-        .attr("y", d => y(d.hospitalisations))
-        .attr("height", d => height - y(d.hospitalisations));
-
-    valueLabels.transition(t)
-        .style("opacity", 1)
-        .attr("y", d => Math.max(14, y(d.hospitalisations) + (labelFits(d) ? 20 : -5)))
-        .attr("fill", d => (labelFits(d) ? BAR_VALUE_COLOR : "#333"));
-}
-
-function setupYearFilter({ filter, label, years, onChange }) {
-    label.text(LABELS.filter);
-    filter.selectAll("option")
-        .data(["all", ...years])
-        .join("option")
-        .attr("value", d => d)
-        .text(formatYearLabel);
-
-    filter.on("change", () => onChange(filter.property("value")));
-    onChange(filter.property("value") || "all");
-}
-
-// --- MAIN EXPORTED RENDER FUNCTION ---
-export function renderAgeGroupBarChart(selector, data, ageGroups) {
-    const chart = createBaseSvg(selector, 100, true);
-    const x = d3.scaleBand().domain(ageGroups).range([0, width]).padding(0.18);
+    const x0 = d3.scaleBand().range([0, width]).padding(0.2); // category groups
+    const x1 = d3.scaleBand().padding(0.08);                  // bars inside a group
     const y = d3.scaleLinear().range([height, 0]);
-    const { xAxisGroup, yAxisGroup, updateGrid } = setupGridAndAxes(chart, x, y);
 
-    const bars = chart.append("g").attr("class", "bars");
+    const { xAxis, updateY } = setupGridAndAxes(svg, x0, y);
+    const barLayer = svg.append("g");
 
-    const yearLabel = chart.append("text")
-        .attr("x", width / 2)
-        .attr("y", -10)
-        .attr("text-anchor", "middle")
-        .style("font-size", "14px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333");
+    addAxisLabel(svg, xLabel, width / 2, height + 40);
+    addAxisLabel(svg, yLabel, -height / 2, -55, "rotate(-90)");
 
-    addAxisLabel(chart, LABELS.xAxis, width / 2, height + 88);
-    addAxisLabel(chart, LABELS.yAxis, -height / 2, -52, "rotate(-90)");
-
-    const legend = chart.append("g")
-        .attr("class", "legend")
-        .attr("transform", `translate(${width + 20}, 18)`);
-
-    [
-        { label: "Age groups", color: BAR_COLOR },
-        { label: "Highest", color: BAR_HIGHLIGHT_COLOR }
-    ].forEach((item, index) => {
-        const entry = legend.append("g").attr("transform", `translate(0, ${index * 22})`);
-        entry.append("rect").attr("width", 14).attr("height", 14).attr("rx", 3).attr("fill", item.color);
-        entry.append("text")
-            .attr("x", 20)
-            .attr("y", 11)
-            .text(item.label)
-            .style("font-size", "12.5px")
-            .style("font-family", "sans-serif");
+    // Legend (drawn once; colours stay the same while filtering)
+    const allSeries = [...new Set(data.map(d => d.series))];
+    const color = d3.scaleOrdinal(allSeries, colors);
+    allSeries.forEach((name, i) => {
+        const g = svg.append("g").attr("transform", `translate(${width + 20}, ${i * 22 + 10})`);
+        addLegendItem(g, color(name), name);
     });
 
-    function updateBarChart(selectedYear) {
-        const values = ageGroups.map(ageGroup => ({
-            ageGroup,
-            year: selectedYear,
-            hospitalisations: selectedYear === "all"
-                ? d3.sum(data.filter(d => d.ageGroup === ageGroup), d => d.hospitalisations)
-                : data.find(d => d.year === Number(selectedYear) && d.ageGroup === ageGroup).hospitalisations
-        }));
+    const filters = { series: null, category: null };
+    const xPos = d => x0(d.category) + x1(d.series);
 
-        const maxHospitalisations = d3.max(values, d => d.hospitalisations);
-        y.domain([0, maxHospitalisations * 1.1]).nice();
+    function render() {
+        // Keep only rows that match the filters
+        const shown = data.filter(d =>
+            (!filters.series || d.series === filters.series) &&
+            (!filters.category || d.category === filters.category));
 
-        xAxisGroup.call(d3.axisBottom(x))
-            .selectAll(".tick text")
-            .attr("transform", "rotate(-30)")
-            .style("text-anchor", "end");
+        // Update scales (+10% headroom above the tallest bar)
+        x0.domain([...new Set(shown.map(d => d.category))]);
+        x1.domain([...new Set(shown.map(d => d.series))]).range([0, x0.bandwidth()]);
+        y.domain([0, (d3.max(shown, d => d.value) || 0) * 1.1]).nice();
 
-        yearLabel.text(formatYearLabel(selectedYear));
+        const t = d3.transition().duration(400);
+        xAxis.transition(t).call(d3.axisBottom(x0));
+        updateY(t);
 
-        const rectangles = bars.selectAll("rect")
-            .data(values, d => d.ageGroup)
+        // Bars: new ones start flat and grow, removed ones shrink away
+        barLayer.selectAll("rect")
+            .data(shown, d => `${d.category}-${d.series}`)
             .join(
-                enter => enter.append("rect").attr("y", height).attr("height", 0),
-                update => update
+                enter => {
+                    const rect = enter.append("rect")
+                        .attr("x", xPos).attr("width", x1.bandwidth())
+                        .attr("y", height).attr("height", 0)
+                        .attr("stroke", "#fff").attr("stroke-width", 1.5);
+                    attachTooltip(rect, d => `<strong>${d.category}</strong><br/>${d.series}: <b>${d.value.toLocaleString()}</b>`);
+                    return rect;
+                },
+                update => update,
+                exit => exit.transition(t).attr("y", height).attr("height", 0).remove()
             )
-            .attr("x", d => x(d.ageGroup))
-            .attr("width", x.bandwidth())
-            .attr("fill", d => (d.hospitalisations === maxHospitalisations ? BAR_HIGHLIGHT_COLOR : BAR_COLOR))
-            .attr("stroke", "#fff")
-            .attr("stroke-width", 2);
-
-        const valueLabels = bars.selectAll(".bar-value")
-            .data(values, d => d.ageGroup)
-            .join(
-                enter => enter.append("text").attr("y", height),
-                update => update
-            )
-            .attr("class", "bar-value")
-            .attr("x", d => x(d.ageGroup) + x.bandwidth() / 2)
-            .attr("text-anchor", "middle")
-            .attr("fill", BAR_VALUE_COLOR)
-            .attr("font-size", "12px")
-            .attr("font-weight", "bold")
-            .style("pointer-events", "none")
-            .text(d => d.hospitalisations.toLocaleString());
-
-        animateBarUpdate({ rectangles, valueLabels, y, yAxisGroup, updateGrid });
-        attachBarHover(rectangles);
+            .transition(t)
+            .attr("x", xPos).attr("width", x1.bandwidth())
+            .attr("y", d => y(d.value)).attr("height", d => height - y(d.value))
+            .attr("fill", d => color(d.series));
     }
 
-    const years = [...new Set(data.map(d => d.year))].sort((a, b) => a - b);
-    setupYearFilter({
-        filter: d3.select("#year-filter"),
-        label: d3.select("#year-filter-label"),
-        years,
-        onChange: updateBarChart
-    });
+    render();
+
+    return { setFilter: (key, value) => { filters[key] = value; render(); } };
 }

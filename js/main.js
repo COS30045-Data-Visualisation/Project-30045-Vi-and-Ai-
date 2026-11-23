@@ -1,47 +1,49 @@
+// Loads the CSV files, reshapes the data and draws all charts.
 import { renderLineChart } from './line-chart.js';
-import { renderAgeGroupBarChart } from './bar-chart.js';
+import { renderBarChart } from './bar-chart.js';
+import { createChartFilter } from './filter.js';
 
-// 1. Road-user Line Chart
-d3.csv("data/roaduserbyyear.csv").then(rawData => {
-    rawData.forEach(d => {
-        d["Calendar year"] = +d["Calendar year"];
-        d["Sum(Hospitalisations)"] = +d["Sum(Hospitalisations)"];
-    });
+const COLORS = ['#0F766E', '#2563EB'];
+const STATUS = 'First Nations status'; // CSV column holding the status
 
-    const groups = renderLineChart("#chart", rawData, "Total Hospitalisations", true);
-    console.log("Road-user chart loaded:", groups.length, "groups");
-});
+// Chart 1 (line): one row per year, one column per status -> { series, x, y } points, plus a status filter
+d3.csv('./data/FirstNationsstatusoveryear.csv')
+    .then(rows => {
+        const statuses = rows.columns.filter(c => c !== 'Calendar year');
+        const data = rows.flatMap(r => statuses.map(s => ({ series: s, x: +r['Calendar year'], y: +r[s] })));
+        const lineChart = renderLineChart('#indigenous-barchart', data, { xLabel: 'Calendar year', yLabel: 'Hospitalisations', colors: COLORS });
+        createChartFilter({ containerSelector: '#line-filter', chart: lineChart, data, seriesLabel: 'Status' });
+    })
+    .catch(err => console.error('Failed to render line chart:', err));
 
-// 2. Hospitalisations vs Deaths Line Chart
-d3.csv("data/hospital.csv").then(rawData => {
-    rawData.forEach(d => {
-        d["Calendar year"] = +d["Calendar year"];
-        d["Sum(Hospitalisations)"] = +d["Sum(Hospitalisations)"];
-        d["Death"] = +d["Death"];
-    });
+// Default reshape: one row per status, one column per category -> { category, series, value }
+function wideToLong(rows) {
+    const categories = rows.columns.filter(c => c !== STATUS);
+    return rows.flatMap(r => categories.map(c => ({ category: c, series: r[STATUS], value: +r[c] })));
+}
 
-    const chartData = rawData.flatMap(d => [
-        { ...d, "Road user": "Hospitalisations", Metric: "Hospitalisations" },
-        { ...d, "Sum(Hospitalisations)": d["Death"], "Road user": "Deaths", Metric: "Deaths" }
-    ]);
+// Age groups: rows are per year, so sum all years for each (age group, status)
+function ageGroupData(rows) {
+    const ages = rows.columns.filter(c => c !== 'Calendar year' && c !== STATUS);
+    const statuses = [...new Set(rows.map(r => r[STATUS]))];
+    return ages.flatMap(age => statuses.map(status => ({
+        category: age,
+        series: status,
+        value: d3.sum(rows.filter(r => r[STATUS] === status), r => +r[age])
+    })));
+}
 
-    renderLineChart("#hospital-chart", chartData, "Count");
-    console.log("Hospitalisation and death chart loaded:", rawData.length, "years");
-});
+// Load a CSV, draw a bar chart and add its filter dropdowns
+function drawBarChart({ file, chart, filter, xLabel, toData = wideToLong }) {
+    d3.csv(file)
+        .then(rows => {
+            const data = toData(rows);
+            const barChart = renderBarChart(chart, data, { xLabel, yLabel: 'Hospitalisations', colors: COLORS });
+            createChartFilter({ containerSelector: filter, chart: barChart, data, seriesLabel: 'Status', categoryLabel: xLabel });
+        })
+        .catch(err => console.error(`Failed to render ${chart}:`, err));
+}
 
-// 3. Age-group Bar Chart
-d3.csv("data/agegroupbyyears.csv").then(rawData => {
-    const ageGroups = rawData.columns.filter(column => column !== "Calendar year");
-    const ageGroupData = rawData.flatMap(row =>
-        ageGroups.map(ageGroup => ({
-            year: +row["Calendar year"],
-            ageGroup,
-            hospitalisations: +row[ageGroup]
-        }))
-    );
-
-    renderAgeGroupBarChart("#agegroup-barchart", ageGroupData, ageGroups);
-    console.log("Age-group bar chart loaded:", ageGroupData.length, "observations");
-}).catch(error => {
-    console.error("Error loading age-group data:", error);
-});
+drawBarChart({ file: './data/FirstNationsstatusoverrremoteness.csv', chart: '#indigenous-remoteness-barchart', filter: '#remoteness-filter', xLabel: 'Remoteness' });
+drawBarChart({ file: './data/FirstNationsstatusoverRoadUser.csv', chart: '#indigenous-roaduser-barchart', filter: '#roaduser-filter', xLabel: 'Road user' });
+drawBarChart({ file: './data/FirstNationsstatusoverAgeGroup.csv', chart: '#indigenous-agegroup-barchart', filter: '#agegroup-filter', xLabel: 'Age group', toData: ageGroupData });

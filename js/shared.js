@@ -1,96 +1,73 @@
-export const margin = { top: 30, right: 240, bottom: 50, left: 70 };
-export const width = 1000 - margin.left - margin.right;
+// Shared layout and helpers used by all charts.
+
+const margin = { top: 30, right: 220, bottom: 50, left: 70 }; // right side holds the legend
+export const width = 1000 - margin.left - margin.right;       // inner plot size
 export const height = 550 - margin.top - margin.bottom;
 
-// Saturated palette chosen to meet at least 4.5:1 contrast against white.
 export const customColors = [
     "#2563EB", "#C23B35", "#14804A", "#7C3AED", "#A65300", "#0F766E",
     "#AD3A7C", "#8A6A00", "#526B2D", "#1D6A8A", "#7A4E2D", "#4F46A5"
 ];
 
-// --- SHARED TOOLTIP ---
-export const tooltip = d3.select("body")
-    .append("div")
+// One tooltip shared by every chart.
+export const tooltip = d3.select("body").append("div")
     .style("position", "absolute")
-    .style("background", "rgba(0, 0, 0, 0.85)")
+    .style("background", "rgba(0,0,0,0.85)")
     .style("color", "#fff")
     .style("padding", "8px 12px")
     .style("border-radius", "6px")
     .style("font-size", "13px")
-    .style("font-family", "sans-serif")
-    .style("pointer-events", "none")
+    .style("pointer-events", "none") // don't block hover on the chart
     .style("opacity", 0);
 
-export function attachTooltip(selection, formatHtml) {
-    selection
-        .on("mouseover.tooltip", (event, d) => tooltip.style("opacity", 1).html(formatHtml(d)))
-        .on("mousemove.tooltip", event => {
-            tooltip
-                .style("left", `${event.pageX + 12}px`)
-                .style("top", `${event.pageY - 28}px`);
-        })
-        .on("mouseout.tooltip", () => tooltip.style("opacity", 0));
+// Show a tooltip on hover; fmt(d) returns the tooltip HTML.
+export function attachTooltip(sel, fmt) {
+    sel.on("mouseover", (e, d) => tooltip.style("opacity", 1).html(fmt(d)))
+        .on("mousemove", e => tooltip.style("left", `${e.pageX + 12}px`).style("top", `${e.pageY - 28}px`))
+        .on("mouseout", () => tooltip.style("opacity", 0));
 }
 
-// --- SHARED SVG & AXES HELPERS ---
-export function createBaseSvg(selector, customBottomMargin = margin.bottom, responsive = false) {
-    const svgWidth = width + margin.left + margin.right;
-    const svgHeight = height + margin.top + customBottomMargin;
-    const svg = d3.select(selector).append("svg");
-
-    if (responsive) {
-        svg.attr("viewBox", `0 0 ${svgWidth} ${svgHeight}`)
-           .style("max-width", `${svgWidth}px`)
-           .style("width", "100%");
-    } else {
-        svg.attr("width", svgWidth)
-           .attr("height", svgHeight);
-    }
-
-    return svg.append("g")
+// Replace any old SVG in the container and return the inner <g> to draw in.
+export function createBaseSvg(selector) {
+    d3.select(selector).selectAll("svg").remove();
+    return d3.select(selector).append("svg")
+        .attr("width", width + margin.left + margin.right)
+        .attr("height", height + margin.top + margin.bottom)
+        .append("g")
         .attr("transform", `translate(${margin.left},${margin.top})`);
 }
 
+// Axis label; pass a transform (e.g. "rotate(-90)") for the y axis.
 export function addAxisLabel(svg, text, x, y, transform) {
-    const label = svg.append("text")
-        .attr("x", x)
-        .attr("y", y)
+    svg.append("text")
+        .attr("x", x).attr("y", y).attr("transform", transform)
         .attr("text-anchor", "middle")
-        .style("font-size", "13px")
-        .style("font-weight", "bold")
-        .style("font-family", "sans-serif")
-        .style("fill", "#333");
-    if (transform) label.attr("transform", transform);
-    return label.text(text);
+        .style("font-size", "13px").style("font-weight", "bold")
+        .text(text);
 }
 
-export function setupGridAndAxes(svg, x, y, xTickFormat = null) {
-    const xAxisCall = d3.axisBottom(x);
-    if (xTickFormat) xAxisCall.tickFormat(xTickFormat);
+// One legend entry: colour square + label.
+export function addLegendItem(g, color, label) {
+    g.append("rect").attr("width", 14).attr("height", 14).attr("rx", 3).attr("fill", color);
+    g.append("text").attr("x", 20).attr("y", 11).style("font-size", "12.5px").text(label);
+}
 
-    const xAxisGroup = svg.append("g")
-        .attr("class", "x-axis")
-        .attr("transform", `translate(0, ${height})`)
-        .call(xAxisCall);
+// Draw the axes and grid. Returns xAxis and updateY(t) to redraw the y axis + grid
+// after the y scale changes (pass a transition t to animate).
+export function setupGridAndAxes(svg, x, y, xFmt) {
+    const xAxis = svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(x).tickFormat(xFmt));
 
-    const yAxisGroup = svg.append("g").attr("class", "y-axis");
-    if (y.domain().length === 2 && y.domain()[1] > 0) {
-        yAxisGroup.call(d3.axisLeft(y));
-    }
+    const yAxis = svg.append("g");
+    const grid = svg.append("g").style("stroke-dasharray", "3,3").style("opacity", 0.15);
 
-    const gridGroup = svg.append("g")
-        .attr("class", "grid")
-        .style("stroke-dasharray", "3,3")
-        .style("opacity", 0.15);
-
-    const updateGrid = (scaleY, transition = null) => {
-        const target = transition ? gridGroup.transition(transition) : gridGroup;
-        target.call(d3.axisLeft(scaleY).tickSize(-width).tickFormat(""));
+    const updateY = t => {
+        const run = (g, axis) => (t ? g.transition(t) : g).call(axis);
+        run(yAxis, d3.axisLeft(y).ticks(6).tickFormat(d3.format(",")));
+        run(grid, d3.axisLeft(y).ticks(6).tickSize(-width).tickFormat(""));
     };
+    updateY();
 
-    if (y.domain().length === 2 && y.domain()[1] > 0) {
-        updateGrid(y);
-    }
-
-    return { xAxisGroup, yAxisGroup, gridGroup, updateGrid };
+    return { xAxis, updateY };
 }
