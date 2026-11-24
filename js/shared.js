@@ -4,11 +4,6 @@ const margin = { top: 30, right: 220, bottom: 50, left: 70 }; // right side hold
 export const width = 1000 - margin.left - margin.right;       // inner plot size
 export const height = 550 - margin.top - margin.bottom;
 
-export const customColors = [
-    "#2563EB", "#C23B35", "#14804A", "#7C3AED", "#A65300", "#0F766E",
-    "#AD3A7C", "#8A6A00", "#526B2D", "#1D6A8A", "#7A4E2D", "#4F46A5"
-];
-
 // One tooltip shared by every chart.
 export const tooltip = d3.select("body").append("div")
     .style("position", "absolute")

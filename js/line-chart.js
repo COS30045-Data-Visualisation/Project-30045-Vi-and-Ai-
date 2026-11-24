@@ -1,5 +1,5 @@
 import {
-    width, height, customColors, attachTooltip,
+    width, height, attachTooltip,
     createBaseSvg, addAxisLabel, setupGridAndAxes, addLegendItem
 } from './shared.js';
 
