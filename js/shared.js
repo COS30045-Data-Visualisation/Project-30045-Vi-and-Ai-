@@ -20,29 +20,56 @@ export const tooltip = d3.select("body").append("div")
     .style("pointer-events", "none") // don't block hover on the chart
     .style("opacity", 0);
 
+// Keyboard-focus state shared by all charts (there is only one tooltip).
+let focusedEl = null;     // mark that currently has keyboard/click focus
+let focusedD = null;      // its data
+let dismissed = false;    // true after Esc, until the user hovers or focuses something new
+
 // Show a tooltip on hover AND keyboard focus; fmt(d) returns the tooltip HTML.
 // label(d) returns plain text that screen readers announce when the element is focused.
 export function attachTooltip(sel, fmt, label) {
-    const show = (e, d) => tooltip.style("opacity", 1).html(fmt(d));
+    const show = d => tooltip.style("opacity", 1).html(fmt(d));
     const hide = () => tooltip.style("opacity", 0);
+
+    // No mouse position on focus, so anchor the tooltip next to the element
+    const showAtElement = (el, d) => {
+        show(d);
+        const b = el.getBoundingClientRect();
+        tooltip.style("left", `${b.right + window.scrollX + 8}px`)
+               .style("top", `${b.top + window.scrollY}px`);
+    };
+
+    // True while a mark still has focus and the user has not pressed Esc
+    const hasLiveFocus = () =>
+        focusedEl && focusedEl.isConnected && document.activeElement === focusedEl && !dismissed;
 
     sel.attr("tabindex", 0)
         .attr("role", "img")                              // 1.1.1: expose each mark as an image with a text name
         .attr("aria-label", label ? d => label(d) : null) // read the value when focused
-        .on("mouseover", show)
+        .on("mouseover", (e, d) => { dismissed = false; show(d); })
         .on("mousemove", e => tooltip.style("left", `${e.pageX + 12}px`).style("top", `${e.pageY - 28}px`))
-        .on("mouseout", hide)
-        .on("focus", (e, d) => {
-            show(e, d);
-            const b = e.target.getBoundingClientRect();
-            tooltip.style("left", `${b.right + window.scrollX + 8}px`)
-                   .style("top", `${b.top + window.scrollY}px`);
+        .on("mouseout", () => {
+            // Leaving with the mouse must not hide the tooltip of a mark that is still focused
+            if (hasLiveFocus()) showAtElement(focusedEl, focusedD);
+            else hide();
         })
-        .on("blur", hide);
+        .on("focus", (e, d) => {
+            focusedEl = e.target; focusedD = d; dismissed = false;
+            showAtElement(e.target, d);
+        })
+        .on("blur", (e) => {
+            if (focusedEl === e.target) focusedEl = null;
+            hide();
+        });
 }
 
-// 1.4.13: let users dismiss the tooltip with Esc without moving focus
-document.addEventListener("keydown", e => { if (e.key === "Escape") tooltip.style("opacity", 0); });
+// 1.4.13: Esc hides the tooltip but keeps focus on the mark
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+        dismissed = true;
+        tooltip.style("opacity", 0);
+    }
+});
 
 // Replace any old SVG in the container and return the inner <g> to draw in.
 // Uses a viewBox so the chart scales down on small screens instead of scrolling sideways (1.4.10 Reflow).
