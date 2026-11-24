@@ -3,7 +3,7 @@ import { renderLineChart } from './line-chart.js';
 import { renderBarChart } from './bar-chart.js';
 import { createChartFilter } from './filter.js';
 
-const COLORS = ['#0F766E', '#2563EB'];
+const COLORS = ['#A72511', '#134CC9'];
 const STATUS = 'First Nations status'; // CSV column holding the status
 
 // Chart 1 (line): one row per year, one column per status -> { series, x, y } points, plus a status filter
