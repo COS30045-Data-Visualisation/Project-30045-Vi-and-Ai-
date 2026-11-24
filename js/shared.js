@@ -20,19 +20,40 @@ export const tooltip = d3.select("body").append("div")
     .style("pointer-events", "none") // don't block hover on the chart
     .style("opacity", 0);
 
-// Show a tooltip on hover; fmt(d) returns the tooltip HTML.
-export function attachTooltip(sel, fmt) {
-    sel.on("mouseover", (e, d) => tooltip.style("opacity", 1).html(fmt(d)))
+// Show a tooltip on hover AND keyboard focus; fmt(d) returns the tooltip HTML.
+// label(d) returns plain text that screen readers announce when the element is focused.
+export function attachTooltip(sel, fmt, label) {
+    const show = (e, d) => tooltip.style("opacity", 1).html(fmt(d));
+    const hide = () => tooltip.style("opacity", 0);
+
+    sel.attr("tabindex", 0)
+        .attr("role", "img")                              // 1.1.1: expose each mark as an image with a text name
+        .attr("aria-label", label ? d => label(d) : null) // read the value when focused
+        .on("mouseover", show)
         .on("mousemove", e => tooltip.style("left", `${e.pageX + 12}px`).style("top", `${e.pageY - 28}px`))
-        .on("mouseout", () => tooltip.style("opacity", 0));
+        .on("mouseout", hide)
+        .on("focus", (e, d) => {
+            show(e, d);
+            const b = e.target.getBoundingClientRect();
+            tooltip.style("left", `${b.right + window.scrollX + 8}px`)
+                   .style("top", `${b.top + window.scrollY}px`);
+        })
+        .on("blur", hide);
 }
 
+// 1.4.13: let users dismiss the tooltip with Esc without moving focus
+document.addEventListener("keydown", e => { if (e.key === "Escape") tooltip.style("opacity", 0); });
+
 // Replace any old SVG in the container and return the inner <g> to draw in.
+// Uses a viewBox so the chart scales down on small screens instead of scrolling sideways (1.4.10 Reflow).
 export function createBaseSvg(selector) {
     d3.select(selector).selectAll("svg").remove();
+    const W = width + margin.left + margin.right;
+    const H = height + margin.top + margin.bottom;
     return d3.select(selector).append("svg")
-        .attr("width", width + margin.left + margin.right)
-        .attr("height", height + margin.top + margin.bottom)
+        .attr("viewBox", `0 0 ${W} ${H}`)
+        .attr("preserveAspectRatio", "xMidYMid meet")
+        .style("width", "100%").style("max-width", `${W}px`).style("height", "auto")
         .append("g")
         .attr("transform", `translate(${margin.left},${margin.top})`);
 }

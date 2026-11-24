@@ -54,8 +54,9 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
                     const dots = g.selectAll("circle").data(d => d.values).join("circle")
                         .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 4)
                         .attr("fill", d => color(d.series));
-                    attachTooltip(dots, d =>
-                        `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${d.y.toLocaleString()}</b>`);
+                    attachTooltip(dots,
+                        d => `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${d.y.toLocaleString()}</b>`,
+                        d => `${d.series}, ${xLabel} ${d.x}: ${d.y.toLocaleString()}`);
                     return g;
                 },
                 update => update,

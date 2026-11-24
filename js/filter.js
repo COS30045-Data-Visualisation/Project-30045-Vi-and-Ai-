@@ -23,6 +23,31 @@ export function createChartFilter({ containerSelector, chart, data, seriesLabel,
     const box = container.appendChild(document.createElement('div'));
     box.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 12px';
 
-    addSelect(box, seriesLabel, [...new Set(data.map(d => d.series))].sort(), v => chart.setFilter('series', v));
-    if (categoryLabel) addSelect(box, categoryLabel, [...new Set(data.map(d => d.category))], v => chart.setFilter('category', v));
+    // 4.1.3: visually hidden live region so screen readers hear when the chart changes
+    const live = container.appendChild(document.createElement('div'));
+    live.setAttribute('role', 'status');
+    live.setAttribute('aria-live', 'polite');
+    live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
+
+    // Track the current selection of both dropdowns to build the announcement
+    const state = { series: 'All', category: 'All' };
+    const announce = () => {
+        live.textContent = categoryLabel
+            ? `Showing ${seriesLabel}: ${state.series}, ${categoryLabel}: ${state.category}`
+            : `Showing ${seriesLabel}: ${state.series}`;
+    };
+
+    addSelect(box, seriesLabel, [...new Set(data.map(d => d.series))].sort(), v => {
+        chart.setFilter('series', v);
+        state.series = v || 'All';
+        announce();
+    });
+
+    if (categoryLabel) {
+        addSelect(box, categoryLabel, [...new Set(data.map(d => d.category))], v => {
+            chart.setFilter('category', v);
+            state.category = v || 'All';
+            announce();
+        });
+    }
 }
