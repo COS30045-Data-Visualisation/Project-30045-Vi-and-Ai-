@@ -1,0 +1,439 @@
+/* ==================================================
+   1. GENERAL SETTINGS
+================================================== */
+
+/* Applies the same basic settings to all HTML elements */
+* {
+    margin: 0; /* Removes the default outer spacing of all elements */
+    padding: 0; /* Removes the default inner spacing of all elements */
+    box-sizing: border-box; /* Includes padding and border in the element's total width and height */
+}
+
+/* Sets the default font and colours for the entire webpage */
+body {
+    font-family: 'Lato', sans-serif; /* Uses Arial as the primary font, with Helvetica and sans-serif as fallbacks */
+    background-color: #fafafa; /* Sets a light off-white background for the webpage */
+    color: #111111; /* Sets the default text colour to almost black */
+}
+
+
+/* ==================================================
+   2. SITE HEADER
+================================================== */
+
+/* Styles the main header area at the top of the webpage */
+.site-header {
+    width: 100%; /* Makes the header occupy the full width of the webpage */
+    background-color: #fafafa; /* Sets the header background to match the webpage background */
+    border-bottom: 1px solid #d9d9d9; /* Adds a thin grey line below the header */
+    position: sticky; /* Keeps the header visible when the user scrolls down the page */
+    top: 0; /* Positions the sticky header at the top of the viewport */
+    z-index: 100; /* Places the header above other page content when scrolling */
+}
+
+
+/* Styles the container holding the website brand and navigation menu */
+.header-inner {
+    display: flex; /* Places the brand and navigation in a horizontal row */
+    justify-content: space-between; /* Pushes the brand to the left and navigation to the right */
+    align-items: center; /* Vertically aligns the brand and navigation in the centre */
+    padding: 28px 36px; /* Adds 28px of vertical spacing and 36px of horizontal spacing */
+}
+
+
+/* ==================================================
+   3. WEBSITE BRAND
+================================================== */
+
+/* Groups the logo symbol and website name together */
+.site-brand {
+    display: flex; /* Places the logo and website name next to each other */
+    align-items: center; /* Vertically aligns the logo and website name */
+    gap: 22px; /* Adds 22px of space between the logo and website name */
+}
+
+/* Creates the small circular logo symbol */
+.brand-dot {
+    width: 16px; /* Sets the width of the circular logo to 16px */
+    height: 16px; /* Sets the height of the circular logo to 16px */
+    background-color: #a65338; /* Applies the terracotta colour to the logo */
+    border-radius: 50%; /* Makes the element circular */
+}
+
+/* Styles the website name displayed beside the logo */
+.brand-name {
+    font-size: 23px; /* Sets the text size of the website name */
+    font-weight: 600; /* Makes the website name semi-bold */
+    letter-spacing: 0.5px; /* Adds a small amount of spacing between letters */
+}
+
+
+/* ==================================================
+   4. NAVIGATION
+================================================== */
+
+/* Styles the main navigation container */
+.main-nav {
+    display: flex; /* Arranges all navigation links and separator dots in a horizontal row */
+    align-items: center; /* Vertically aligns the navigation links and separator dots */
+    gap: 16px; /* Adds 16px of space between navigation items */
+}
+
+/* Styles all links inside the main navigation */
+.main-nav a {
+    text-decoration: none; /* Removes the default underline from navigation links */
+    color: #555555; /* Sets the default navigation text colour to grey */
+    font-size: 15px; /* Sets the font size of navigation links */
+    letter-spacing: 0.5px; /* Adds spacing between the letters */
+    padding: 8px 0; /* Adds 8px of vertical spacing and no horizontal spacing */
+}
+
+/* Highlights the navigation link representing the current page */
+.main-nav a.active {
+    color: #111111; /* Changes the active link text colour to almost black */
+    font-weight: 600; /* Makes the active navigation link semi-bold */
+    border-bottom: 4px solid #a65338; /* Adds a terracotta underline to indicate the active page */
+}
+
+/* Creates small circular separators between navigation links */
+.nav-dot {
+    width: 6px; /* Sets the width of each separator dot */
+    height: 6px; /* Sets the height of each separator dot */
+    background-color: #d6d6d6; /* Gives the separator dots a light grey colour */
+    border-radius: 50%; /* Makes each separator dot circular */
+}
+
+
+/* ==================================================
+   5. MAIN CONTENT
+================================================== */
+
+/* Controls the layout and spacing of the main webpage content */
+.main-content {
+    padding: 132px 50px 80px; /* Adds 132px top spacing, 50px horizontal spacing and 80px bottom spacing */
+    max-width: 1440px; /* Limits the maximum width of the main content to 1440px */
+    margin: 0 auto; /* Centres the main content horizontally */
+}
+
+
+/* ==================================================
+   6. SECTION LABEL
+================================================== */
+
+/* Styles the section number and data source labels above the main heading */
+.section-label {
+    display: flex; /* Arranges the section labels and horizontal line in a row */
+    align-items: center; /* Vertically aligns all items in the centre */
+    gap: 15px; /* Adds 15px of space between each item */
+    color: #b84a27; /* Sets the label text colour to light grey */
+    font-size: 17px; /* Sets the font size of the section labels */
+    letter-spacing: 1px; /* Adds spacing between letters for a more editorial appearance */
+    margin-bottom: 32px; /* Adds 32px of space below the section label */
+}
+
+/* Creates a short horizontal line between the two section labels */
+.label-line {
+    width: 82px; /* Sets the horizontal line width to 82px */
+    height: 1px; /* Sets the line thickness to 1px */
+    background-color: #b84a27; /* Gives the horizontal line a grey colour */
+}
+
+
+/* ==================================================
+   7. MAIN TITLE
+================================================== */
+
+/* Styles the main heading in the introduction section */
+.hero-section h1 {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 54px; /* Sets the main heading text size to 54px */
+    font-weight: 600; /* Makes the main heading semi-bold */
+    letter-spacing: 1px; /* Adds spacing between the heading letters */
+    margin-bottom: 32px; /* Adds 32px of space below the main heading */
+}
+
+
+/* ==================================================
+   8. SUBTITLE
+================================================== */
+
+/* Styles the subtitle displayed below the main heading */
+.hero-subtitle {
+    font-size: 23px; /* Sets the subtitle text size to 23px */
+    color: #4a4a4a; /* Applies a muted blue-grey colour to the subtitle */
+    letter-spacing: 0.5px; /* Adds a small amount of spacing between letters */
+    margin-bottom: 36px; /* Adds 36px of space below the subtitle */
+}
+
+
+/* ==================================================
+   9. MAIN QUOTE
+================================================== */
+
+/* Highlights the main statistical statement in the introduction section */
+.hero-quote {
+    border-left: 7px solid #a65338; /* Adds a 7px solid terracotta line to the left of the quote */
+    padding: 20px 22px; /* Adds 20px of vertical spacing and 22px of horizontal spacing inside the quote */
+    font-size: 30px; /* Sets the quote text size to 30px */
+    line-height: 1.15; /* Sets the line height to 1.15 times the font size */
+    max-width: 1160px; /* Limits the maximum width of the quote */
+    margin: 0; /* Removes the default margin of the blockquote element */
+    font-family: "Times New Roman", Times, serif;
+}
+
+
+/* ==================================================
+   10. READING GUIDE
+================================================== */
+
+/* Creates the main container for the reading guide information */
+.reading-guide {
+    width: 100%; /* Allows the guide container to use the available width */
+    max-width: 930px; /* Limits the maximum width of the guide to 930px */
+    margin-top: 60px; /* Adds 60px of space above the reading guide */
+    padding: 25px; /* Adds 25px of inner spacing around the guide content */
+    border: 1px solid #d6d6d6; /* Adds a thin grey border around the container */
+    border-radius: 24px; /* Rounds the corners of the container */
+    background-color: #ffffff; /* Sets the guide container background to white */
+}
+
+
+/* ==================================================
+   11. GUIDE HEADING
+================================================== */
+
+/* Arranges the guide icon and heading horizontally */
+.guide-heading {
+    display: flex; /* Places the icon and heading in a horizontal row */
+    align-items: center; /* Vertically aligns the icon and heading */
+    gap: 12px; /* Adds 12px of space between the icon and heading */
+    margin-bottom: 15px; /* Adds 15px of space below the guide heading */
+}
+
+/* Styles the circular icon beside the guide heading */
+.guide-icon {
+    width: 25px; /* Sets the icon width to 25px */
+    height: 25px; /* Sets the icon height to 25px */
+    border: 1px solid #d6d6d6; /* Adds a thin grey border around the icon */
+    border-radius: 50%; /* Makes the icon container circular */
+    display: flex; /* Uses Flexbox to position the bullet inside the icon */
+    justify-content: center; /* Horizontally centres the bullet */
+    align-items: center; /* Vertically centres the bullet */
+    color: #a65338; /* Sets the bullet colour to terracotta */
+    font-size: 20px; /* Sets the bullet text size to 20px */
+}
+
+/* Styles the heading text inside the reading guide */
+.guide-heading h2 {
+    font-size: 15px; /* Sets the guide heading text size to 15px */
+    font-weight: 600; /* Makes the guide heading semi-bold */
+    letter-spacing: 0.5px; /* Adds a small amount of spacing between letters */
+}
+
+
+/* ==================================================
+   12. GUIDE DESCRIPTION
+================================================== */
+
+/* Styles the explanatory text inside the reading guide */
+.guide-description {
+    color: #555555; /* Sets the description text to a muted brown-grey colour */
+    font-size: 16px; /* Sets the description text size to 16px */
+    line-height: 1.3; /* Sets the line height to 1.3 times the font size for readability */
+    letter-spacing: 0.3px; /* Adds a small amount of spacing between letters */
+}
+
+
+/* ==================================================
+   13. GUIDE DIVIDER
+================================================== */
+
+/* Creates a horizontal divider between the description and colour legend */
+.guide-divider {
+    width: 100%; /* Makes the divider occupy the full available width */
+    height: 1px; /* Sets the divider thickness to 1px */
+    background-color: #eeeeee; /* Gives the divider a very light grey colour */
+    margin: 24px 0; /* Adds 24px of vertical spacing and no horizontal spacing */
+}
+
+
+/* ==================================================
+   14. COLOUR LEGEND
+================================================== */
+
+/* Arranges the colour encoding label and legend items in a horizontal row */
+.colour-legend {
+    display: flex; /* Places the legend elements next to each other */
+    align-items: center; /* Vertically aligns all legend elements */
+    gap: 55px; /* Adds 55px of space between the legend elements */
+}
+
+/* Styles the colour encoding label */
+.legend-title {
+    font-size: 13px; /* Sets the legend title text size to 13px */
+    color: #555555; /* Applies a muted brown-grey colour to the title */
+}
+
+/* Groups each colour indicator with its corresponding text label */
+.legend-item {
+    display: flex; /* Places the colour indicator and text label in a horizontal row */
+    align-items: center; /* Vertically aligns the colour indicator and text */
+    gap: 10px; /* Adds 10px of space between the colour indicator and its label */
+    font-size: 13px; /* Sets the legend item text size to 13px */
+    font-weight: 600; /* Makes the legend item text semi-bold */
+}
+
+/* Defines the size of the colour indicators in the legend */
+.legend-colour {
+    width: 17px; /* Sets the colour indicator width to 17px */
+    height: 17px; /* Sets the colour indicator height to 17px */
+}
+
+/* Applies the terracotta colour to the First Nations legend indicator */
+.first-nations {
+    background-color: #a65338; /* Uses the same terracotta colour as the website branding */
+}
+
+/* Applies the blue-green colour to the Non-Indigenous legend indicator */
+.non-indigenous {
+    background-color: #507875; /* Uses a muted blue-green colour to distinguish this data group */
+}
+
+
+
+/* ==================================================
+   15. SCROLL BUTTON
+================================================== */
+
+/* Controls the position of the scroll button below the reading guide */
+.scroll-container {
+    margin-top: 145px; /* Adds vertical spacing between the reading guide and the scroll button */
+}
+
+/* Styles the link to look like an outlined button */
+.scroll-button {
+    display: inline-flex; /* Places the button text and arrow in a horizontal row */
+    align-items: center; /* Vertically aligns the text and arrow in the centre */
+    gap: 10px; /* Adds space between the button text and arrow */
+    padding: 16px 22px; /* Adds inner spacing around the button content */
+    border: 1.5px solid #a65338; /* Creates a thin terracotta border around the button */
+    border-radius: 40px; /* Rounds the button edges to create a pill-shaped design */
+    color: #a65338; /* Sets the button text colour to terracotta */
+    background-color: #ffffff; /* Sets the button background to white */
+    text-decoration: none; /* Removes the default underline from the link */
+    font-size: 19px; /* Sets the button text size */
+    letter-spacing: 0.5px; /* Adds a small amount of spacing between letters */
+}
+
+/* Styles the downward arrow inside the scroll button */
+.scroll-arrow {
+    font-size: 23px; /* Makes the arrow slightly larger than the button text */
+    line-height: 1; /* Controls the vertical spacing around the arrow */
+}
+
+
+
+/* ==================================================
+   16. AGE DISTRIBUTION SECTION
+================================================== */
+
+/* Creates the main container for the age distribution section */
+.age-section {
+    width: 100vw; /* Makes the section occupy the full viewport width */
+    margin-left: calc(50% - 50vw); /* Aligns the section with the left edge of the viewport */
+    margin-top: 100px; /* Adds space between the scroll button and the new section */
+    padding: 0 50px; /* Adds 20px of horizontal spacing inside the section */
+}
+
+/* Creates a horizontal line at the top of the age section */
+.age-divider {
+    width: 100%; /* Makes the divider span the full width of the section */
+    height: 1px; /* Sets the divider thickness to 1px */
+    background-color: #aaaaaa; /* Applies a light grey colour to the divider */
+}
+
+/* Controls the spacing of the content inside the age section */
+.age-content {
+    padding-top: 150px; /* Adds space between the horizontal divider and the section content */
+}
+
+/* Styles the section number and topic label */
+.age-label {
+    color: #b84a27; /* Sets the label text colour to light grey */
+    font-size: 17px; /* Sets the label text size */
+    letter-spacing: 2px; /* Adds spacing between letters */
+    margin-bottom: 65px; /* Adds space below the section label */
+}
+
+/* Highlights the main finding of the age distribution section */
+.age-quote {
+    max-width: 1350px; /* Limits the maximum width of the main statement */
+    font-family: "Times New Roman", Times, serif; /* Uses a serif font to distinguish the main statement */
+    font-size: 42px; /* Sets the main statement text size */
+    font-weight: 500; /* Gives the statement a medium font weight */
+    line-height: 1.1; /* Controls the vertical spacing between lines */
+    color: #111111; /* Sets the statement text colour to almost black */
+    margin-bottom: 48px; /* Adds space below the main statement */
+}
+
+/* Styles the question introducing the age distribution analysis */
+.age-question {
+    font-size: 23px; /* Sets the question text size */
+    line-height: 1.3; /* Improves readability when the question wraps onto multiple lines */
+    color: #4a4a4a; /* Applies a muted blue-grey colour to the question */
+}
+
+
+/* ==================================================
+   17. RESPONSIVE DESIGN
+================================================== */
+
+/* Adjusts the webpage layout for screens with a width of 768px or smaller */
+@media (max-width: 768px) {
+
+    /* Changes the header layout for smaller screens */
+    .header-inner {
+        flex-direction: column; /* Stacks the website brand and navigation vertically */
+        gap: 20px; /* Adds 20px of space between the brand and navigation */
+        padding: 20px; /* Reduces the header spacing on smaller screens */
+    }
+
+    /* Allows navigation links to move onto multiple lines when necessary */
+    .main-nav {
+        flex-wrap: wrap; /* Moves navigation items to a new line when there is not enough horizontal space */
+        justify-content: center; /* Centres the navigation items horizontally */
+        gap: 12px; /* Reduces the spacing between navigation items */
+    }
+
+    /* Reduces the main content spacing on smaller screens */
+    .main-content {
+        padding: 65px 24px; /* Uses 65px of vertical spacing and 24px of horizontal spacing */
+    }
+
+    /* Reduces the main heading size for smaller screens */
+    .hero-section h1 {
+        font-size: 38px; /* Changes the heading size to 38px */
+    }
+
+    /* Reduces the subtitle size for smaller screens */
+    .hero-subtitle {
+        font-size: 20px; /* Changes the subtitle size to 20px */
+    }
+
+    /* Reduces the quote size for smaller screens */
+    .hero-quote {
+        font-size: 25px; /* Changes the quote size to 25px */
+    }
+
+    /* Allows the section labels to wrap onto multiple lines */
+    .section-label {
+        flex-wrap: wrap; /* Moves label items onto a new line if necessary */
+        font-size: 12px; /* Reduces the section label text size to 12px */
+    }
+
+    /* Allows legend items to wrap onto multiple lines */
+    .colour-legend {
+        flex-wrap: wrap; /* Moves legend items onto a new line when necessary */
+        gap: 20px; /* Reduces the spacing between legend items */
+    }
+}
