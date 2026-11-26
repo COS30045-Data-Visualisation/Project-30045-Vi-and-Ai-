@@ -1,7 +1,7 @@
 // Add a labelled dropdown to `parent`. onChange gets the chosen value, or null for "All".
 function addSelect(parent, label, values, onChange) {
     const wrap = parent.appendChild(document.createElement('label'));
-    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:8px;font-size:14px';
+    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:8px;font-size:20px';
     wrap.textContent = `${label}: `;
 
     const select = wrap.appendChild(document.createElement('select'));
