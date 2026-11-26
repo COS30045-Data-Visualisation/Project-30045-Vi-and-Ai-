@@ -8,8 +8,8 @@ import {
  * data: [{ category, series, value }]  (category = x group, series = bar in group)
  * Returns { setFilter(key, value) } where key is "series" or "category" (null value = show all).
  */
-export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "Value", colors = customColors } = {}) {
-    const svg = createBaseSvg(selector);
+export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "Value", colors = customColors, description } = {}) {
+    const svg = createBaseSvg(selector, description);
 
     const x0 = d3.scaleBand().range([0, width]).padding(0.2); // category groups
     const x1 = d3.scaleBand().padding(0.08);                  // bars inside a group
