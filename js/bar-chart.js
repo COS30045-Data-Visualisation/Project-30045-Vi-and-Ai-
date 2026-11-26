@@ -58,7 +58,7 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
                         .attr("y", height).attr("height", 0)
                         .attr("stroke", "#fff").attr("stroke-width", 1.5);
                     attachTooltip(rect,
-                        d => `<strong>${d.category}</strong><br/>${d.series}: <b>${d.value.toLocaleString()}</b>`,
+                        d => `<strong>${d.category}</strong><br/><strong>${d.series}:</strong> <b>${d.value.toLocaleString()}</b>`,
                         d => `${d.category}, ${d.series}: ${d.value.toLocaleString()}`);
                     return rect;
                 },
