@@ -1,324 +1,69 @@
-
 <!DOCTYPE html>
+<!-- Document type declaration for standards-mode HTML5 rendering. -->
 <html lang="en">
-
 <head>
-    <!-- Basic Page Settings -->
+    <!-- Character encoding to correctly display symbols and punctuation in text. -->
     <meta charset="UTF-8">
+    <!-- Responsive viewport settings for proper scaling on mobile/tablet screens. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Page Description for Search Engines -->
-    <meta name="description" content="An interactive data story exploring hospitalised road injuries in Australia from 2011 to 2021.">
-
-    <!-- Page Title -->
-    <title>Hospitalised Road Injuries in Australia | COS30045</title>
-
-    <!-- Google Fonts: Lato -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- External CSS Stylesheet -->
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Browser tab title describing the dashboard/page content. -->
+    <title>Hospitalised Road Injuries — First Nations Status</title>
 </head>
-
 <body>
-
-    <!-- ========================================= -->
-    <!-- PAGE HEADER -->
-    <!-- ========================================= -->
-
-    <header class="page-header">
-
-        <!-- Main Page Title -->
-        <h1 class="page-title">
-            Hospitalised Road Injuries in Australia:
-            Who Is Affected and Where?
-        </h1>
-
-        <!-- Page Subtitle -->
-        <h2 class="page-subtitle">
-            Patterns and Trends in Hospitalised Road Injuries,
-            2011–2021
-        </h2>
-
-        <!-- Authors' Names -->
-        <p class="author-info">
-            Trần Hồng Vy Ái; Hứa Triều Vĩ
-        </p>
-
-        <!-- Course Information -->
-        <p class="course-info">
-            COS30045 · Data Visualisation
-        </p>
-
-    </header>
-
-
-    <!-- Divider Between Header and Main Content -->
-    <hr class="header-divider">
-
-
-    <!-- ========================================= -->
-    <!-- MAIN CONTENT -->
-    <!-- ========================================= -->
-
-    <main>
-
-
-        <!-- ========================================= -->
-        <!-- SECTION 1: INTRODUCTION -->
-        <!-- ========================================= -->
-
-        <section class="intro-container">
-
-            <!-- Section Heading -->
-            <h2 class="intro-heading">
-                Introduction
-            </h2>
-
-            <!-- Overview of Hospitalised Road Injuries -->
-            <p class="intro-text">
-                In 2021, Australia recorded 39,505 hospitalised
-                road crash injuries, compared with 1,123 road
-                fatalities. This represents approximately 35
-                times as many, highlighting that fatalities
-                alone do not reflect the full impact of road crashes.
-            </p>
-
-            <!-- Overview of the Data and Interactive Features -->
-            <p class="intro-text">
-                This page explores hospitalised road crash injuries
-                in Australia from 2011 to 2021 through four
-                perspectives: yearly trends, road user groups,
-                age groups, and city, regional and remote areas.
-                Use the interactive filters to explore the data
-                and hover over or select the charts to view
-                exact figures.
-            </p>
-
-
-            <!-- About the Data -->
-            <div class="data-info">
-
-                <h3>About the data</h3>
-
-                <!-- Data Sources -->
-                <p>
-                    <strong>Source:</strong>
-                    BITRE (2022, 2023), based on hospitalisation
-                    data from AIHW.
-                </p>
-
-                <!-- Data Definition and Calculation Notes -->
-                <p>
-                    <strong>Note:</strong>
-                    Figures represent absolute counts of hospitalised
-                    road crash injuries, as defined by BITRE.
-                    The ratio was calculated by the authors.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Divider Between Introduction and Visualisations -->
-        <hr class="header-divider">
-
-
-        <!-- ========================================= -->
-        <!-- SECTION 2: DATA VISUALISATIONS -->
-        <!-- ========================================= -->
-
-        <section class="content-section">
-
-            <!-- ========================================= -->
-            <!-- VISUALISATION 1: YEARLY TRENDS -->
-            <!-- ========================================= -->
-
-            <section class="chart-section">
-
-                <!-- Chart Introduction -->
-                <div class="chart-intro">
-
-                    <!-- Chart Heading -->
-                    <h2 class="chart-heading">
-                        How has the number of hospitalised injuries changed?
-                    </h2>
-
-                    <!-- Brief Description -->
-                    <p class="chart-description">
-                        Hospitalised injuries rose from 34,033 in 2011
-                        to 39,505 in 2021, with a dip in 2020.
-                    </p>
-
-                    <!-- Chart Subtitle -->
-                    <p class="chart-subtitle">
-                        Hospitalised road crash injuries in Australia, 2011–2021
-                    </p>
-
-                </div>
-
-
-                <!-- D3 Chart Container -->
-                <div class="chart-container" id="hospital-chart"></div>
-
-
-                <!-- Chart Insights and Annotations -->
-                <div class="chart-details">
-
-
-                    <!-- Key Statistics -->
-                    <div class="chart-statistics">
-
-                        <!-- Statistic 1: Overall Change -->
-                        <div class="stat-card">
-
-                            <p class="stat-description">
-                                Hospitalised injuries, +16.1%
-                            </p>
-
-                            <p class="stat-value">
-                                34,033 → 39,505
-                            </p>
-
-                        </div>
-
-
-                        <!-- Statistic 2: Change in 2020 -->
-                        <div class="stat-card">
-
-                            <p class="stat-description">
-                                Road fatalities, −13.6%
-                            </p>
-
-                            <p class="stat-value">
-                                1,300 → 1,123
-                            </p>
-
-                        </div>
-
-                        <!-- Statistic 3: Hospitalisations-to-Fatalities Ratio -->
-                        <div class="stat-card">
-
-                            <p class="stat-description">
-                                Hospitalisations vs road fatalities, 2021
-                            </p>
-
-                            <p class="stat-value">
-                                ~35 : 1
-                            </p>
-
-                        </div>
-  
-                    </div>
-
-
-                    <!-- Chart Annotations -->
-                    <div class="chart-annotations">
-
-                        <!-- Annotation Section Heading -->
-                        <h4 class="annotation-heading">
-                            Annotation
-                        </h4>
-
-
-                        <!-- Annotation 1: How to Read -->
-                        <div class="annotation-item">
-
-                            <h5 class="annotation-title">
-                                How to read
-                            </h5>
-
-                            <p class="annotation-text">
-                                Each point represents the actual number of hospitalised injuries 
-                                or road fatalities recorded in that year. Hover over a data point to view its exact value.
-                            </p>
-
-                        </div>
-
-
-                        <!-- Annotation 2: Key Finding -->
-                        <div class="annotation-item">
-
-                            <h5 class="annotation-title">
-                                What stands out
-                            </h5>
-
-                            <p class="annotation-text">
-                                Hospitalised injuries increased by <b>16.1%</b> between <b>2011</b> and <b>2021</b>, while road fatalities decreased by 
-                                <b>13.6%</b>. The two trends highlight different patterns in fatal and non-fatal road crash outcomes.
-                            </p>
-
-                        </div>
-
-
-                        <!-- Annotation 3: Data Limitation -->
-                        <div class="annotation-item">
-
-                            <h5 class="annotation-title">
-                                Keep in mind
-                            </h5>
-
-                            <p class="annotation-text">
-                                <b>(1)</b> The index shows relative changes rather than actual counts; hover over the chart for
-                                exact figures. <b>(2)</b> Road fatalities include deaths within <b>30 days</b> of a crash, while
-                                hospitalised injuries exclude patients who die in hospital; the two datasets use
-                                different definitions. <b>(3)</b> These are raw counts and are not adjusted for population
-                                growth.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- ========================================= -->
-            <!-- VISUALISATION 2: ROAD USER GROUPS -->
-            <!-- ========================================= -->
-
-            <!-- Road User Group Visualisation Will Be Added Here -->
-
-
-            <!-- ========================================= -->
-            <!-- VISUALISATION 3: AGE GROUPS -->
-            <!-- ========================================= -->
-
-            <!-- Age Group Visualisation Will Be Added Here -->
-
-
-            <!-- ========================================= -->
-            <!-- VISUALISATION 4: GEOGRAPHIC AREAS -->
-            <!-- ========================================= -->
-
-            <!-- Geographic Distribution Visualisation Will Be Added Here -->
-
-
-        </section>
-
-    </main>
-
-
-    <!-- ========================================= -->
-    <!-- FOOTER -->
-    <!-- ========================================= -->
-    <footer class="page-footer">
-
-        <!-- Footer Content Will Be Added Here -->
-
-    </footer>
-    
-    <!-- 1. Thư viện D3.js -->
+    <!-- Chart 1 section: trend over calendar year (rendered as a line chart by js/main.js). -->
+    <section class="chart-section">
+        <!-- Introductory heading and subtitle providing context for this visualisation. -->
+        <div class="chart-intro">
+            <h2 class="chart-heading">Hospitalisations by First Nations status over year</h2>
+            <p class="chart-subtitle">First Nations people vs Non-Indigenous, 2011–2021</p>
+        </div>
+        <div id="line-filter"></div>
+        <!-- Empty container where D3 inserts the SVG chart for chart 1. -->
+        <div class="chart-container" id="indigenous-barchart"></div>
+    </section>
+
+    <!-- Chart 2 section: comparison by remoteness area (grouped bar chart). -->
+    <section class="chart-section">
+        <!-- Section heading/subtitle describing the remoteness comparison. -->
+        <div class="chart-intro">
+            <h2 class="chart-heading">Hospitalisations by First Nations status and remoteness</h2>
+            <p class="chart-subtitle">Major Cities, Regional, and Remote</p>
+        </div>
+        <!-- Filter controls container for chart 2 (populated by js/Filter.js via main.js). -->
+        <div id="remoteness-filter" class="chart-filter"></div>
+        <!-- Target container for the remoteness grouped bar chart SVG. -->
+        <div class="chart-container" id="indigenous-remoteness-barchart"></div>
+    </section>
+
+    <!-- Chart 3 section: comparison by road user type (grouped bar chart). -->
+    <section class="chart-section">
+        <!-- Section heading/subtitle describing the road user comparison. -->
+        <div class="chart-intro">
+            <h2 class="chart-heading">Hospitalisations by First Nations status and road user</h2>
+            <p class="chart-subtitle">First Nations people vs Non-Indigenous by road user group</p>
+        </div>
+        <!-- Filter controls container for chart 3 (populated by js/Filter.js via main.js). -->
+        <div id="roaduser-filter" class="chart-filter"></div>
+        <!-- Target container for the road user grouped bar chart SVG. -->
+        <div class="chart-container" id="indigenous-roaduser-barchart"></div>
+    </section>
+
+    <!-- Chart 4 section: comparison by age group (aggregated grouped bar chart). -->
+    <section class="chart-section">
+        <!-- Section heading/subtitle describing the age-group comparison. -->
+        <div class="chart-intro">
+            <h2 class="chart-heading">Hospitalisations by First Nations status and age group</h2>
+            <p class="chart-subtitle">First Nations people vs Non-Indigenous by age group</p>
+        </div>
+        <!-- Filter controls container for chart 4 (populated by js/Filter.js via main.js). -->
+        <div id="agegroup-filter" class="chart-filter"></div>
+        <!-- Target container for the age-group grouped bar chart SVG. -->
+        <div class="chart-container" id="indigenous-agegroup-barchart"></div>
+    </section>
+
+    <!-- Load D3.js library (required by shared/chart modules and main.js). -->
     <script src="https://d3js.org/d3.v7.min.js"></script>
-
-
-
-    <!-- 4. File điều khiển chính (chạy cuối cùng) -->
+    <!-- Load the application entry module that fetches CSV data and renders all charts. -->
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
