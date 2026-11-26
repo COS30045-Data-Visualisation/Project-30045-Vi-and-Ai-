@@ -11,7 +11,7 @@ export const tooltip = d3.select("body").append("div")
     .style("color", "#fff")
     .style("padding", "8px 12px")
     .style("border-radius", "6px")
-    .style("font-size", "13px")
+    .style("font-size", "14px")
     .style("pointer-events", "none") // don't block hover on the chart
     .style("opacity", 0);
 
@@ -85,14 +85,14 @@ export function addAxisLabel(svg, text, x, y, transform) {
     svg.append("text")
         .attr("x", x).attr("y", y).attr("transform", transform)
         .attr("text-anchor", "middle")
-        .style("font-size", "13px").style("font-weight", "bold")
+        .style("font-size", "14px").style("font-weight", "bold")
         .text(text);
 }
 
 // One legend entry: colour square + label.
 export function addLegendItem(g, color, label) {
     g.append("rect").attr("width", 14).attr("height", 14).attr("rx", 3).attr("fill", color);
-    g.append("text").attr("x", 20).attr("y", 11).style("font-size", "12.5px").text(label);
+    g.append("text").attr("x", 20).attr("y", 11).style("font-size", "14px").text(label);
 }
 
 // Draw the axes and grid. Returns xAxis and updateY(t) to redraw the y axis + grid
@@ -100,9 +100,10 @@ export function addLegendItem(g, color, label) {
 export function setupGridAndAxes(svg, x, y, xFmt) {
     const xAxis = svg.append("g")
         .attr("transform", `translate(0,${height})`)
+        .style("font-size", "14px")
         .call(d3.axisBottom(x).tickFormat(xFmt));
 
-    const yAxis = svg.append("g");
+    const yAxis = svg.append("g").style("font-size", "14px");
     const grid = svg.append("g").style("stroke-dasharray", "3,3").style("opacity", 0.15);
 
     const updateY = t => {

@@ -5,6 +5,7 @@ function addSelect(parent, label, values, onChange) {
     wrap.textContent = `${label}: `;
 
     const select = wrap.appendChild(document.createElement('select'));
+    select.style.fontSize = '14px';
     select.add(new Option('All', ''));                  // empty value = no filter
     values.forEach(v => select.add(new Option(v, v)));
     select.onchange = () => onChange(select.value || null);
