@@ -104,7 +104,7 @@ export function setupGridAndAxes(svg, x, y, xFmt) {
         .call(d3.axisBottom(x).tickFormat(xFmt));
 
     const yAxis = svg.append("g").style("font-size", "14px");
-    const grid = svg.append("g").style("stroke-dasharray", "3,3").style("opacity", 0.5);
+    const grid = svg.append("g").style("stroke-dasharray", "3,3").style("opacity", 0.25);
 
     const updateY = t => {
         const run = (g, axis) => (t ? g.transition(t) : g).call(axis);

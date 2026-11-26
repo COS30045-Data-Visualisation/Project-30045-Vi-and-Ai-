@@ -23,6 +23,15 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
     const { updateY } = setupGridAndAxes(svg, x, y, d3.format("d")); // "d" = plain years (2020)
     const line = d3.line().x(d => x(d.x)).y(d => y(d.y));            // reads the current y scale
 
+    svg.append("g")
+        .attr("class", "year-breaklines")
+        .selectAll("line")
+        .data([2012, 2017].filter(year => year >= x.domain()[0] && year <= x.domain()[1]))
+        .join("line")
+        .attr("x1", year => x(year)).attr("x2", year => x(year))
+        .attr("y1", 0).attr("y2", height)
+        .attr("stroke", "#ff9100").attr("stroke-dasharray", "7,3").attr("stroke-width", 2);
+
     addAxisLabel(svg, xLabel, width / 2, height + 40);
     addAxisLabel(svg, yLabel, -height / 2, -55, "rotate(-90)");
 
