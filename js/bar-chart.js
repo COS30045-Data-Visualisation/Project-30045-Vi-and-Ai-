@@ -17,6 +17,7 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
 
     const { xAxis, updateY } = setupGridAndAxes(svg, x0, y);
     const barLayer = svg.append("g");
+    const labelLayer = svg.append("g");
 
     addAxisLabel(svg, xLabel, width / 2, height + 40);
     addAxisLabel(svg, yLabel, -height / 2, -55, "rotate(-90)");
@@ -68,6 +69,29 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
             .attr("x", xPos).attr("width", x1.bandwidth())
             .attr("y", d => y(d.value)).attr("height", d => height - y(d.value))
             .attr("fill", d => color(d.series));
+
+        // Write each hospitalisation value above its bar.
+        labelLayer.selectAll("text")
+            .data(shown, d => `${d.category}-${d.series}`)
+            .join(
+                enter => enter.append("text")
+                    .attr("text-anchor", "middle")
+                    .attr("x", d => xPos(d) + x1.bandwidth() / 2)
+                    .attr("y", height)
+                    .attr("opacity", 0)
+                    .attr("aria-hidden", "true")
+                    .style("font-size", "14px")
+                    .style("font-weight", "700")
+                    .style("pointer-events", "none")
+                    .text(d => d3.format(",")(d.value)),
+                update => update,
+                exit => exit.transition(t).attr("y", height).attr("opacity", 0).remove()
+            )
+            .transition(t)
+            .attr("x", d => xPos(d) + x1.bandwidth() / 2)
+            .attr("y", d => y(d.value) - 7)
+            .attr("opacity", 1)
+            .text(d => d3.format(",")(d.value));
     }
 
     render();
