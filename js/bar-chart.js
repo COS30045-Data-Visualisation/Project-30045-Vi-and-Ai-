@@ -38,10 +38,10 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
             (!filters.series || d.series === filters.series) &&
             (!filters.category || d.category === filters.category));
 
-        // Update scales (+10% headroom above the tallest bar)
+        // Update scales
         x0.domain([...new Set(shown.map(d => d.category))]);
         x1.domain([...new Set(shown.map(d => d.series))]).range([0, x0.bandwidth()]);
-        y.domain([0, (d3.max(shown, d => d.value) || 0) * 1.1]).nice();
+        y.domain([0, (d3.max(shown, d => d.value) || 0)]).nice();
 
         const t = d3.transition().duration(400);
         xAxis.transition(t).call(d3.axisBottom(x0));
