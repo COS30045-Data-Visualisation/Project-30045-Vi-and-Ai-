@@ -15,7 +15,7 @@ d3.csv('./data/FirstNationsstatusoveryear.csv')
             xLabel: 'Calendar year',
             yLabel: 'Hospitalisations',
             colors: COLORS,
-            description: 'Line chart comparing annual hospitalisations for First Nations people and non-Indigenous people from 2011 to 2021. Dashed vertical lines mark 2012 and 2017.'
+            description: 'Line chart comparing annual hospitalisations for First Nations people and non-Indigenous people from 2011 to 2021. Dashed vertical lines mark the gaps between 2012 and 2013, and between 2017 and 2018.'
         });
         createChartFilter({ containerSelector: '#line-filter', chart: lineChart, data, seriesLabel: 'Status' });
     })
