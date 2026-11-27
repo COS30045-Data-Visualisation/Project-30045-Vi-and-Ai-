@@ -21,7 +21,11 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
     const color = d3.scaleOrdinal(groups.map(g => g.key), colors);
 
     const { updateY } = setupGridAndAxes(svg, x, y, d3.format("d")); // "d" = plain years (2020)
-    const line = d3.line().defined(d => d !== null).x(d => x(d.x)).y(d => y(d.y));
+    const line = d3.line()
+        .defined(d => d !== null)
+        .curve(d3.curveLinear)
+        .x(d => x(d.x))
+        .y(d => y(d.y));
     const lineValues = values => values.flatMap((point, i) => {
         const previous = values[i - 1];
         const isBreak = previous &&
@@ -63,12 +67,16 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
                 enter => {
                     const g = enter.append("g").attr("class", "series");
                     g.append("path")
-                        .attr("fill", "none").attr("stroke-width", 2.5)
+                        .attr("fill", "none")
+                        .attr("stroke-width", 3.5)
+                        .attr("stroke-linecap", "round")
+                        .attr("stroke-linejoin", "round")
                         .attr("stroke", d => color(d.key))
                         .attr("d", d => line(lineValues(d.values)));
                     const dots = g.selectAll("circle").data(d => d.values).join("circle")
-                        .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 4)
+                        .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 5)
                         .attr("fill", d => color(d.series));
+                    dots.attr("stroke", "#fff").attr("stroke-width", 2);
                     attachTooltip(dots,
                         d => `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${d.y.toLocaleString()}</b>`,
                         d => `${d.series}, ${xLabel} ${d.x}: ${d.y.toLocaleString()}`);
