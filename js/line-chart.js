@@ -7,8 +7,8 @@ import {
  * Multi-series line chart. data: [{ series, x, y }]
  * Returns { setFilter('series', value) } (null value = show all series).
  */
-export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLabel = "Total Hospitalisations", colors = customColors } = {}) {
-    const svg = createBaseSvg(selector);
+export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLabel = "Total Hospitalisations", colors = customColors, description } = {}) {
+    const svg = createBaseSvg(selector, description);
 
     // One entry per series, sorted by x so lines draw left to right
     const groups = Array.from(d3.group(data, d => d.series), ([key, values]) => ({
@@ -22,7 +22,7 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
 
     const { updateY } = setupGridAndAxes(svg, x, y, d3.format("d")); // "d" = plain years (2020)
     const line = d3.line().x(d => x(d.x)).y(d => y(d.y));            // reads the current y scale
-
+    //add a vertical line for 2012 and 2017 (the years of the first and second lockdowns)
     svg.append("g")
         .attr("class", "year-breaklines")
         .selectAll("line")

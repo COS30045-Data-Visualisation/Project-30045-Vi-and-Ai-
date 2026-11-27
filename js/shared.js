@@ -68,11 +68,13 @@ document.addEventListener("keydown", e => {
 
 // Replace any old SVG in the container and return the inner <g> to draw in.
 // Uses a viewBox so the chart scales down on small screens instead of scrolling sideways (1.4.10 Reflow).
-export function createBaseSvg(selector) {
+export function createBaseSvg(selector, description) {
     d3.select(selector).selectAll("svg").remove();
     const W = width + margin.left + margin.right;
     const H = height + margin.top + margin.bottom;
     return d3.select(selector).append("svg")
+        .attr("role", "group")
+        .attr("aria-label", description)
         .attr("viewBox", `0 0 ${W} ${H}`)
         .attr("preserveAspectRatio", "xMidYMid meet")
         .style("width", "100%").style("max-width", `${W}px`).style("height", "auto")

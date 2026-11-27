@@ -11,7 +11,12 @@ d3.csv('./data/FirstNationsstatusoveryear.csv')
     .then(rows => {
         const statuses = rows.columns.filter(c => c !== 'Calendar year');
         const data = rows.flatMap(r => statuses.map(s => ({ series: s, x: +r['Calendar year'], y: +r[s] })));
-        const lineChart = renderLineChart('#indigenous-barchart', data, { xLabel: 'Calendar year', yLabel: 'Hospitalisations', colors: COLORS });
+        const lineChart = renderLineChart('#indigenous-barchart', data, {
+            xLabel: 'Calendar year',
+            yLabel: 'Hospitalisations',
+            colors: COLORS,
+            description: 'Line chart comparing annual hospitalisations for First Nations people and non-Indigenous people from 2011 to 2021. Dashed vertical lines mark 2012 and 2017.'
+        });
         createChartFilter({ containerSelector: '#line-filter', chart: lineChart, data, seriesLabel: 'Status' });
     })
     .catch(err => console.error('Failed to render line chart:', err));
@@ -34,16 +39,35 @@ function ageGroupData(rows) {
 }
 
 // Load a CSV, draw a bar chart and add its filter dropdowns
-function drawBarChart({ file, chart, filter, xLabel, toData = wideToLong }) {
+function drawBarChart({ file, chart, filter, xLabel, description, toData = wideToLong }) {
     d3.csv(file)
         .then(rows => {
             const data = toData(rows);
-            const barChart = renderBarChart(chart, data, { xLabel, yLabel: 'Hospitalisations', colors: COLORS });
+            const barChart = renderBarChart(chart, data, { xLabel, yLabel: 'Hospitalisations', colors: COLORS, description });
             createChartFilter({ containerSelector: filter, chart: barChart, data, seriesLabel: 'Status', categoryLabel: xLabel });
         })
         .catch(err => console.error(`Failed to render ${chart}:`, err));
 }
 
-drawBarChart({ file: './data/FirstNationsstatusoverrremoteness.csv', chart: '#indigenous-remoteness-barchart', filter: '#remoteness-filter', xLabel: 'Remoteness' });
-drawBarChart({ file: './data/FirstNationsstatusoverRoadUser.csv', chart: '#indigenous-roaduser-barchart', filter: '#roaduser-filter', xLabel: 'Road user' });
-drawBarChart({ file: './data/FirstNationsstatusoverAgeGroup.csv', chart: '#indigenous-agegroup-barchart', filter: '#agegroup-filter', xLabel: 'Age group', toData: ageGroupData });
+drawBarChart({
+    file: './data/FirstNationsstatusoverrremoteness.csv',
+    chart: '#indigenous-remoteness-barchart',
+    filter: '#remoteness-filter',
+    xLabel: 'Remoteness',
+    description: 'Grouped bar chart comparing hospitalisations for First Nations people and non-Indigenous people across remoteness areas. Filters can narrow the chart by status or area.'
+});
+drawBarChart({
+    file: './data/FirstNationsstatusoverRoadUser.csv',
+    chart: '#indigenous-roaduser-barchart',
+    filter: '#roaduser-filter',
+    xLabel: 'Road user',
+    description: 'Grouped bar chart comparing hospitalisations for First Nations people and non-Indigenous people across road-user categories. Filters can narrow the chart by status or road-user category.'
+});
+drawBarChart({
+    file: './data/FirstNationsstatusoverAgeGroup.csv',
+    chart: '#indigenous-agegroup-barchart',
+    filter: '#agegroup-filter',
+    xLabel: 'Age group',
+    description: 'Grouped bar chart comparing total hospitalisations summed across years for First Nations people and non-Indigenous people by age group. Filters can narrow the chart by status or age group.',
+    toData: ageGroupData
+});
