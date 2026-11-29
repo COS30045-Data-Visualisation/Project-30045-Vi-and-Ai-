@@ -103,7 +103,7 @@ function renderPopulationPyramid(selector, data) {
 
         const svg = createBaseSvg(selector, dims, {
             description: 'Population pyramid comparing age-group hospitalisation percentages for First Nations people and Non-Indigenous people.',
-            instructions: 'Hover over a bar to see its percentage and hospitalisation count. Use Tab and the arrow keys to explore bars.'
+            instructions: 'Hover over a bar to see its percentage and hospitalisation count. Use Tab, Shift+Tab, or the arrow keys to explore bars.'
         });
 
         const x = d3.scaleLinear().range([0, width]);

@@ -85,7 +85,7 @@ export function renderLineChart(selector, data, {
         const svg = createBaseSvg(selector, dims, {
             description,
             instructions: 'Hover over a point to see its value. With a keyboard, press Tab to reach the chart, ' +
-                'then use the arrow keys to move between points. Press Esc to hide the tooltip.'
+                'then use Tab, Shift+Tab, or the arrow keys to move between points. Press Esc to hide the tooltip.'
         });
 
         const x = d3.scaleLinear().domain(xDomain).range([0, width]);

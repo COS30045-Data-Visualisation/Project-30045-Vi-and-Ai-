@@ -125,7 +125,7 @@ function renderStackedBar(selector, categories, rows) {
 
         const svg = createBaseSvg(selector, dims, {
             description: '100% stacked horizontal bars comparing remoteness percentages for First Nations people and Non-Indigenous people.',
-            instructions: 'Each bar totals 100%. Hover over a segment to see its percentage and hospitalisation count. Use Tab and the arrow keys to explore segments.'
+            instructions: 'Each bar totals 100%. Hover over a segment to see its percentage and hospitalisation count. Use Tab, Shift+Tab, or the arrow keys to explore segments.'
         });
 
         const x = d3.scaleLinear().domain([0, 100]).range([0, width]);

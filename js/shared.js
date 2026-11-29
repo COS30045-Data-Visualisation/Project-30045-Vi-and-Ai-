@@ -93,6 +93,21 @@ function onArrowKey(e) {
     if (next) next.focus();
 }
 
+function onTabKey(e) {
+    const marks = [...e.currentTarget.ownerSVGElement.querySelectorAll('.chart-mark')];
+    const index = marks.indexOf(e.currentTarget);
+    const next = marks[index + (e.shiftKey ? -1 : 1)];
+    if (!next) return;
+
+    e.preventDefault();
+    next.focus();
+}
+
+function onChartKeydown(e) {
+    if (e.key === 'Tab') onTabKey(e);
+    else onArrowKey(e);
+}
+
 // Attach hover, focus, and keyboard navigation handlers to chart marks.
 export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
     const show = d => tooltip.style('opacity', 1).html(fmtHtml(d));
@@ -141,7 +156,7 @@ export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
             hideFocusRing(e.target);
             hide();
         })
-        .on('keydown', onArrowKey);
+        .on('keydown', onChartKeydown);
 }
 
 // Allow Escape to dismiss the tooltip while preserving keyboard focus on the active mark.

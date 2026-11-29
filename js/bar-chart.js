@@ -78,7 +78,7 @@ export function renderBarChart(selector, data, {
         const svg = createBaseSvg(selector, dims, {
             description,
             instructions: 'Hover over a bar to see its value. With a keyboard, press Tab to reach the chart, ' +
-                'then use the arrow keys to move between bars. Press Esc to hide the tooltip.'
+                'then use Tab, Shift+Tab, or the arrow keys to move between bars. Press Esc to hide the tooltip.'
         });
 
         const x0 = d3.scaleBand().range([0, width]).padding(0.2);
