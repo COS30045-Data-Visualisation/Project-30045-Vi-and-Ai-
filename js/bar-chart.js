@@ -72,7 +72,7 @@ export function renderBarChart(selector, data, {
     }
 
     function build() {
-        const dims = getDims(selector, { categories });
+        const dims = getDims(selector, { categories, legendCount: allSeries.length });
         const { width, height, margin } = dims;
 
         const svg = createBaseSvg(selector, dims, {

@@ -20,8 +20,8 @@ export const toSafeId = selector => selector.replace(/[^a-z0-9]/gi, '-');
 // Compute responsive margins, inner chart dimensions, and whether x-axis labels need rotation.
 export function getDims(selector, { categories = [] } = {}) {
     const W = containerWidth(selector);
-    const narrow = W < 600;
-    const margin = { top: 36, right: narrow ? 16 : 30, bottom: 60, left: narrow ? 74 : 84 };
+    const narrow = W < 700;
+    const margin = { top: 36, right: narrow ? 16 : 220, bottom: 60, left: narrow ? 74 : 84 };
     const width = W - margin.left - margin.right;
 
     const maxLen = d3.max(categories, c => String(c).length) || 0;
@@ -133,10 +133,12 @@ export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
             focusedData = d;
             dismissed = false;
             setTabStop(e.target);
+            showFocusRing(e.target);
             showAtElement(e.target, d);
         })
         .on('blur', e => {
             if (focusedEl === e.target) focusedEl = null;
+            hideFocusRing(e.target);
             hide();
         })
         .on('keydown', onArrowKey);

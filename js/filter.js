@@ -37,9 +37,9 @@ export function createChartFilter({
 
     // Announce filtered mark counts and summary updates to assistive technologies.
     const live = container.appendChild(document.createElement('div'));
-    live.className = 'sr-only';
     live.setAttribute('role', 'status');
     live.setAttribute('aria-live', 'polite');
+    live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
 
     const selectedLabels = { series: 'All', category: 'All' };
 
