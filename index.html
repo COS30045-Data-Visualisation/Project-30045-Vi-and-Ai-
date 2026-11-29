@@ -8,58 +8,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Browser tab title describing the dashboard/page content. -->
     <title>Hospitalised Road Injuries — First Nations Status</title>
+    <!-- Shared page and chart accessibility styles. -->
+    <link rel="stylesheet" href="css/stylesinchart.css">
 </head>
 <body>
-    <!-- Chart 1 section: trend over calendar year (rendered as a line chart by js/main.js). -->
+    <!-- Additional supplied datasets: Chart 1 to Chart 7 -->
     <section class="chart-section">
-        <!-- Introductory heading and subtitle providing context for this visualisation. -->
-        <div class="chart-intro">
-            <h2 class="chart-heading">Hospitalisations by First Nations status over year</h2>
-            <p class="chart-subtitle">First Nations people vs Non-Indigenous, 2011–2021</p>
-        </div>
-        <h3 class="chart-heading">First Nations people</h3>
-        <div class="chart-container" id="first-nations-line-chart"></div>
-        <h3 class="chart-heading">Non-Indigenous people</h3>
-        <div class="chart-container" id="non-indigenous-line-chart"></div>
+        <h2 class="chart-heading">Total hospitalisations over calendar year</h2>
+        <div class="chart-container" id="chart1-national-trend"></div>
     </section>
 
-    <!-- Chart 2 section: comparison by remoteness area (grouped bar chart). -->
     <section class="chart-section">
-        <!-- Section heading/subtitle describing the remoteness comparison. -->
-        <div class="chart-intro">
-            <h2 class="chart-heading">Hospitalisations by First Nations status and remoteness</h2>
-            <p class="chart-subtitle">Major Cities, Regional, and Remote</p>
-        </div>
-        <!-- Filter controls container for chart 2 (populated by js/Filter.js via main.js). -->
-        <div id="remoteness-filter" class="chart-filter"></div>
-        <!-- Target container for the remoteness grouped bar chart SVG. -->
-        <div class="chart-container" id="indigenous-remoteness-barchart"></div>
+        <h2 class="chart-heading">Population index by First Nations status</h2>
+        <div class="chart-container" id="chart2-population-index"></div>
     </section>
 
-    <!-- Chart 3 section: comparison by road user type (grouped bar chart). -->
     <section class="chart-section">
-        <!-- Section heading/subtitle describing the road user comparison. -->
-        <div class="chart-intro">
-            <h2 class="chart-heading">Hospitalisations by First Nations status and road user</h2>
-            <p class="chart-subtitle">First Nations people vs Non-Indigenous by road user group</p>
-        </div>
-        <!-- Filter controls container for chart 3 (populated by js/Filter.js via main.js). -->
-        <div id="roaduser-filter" class="chart-filter"></div>
-        <!-- Target container for the road user grouped bar chart SVG. -->
-        <div class="chart-container" id="indigenous-roaduser-barchart"></div>
+        <h2 class="chart-heading">Population pyramid by age group</h2>
+        <div id="chart3-age-distribution-filter" class="chart-filter"></div>
+        <div class="chart-container" id="chart3-age-distribution"></div>
     </section>
 
-    <!-- Chart 4 section: comparison by age group (aggregated grouped bar chart). -->
     <section class="chart-section">
-        <!-- Section heading/subtitle describing the age-group comparison. -->
-        <div class="chart-intro">
-            <h2 class="chart-heading">Hospitalisations by First Nations status and age group</h2>
-            <p class="chart-subtitle">First Nations people vs Non-Indigenous by age group</p>
-        </div>
-        <!-- Filter controls container for chart 4 (populated by js/Filter.js via main.js). -->
-        <div id="agegroup-filter" class="chart-filter"></div>
-        <!-- Target container for the age-group grouped bar chart SVG. -->
-        <div class="chart-container" id="indigenous-agegroup-barchart"></div>
+        <h2 class="chart-heading">Road-user distribution by First Nations status</h2>
+        <div class="chart-container" id="chart4-road-user-distribution"></div>
+    </section>
+
+    <section class="chart-section">
+        <h2 class="chart-heading">100% stacked remoteness by First Nations status</h2>
+        <div id="chart5-remoteness-distribution-filter" class="chart-filter"></div>
+        <div class="chart-container" id="chart5-remoteness-distribution"></div>
+    </section>
+
+    <section class="chart-section">
+        <h2 class="chart-heading">Hospitalisations by counterparty and First Nations status</h2>
+        <div id="chart6-counterparty-filter" class="chart-filter"></div>
+        <div class="chart-container" id="chart6-counterparty"></div>
+    </section>
+
+    <section class="chart-section">
+        <h2 class="chart-heading">Bed days per hospitalisation by age group and First Nations status</h2>
+        <div class="chart-container" id="chart7-bed-days"></div>
     </section>
 
     <!-- Load D3.js library (required by shared/chart modules and main.js). -->
