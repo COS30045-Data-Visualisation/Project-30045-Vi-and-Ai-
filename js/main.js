@@ -3,7 +3,7 @@ import { renderLineChart } from './line-chart.js';
 import { renderBarChart } from './bar-chart.js';
 import { createChartFilter } from './filter.js';
 
-const COLORS = ['#0F766E', '#2563EB'];
+const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous
 const STATUS = 'First Nations status'; // CSV column holding the status
 
 // Chart 1 (line): render one annual trend chart for each status.
