@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Nations Road Safety</title>
+    <link rel="stylesheet" href="css/style_1_updated.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="site-brand">
+                <span class="brand-dot"></span>
+                <span class="brand-name">First Nations Road Safety</span>
+            </div>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#" class="active">Overview</a>
+                <span class="nav-dot"></span>
+                <a href="#age-section">Age</a>
+                <span class="nav-dot"></span>
+                <a href="#">Road user</a>
+                <span class="nav-dot"></span>
+                <a href="#">Remoteness</a>
+                <span class="nav-dot"></span>
+                <a href="#">Over time</a>
+                <span class="nav-dot"></span>
+                <a href="#">Conclusion</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- OVERVIEW -->
+        <section class="hero-section" id="overview">
+            <div class="section-label">
+                <span><b>BITRE &amp; AIHW DATA STORY</b></span>
+            </div>
+
+            <h1>First Nations Road Safety</h1>
+
+            <p class="hero-subtitle">
+                Hospitalised road crash injuries in Australia, 2011–2021
+            </p>
+
+            <blockquote class="hero-quote">
+                “About 5 in every 100 hospitalised road crash injuries involve a
+                First Nations patient.”
+            </blockquote>
+        </section>
+
+        <!-- READING GUIDE -->
+        <section class="reading-guide" aria-labelledby="guide-title">
+            <div class="guide-heading">
+                <span class="guide-icon">•</span>
+                <h2 id="guide-title">HOW TO READ THIS PAGE</h2>
+            </div>
+
+            <p class="guide-description">
+                Charts show the share of each group's hospitalisations,
+                not injury rates. 'Hospitalised' means admitted to hospital
+                (in-hospital deaths excluded).
+            </p>
+
+            <div class="guide-divider"></div>
+
+            <div class="colour-legend">
+                <span class="legend-title"><b>COLOUR ENCODING:</b></span>
+
+                <div class="legend-item">
+                    <span class="legend-colour first-nations"></span>
+                    <span>First Nations</span>
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-colour non-indigenous"></span>
+                    <span>Non-Indigenous</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="scroll-container">
+            <a href="#national-trend" class="scroll-button">
+                <b>Scroll to explore</b>
+                <span class="scroll-arrow">↓</span>
+            </a>
+        </div>
+
+        <!-- NATIONAL TREND: replaces the previous AGE DISTRIBUTION section -->
+        <section class="national-section" id="national-trend">
+            <div class="national-divider"></div>
+
+            <div class="national-content">
+                <div class="national-label"><b>STEP 1 OF 4 · NATIONAL TREND</b></div>
+
+                <h2 class="national-heading">Across Australia</h2>
+
+                <article class="trend-card">
+                    <div class="trend-card-header">
+                        <span class="trend-badge">ALL AUSTRALIA · 2011–2021</span>
+
+                        <h3 class="trend-title">
+                            Hospitalised road crash injuries rose by about 16%
+                            between 2011 and 2021
+                        </h3>
+
+                        <p class="trend-intro">
+                            How did the total number of road crash hospitalisations
+                            in Australia change? Before comparing First Nations and
+                            Non-Indigenous patients, here is the national picture.
+                        </p>
+                    </div>
+
+                    <div class="trend-summary">
+                        <p class="trend-explanation">
+                            Each point is one calendar year. The line shows the
+                            number of hospital admissions (counts, not rates) for
+                            all Australians. Hover over a point, or focus it with
+                            the keyboard, to see the exact figure.
+                        </p>
+
+                        <div class="kpi-card">
+                            <span class="kpi-label">Hospitalisations in 2021</span>
+                            <strong class="kpi-value">39,505</strong>
+                            <span class="kpi-note">up 16.1% from 34,033 in 2011</span>
+                        </div>
+                    </div>
+
+                    <div class="trend-divider"></div>
+
+                    <!-- D3.js chart mount point. Render the chart inside this element. -->
+                    <div
+                        id="national-trend-chart"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Line chart showing annual hospitalised road crash injuries in Australia from 2011 to 2021">
+                    </div>
+
+                    <section class="what-we-see" aria-labelledby="what-we-see-title">
+                        <div class="finding-copy">
+                            <h4 id="what-we-see-title">What we see</h4>
+                            <p>
+                                Hospitalisations rose from 34,033 in 2011 to
+                                39,505 in 2021 and peaked at 39,866 in 2019.
+                                They fell in 2020, then rose again in 2021.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis">
+                            <div class="small-kpi">
+                                <span><b>PEAK YEAR</b></span>
+                                <strong>2019</strong>
+                            </div>
+
+                            <div class="small-kpi">
+                                <span><b>2020 vs 2019</b></span>
+                                <strong>−4.8%</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="limitations">
+                        <p>
+                            <i>What this cannot tell us: these are counts, not rates,
+                            and the data cannot show why the numbers changed.
+                            Victoria changed how admissions are recorded from
+                            July 2012 and NSW from June 2017, so trends across
+                            those years may be affected.</i>
+                        </p>
+                    </div>
+                </article>
+
+                <p class="next-prompt">
+                    Next: how does the picture differ for First Nations and
+                    Non-Indigenous patients? <span aria-hidden="true">↓</span>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

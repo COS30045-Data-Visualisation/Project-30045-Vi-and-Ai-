@@ -1,0 +1,683 @@
+/* ==================================================
+   1. GENERAL SETTINGS
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: #faf8f5;
+    color: #25282d;
+}
+
+
+/* ==================================================
+   2. SITE HEADER
+================================================== */
+
+.site-header {
+    width: 100%;
+    background-color: #faf9f7;
+    border-bottom: 1px solid #cfcfcf;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    padding: 18px 28px;
+}
+
+
+/* ==================================================
+   3. WEBSITE BRAND
+================================================== */
+
+.site-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+.brand-dot {
+    width: 13px;
+    height: 13px;
+    background-color: #a65338;
+    border-radius: 50%;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+
+/* ==================================================
+   4. NAVIGATION
+================================================== */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #52606a;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    padding: 8px 0;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #a65338;
+}
+
+.main-nav a.active {
+    font-weight: 600;
+}
+
+.nav-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #d6d6d6;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+/* ==================================================
+   5. MAIN CONTENT
+================================================== */
+
+.main-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 92px 42px 70px;
+}
+
+
+/* ==================================================
+   6. OVERVIEW / HERO
+================================================== */
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #b84a39;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.hero-section h1 {
+    font-family: 'Lato', sans-serif;
+    font-size: clamp(38px, 5vw, 54px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1.12;
+    margin-bottom: 30px;
+}
+
+.hero-subtitle {
+    font-size: 22px;
+    color: #66727c;
+    letter-spacing: 0.5px;
+    margin-bottom: 30px;
+}
+
+.hero-quote {
+    border-left: 6px solid #b84a39;
+    padding: 16px 20px;
+    font-size: 30px;
+    line-height: 1.18;
+    max-width: 1160px;
+    margin: 0;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+}
+
+
+/* ==================================================
+   7. READING GUIDE
+================================================== */
+
+.reading-guide {
+    width: 100%;
+    max-width: 770px;
+    margin-top: 48px;
+    padding: 22px 24px 25px;
+    border: 1px solid #d8d8d8;
+    border-radius: 20px;
+    background-color: #ffffff;
+}
+
+.guide-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.guide-icon {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #d6d6d6;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #a65338;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.guide-heading h2 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.guide-description {
+    color: #42566a;
+    font-size: 15px;
+    line-height: 1.25;
+    letter-spacing: 0.25px;
+}
+
+.guide-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #eeeeee;
+    margin: 20px 0;
+}
+
+.colour-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 42px;
+}
+
+.legend-title {
+    font-size: 11px;
+    color: #42566a;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.legend-colour {
+    width: 16px;
+    height: 16px;
+}
+
+.first-nations {
+    background-color: #a65338;
+}
+
+.non-indigenous {
+    background-color: #507875;
+}
+
+
+/* ==================================================
+   8. SCROLL BUTTON
+================================================== */
+
+.scroll-container {
+    margin-top: 96px;
+}
+
+.scroll-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 15px;
+    border: 1.3px solid #a65338;
+    border-radius: 40px;
+    color: #a65338;
+    background-color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-button:hover {
+    background-color: #a65338;
+    color: #ffffff;
+}
+
+.scroll-arrow {
+    font-size: 19px;
+    line-height: 1;
+}
+
+
+/* ==================================================
+   9. NATIONAL TREND SECTION
+================================================== */
+
+.national-section {
+    width: 100%;
+    margin-top: 68px;
+    scroll-margin-top: 95px;
+}
+
+.national-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #bdbdbd;
+}
+
+.national-content {
+    padding-top: 84px;
+}
+
+.national-label {
+    color: #b84a27;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.national-heading {
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 22px;
+}
+
+.trend-card {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #d7d7d7;
+    border-radius: 21px;
+    padding: 38px 24px 28px;
+}
+
+.trend-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background-color: #f7ede1;
+    color: #d9822b;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.trend-title {
+    max-width: 1000px;
+    color: #25282d;
+    font-size: 29px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-bottom: 26px;
+}
+
+.trend-intro,
+.trend-explanation,
+.finding-copy p,
+.limitations p {
+    color: #344b61;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: 0.25px;
+}
+
+.trend-intro {
+    max-width: 1000px;
+}
+
+.trend-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 288px;
+    align-items: center;
+    gap: 35px;
+    margin-top: 13px;
+}
+
+.trend-explanation {
+    max-width: 820px;
+}
+
+.kpi-card {
+    min-height: 130px;
+    padding: 13px 16px;
+    border: 1px solid #d8d8d8;
+    border-radius: 20px;
+    background-color: #faf8f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.kpi-label {
+    color: #344b61;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.kpi-value {
+    color: #ad503b;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.kpi-note {
+    color: #344b61;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+}
+
+.trend-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #bdbdbd;
+    margin: 20px 0 24px;
+}
+
+
+/* ==================================================
+   10. D3 CHART CONTAINER
+================================================== */
+
+.chart-container {
+    width: 100%;
+    min-height: 390px;
+    position: relative;
+    overflow: visible;
+}
+
+/* D3-generated SVG should scale with the chart container. */
+.chart-container svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+
+/* ==================================================
+   11. WHAT WE SEE / FINDINGS
+================================================== */
+
+.what-we-see {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    margin: 28px 4% 0;
+    padding: 24px 28px;
+    border: 1px solid #d8d8d8;
+    border-radius: 21px;
+    background-color: #faf8f5;
+}
+
+.finding-copy h4 {
+    color: #25282d;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.finding-copy p {
+    max-width: 650px;
+}
+
+.finding-kpis {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.small-kpi {
+    width: 132px;
+    min-height: 88px;
+    padding: 12px 10px;
+    border: 1px solid #d8d8d8;
+    border-radius: 20px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.small-kpi span {
+    color: #25282d;
+    font-size: 11px;
+    letter-spacing: 0.2px;
+}
+
+.small-kpi strong {
+    color: #ad503b;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.limitations {
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid #bdbdbd;
+}
+
+.next-prompt {
+    margin: 76px 24px 0;
+    color: #b84a27;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   12. RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 900px) {
+    .header-inner {
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 22px;
+    }
+
+    .main-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .main-content {
+        padding: 65px 28px 55px;
+    }
+
+    .trend-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        max-width: 320px;
+        width: 100%;
+        justify-self: end;
+    }
+
+    .what-we-see {
+        grid-template-columns: 1fr;
+        margin-left: 2%;
+        margin-right: 2%;
+    }
+
+    .finding-kpis {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        align-items: flex-start;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .main-nav {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .nav-dot {
+        width: 4px;
+        height: 4px;
+    }
+
+    .main-content {
+        padding: 48px 18px 45px;
+    }
+
+    .section-label,
+    .national-label {
+        font-size: 12px;
+    }
+
+    .hero-section h1 {
+        font-size: 37px;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        line-height: 1.35;
+    }
+
+    .hero-quote {
+        font-size: 22px;
+        padding: 12px 15px;
+    }
+
+    .reading-guide {
+        margin-top: 36px;
+        padding: 19px;
+    }
+
+    .colour-legend {
+        gap: 16px 22px;
+    }
+
+    .legend-title {
+        width: 100%;
+    }
+
+    .scroll-container {
+        margin-top: 65px;
+    }
+
+    .national-section {
+        margin-top: 55px;
+    }
+
+    .national-content {
+        padding-top: 55px;
+    }
+
+    .national-heading {
+        font-size: 36px;
+    }
+
+    .trend-card {
+        padding: 24px 16px 20px;
+        border-radius: 17px;
+    }
+
+    .trend-title {
+        font-size: 23px;
+    }
+
+    .trend-intro,
+    .trend-explanation,
+    .finding-copy p,
+    .limitations p {
+        font-size: 14px;
+    }
+
+    .trend-summary {
+        gap: 18px;
+    }
+
+    .kpi-card {
+        justify-self: stretch;
+        max-width: none;
+    }
+
+    .chart-container {
+        min-height: 280px;
+        overflow-x: auto;
+    }
+
+    .what-we-see {
+        margin: 20px 0 0;
+        padding: 20px 17px;
+    }
+
+    .finding-copy h4 {
+        font-size: 21px;
+    }
+
+    .finding-kpis {
+        gap: 10px;
+    }
+
+    .small-kpi {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+    }
+
+    .next-prompt {
+        margin: 55px 5px 0;
+        font-size: 19px;
+    }
+}
