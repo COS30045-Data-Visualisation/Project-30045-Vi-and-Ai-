@@ -3,29 +3,47 @@ import { renderLineChart } from './line-chart.js';
 import { renderBarChart } from './bar-chart.js';
 import { createChartFilter } from './filter.js';
 
-const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous
+const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous (both about 5:1 on white)
 const STATUS = 'First Nations status'; // CSV column holding the status
+
+// If a CSV fails to load, tell the user instead of leaving an empty gap (and announce it).
+function showError(selector, what) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.textContent = '';
+    const p = document.createElement('p');
+    p.setAttribute('role', 'alert');
+    p.textContent = `Sorry, the ${what} could not be loaded.`;
+    el.appendChild(p);
+}
 
 // Chart 1 (line): render one annual trend chart for each status.
 d3.csv('./data/FirstNationsstatusoveryear.csv')
     .then(rows => {
         const statuses = rows.columns.filter(c => c !== 'Calendar year');
         const data = rows.flatMap(r => statuses.map(s => ({ series: s, x: +r['Calendar year'], y: +r[s] })));
+        const [firstYear, lastYear] = d3.extent(data, d => d.x);
         const chartTargets = [
-            { selector: '#first-nations-line-chart', status: 'First Nations people', color: COLORS[0] },
-            { selector: '#non-indigenous-line-chart', status: 'Non-Indigenous', color: COLORS[1] }
+            { selector: '#first-nations-line-chart', status: 'First Nations people', color: COLORS[0], symbolIndex: 0 },
+            { selector: '#non-indigenous-line-chart', status: 'Non-Indigenous', color: COLORS[1], symbolIndex: 1 }
         ];
 
-        chartTargets.forEach(({ selector, status, color }) => {
+        chartTargets.forEach(({ selector, status, color, symbolIndex }) => {
             renderLineChart(selector, data.filter(d => d.series === status), {
                 xLabel: 'Calendar year',
                 yLabel: 'Hospitalisations',
                 colors: [color],
-                description: `Line chart showing annual hospitalisations for ${status} from 2011 to 2021. Dashed vertical lines mark the gaps between 2012 and 2013, and between 2017 and 2018.`
+                symbolIndex, // circle for First Nations, square for Non-Indigenous (colour + shape)
+                description: `Line chart showing annual hospitalisations for ${status} from ${firstYear} to ${lastYear}. ` +
+                    'Dashed vertical lines mark breaks in the data series between 2012 and 2013, and between 2017 and 2018.'
             });
         });
     })
-    .catch(err => console.error('Failed to render line chart:', err));
+    .catch(err => {
+        console.error('Failed to render line chart:', err);
+        showError('#first-nations-line-chart', 'line chart');
+        showError('#non-indigenous-line-chart', 'line chart');
+    });
 
 // Default reshape: one row per status, one column per category -> { category, series, value }
 function wideToLong(rows) {
@@ -50,9 +68,15 @@ function drawBarChart({ file, chart, filter, xLabel, description, toData = wideT
         .then(rows => {
             const data = toData(rows);
             const barChart = renderBarChart(chart, data, { xLabel, yLabel: 'Hospitalisations', colors: COLORS, description });
-            createChartFilter({ containerSelector: filter, chart: barChart, data, seriesLabel: 'Status', categoryLabel: xLabel });
+            createChartFilter({
+                containerSelector: filter, chart: barChart, data,
+                seriesLabel: 'Status', categoryLabel: xLabel, markNoun: 'bar'
+            });
         })
-        .catch(err => console.error(`Failed to render ${chart}:`, err));
+        .catch(err => {
+            console.error(`Failed to render ${chart}:`, err);
+            showError(chart, 'bar chart');
+        });
 }
 
 drawBarChart({
