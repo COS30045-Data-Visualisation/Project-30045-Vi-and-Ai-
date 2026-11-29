@@ -6,17 +6,6 @@ import { createChartFilter } from './filter.js';
 const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous (both about 5:1 on white)
 const STATUS = 'First Nations status'; // CSV column holding the status
 
-// If a CSV fails to load, tell the user instead of leaving an empty gap (and announce it).
-function showError(selector, what) {
-    const el = document.querySelector(selector);
-    if (!el) return;
-    el.textContent = '';
-    const p = document.createElement('p');
-    p.setAttribute('role', 'alert');
-    p.textContent = `Sorry, the ${what} could not be loaded.`;
-    el.appendChild(p);
-}
-
 // Chart 1 (line): render one annual trend chart for each status.
 d3.csv('./data/FirstNationsstatusoveryear.csv')
     .then(rows => {
@@ -39,11 +28,7 @@ d3.csv('./data/FirstNationsstatusoveryear.csv')
             });
         });
     })
-    .catch(err => {
-        console.error('Failed to render line chart:', err);
-        showError('#first-nations-line-chart', 'line chart');
-        showError('#non-indigenous-line-chart', 'line chart');
-    });
+    .catch(err => console.error('Failed to render line chart:', err));
 
 // Default reshape: one row per status, one column per category -> { category, series, value }
 function wideToLong(rows) {
@@ -73,10 +58,7 @@ function drawBarChart({ file, chart, filter, xLabel, description, toData = wideT
                 seriesLabel: 'Status', categoryLabel: xLabel, markNoun: 'bar'
             });
         })
-        .catch(err => {
-            console.error(`Failed to render ${chart}:`, err);
-            showError(chart, 'bar chart');
-        });
+        .catch(err => console.error(`Failed to render ${chart}:`, err));
 }
 
 drawBarChart({

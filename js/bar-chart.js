@@ -1,6 +1,6 @@
 import {
     getDims, attachTooltip, createBaseSvg, addAxisLabel, setupGridAndAxes, addLegend,
-    addPatterns, ensureTabStop, setDescription, createDataTable, motionDuration, redrawOnResize
+    addPatterns, ensureTabStop, setDescription, motionDuration, redrawOnResize
 } from './shared.js';
 
 const DEFAULT_COLORS = ['#2A7B88', '#B84A39'];
@@ -15,7 +15,7 @@ const num = v => v.toLocaleString();
 export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "Value", colors = DEFAULT_COLORS, description = "" } = {}) {
     const categories = [...new Set(data.map(d => d.category))];
     const allSeries = [...new Set(data.map(d => d.series))];
-    // Sort so DOM order = visual order (left to right), which makes arrow-key navigation logical
+    // Sort so DOM order = visual order (left to right): arrow keys then move in a logical order
     const sorted = [...data].sort((a, b) =>
         categories.indexOf(a.category) - categories.indexOf(b.category) ||
         allSeries.indexOf(a.series) - allSeries.indexOf(b.series));
@@ -27,14 +27,7 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
         (!filters.series || d.series === filters.series) &&
         (!filters.category || d.category === filters.category));
 
-    // Underlying data as a table (updates with the filters)
-    const table = createDataTable(selector, {
-        caption: `${yLabel} by ${xLabel.toLowerCase()} and status`,
-        headers: [xLabel, "Status", yLabel],
-        numericCols: [2]
-    });
-
-    // Plain-language summary of what is currently shown (the "main conclusions", slide 7)
+    // Plain-language summary of what is shown (the "main conclusions", slide 7)
     function summarise(rows) {
         if (!rows.length) return "No data to show.";
         return [...d3.group(rows, d => d.series)].map(([s, v]) => {
@@ -46,15 +39,11 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
         }).join(" ");
     }
 
-    // Draws the SVG scaffold at the current container width; returns { render }
+    // Draws the SVG at the current container width; returns { render }
     function build() {
-        const dims = getDims(selector, { categories });
+        const dims = getDims(selector, { categories, legendCount: allSeries.length });
         const { width, height, margin } = dims;
-        const svg = createBaseSvg(selector, dims, {
-            description,
-            instructions: "Hover over a bar to see its value. With a keyboard, press Tab to reach the chart, " +
-                "then use the arrow keys to move between bars. Press Esc to hide the tooltip."
-        });
+        const svg = createBaseSvg(selector, dims, description);
 
         const x0 = d3.scaleBand().range([0, width]).padding(0.2); // category groups
         const x1 = d3.scaleBand().padding(0.08);                  // bars inside a group
@@ -64,14 +53,14 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
         const barLayer = svg.append("g");
         const labelLayer = svg.append("g").attr("aria-hidden", "true");
 
-        addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
+        addAxisLabel(svg, xLabel, width / 2, dims.xLabelY);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), "rotate(-90)");
 
-        // Colour + pattern (double encoding); legend is a real HTML list
+        // Colour + pattern (double encoding). Legend uses the same patterns.
         const { fill } = addPatterns(svg, prefix, allSeries, colors);
-        addLegend(selector, allSeries.map(name => ({
+        addLegend(svg, dims, allSeries.map(name => ({
             label: name,
-            draw: sw => sw.append("rect").attr("width", 18).attr("height", 18).attr("y", 0).attr("rx", 3)
+            draw: g => g.append("rect").attr("width", 18).attr("height", 18).attr("rx", 3)
                 .attr("fill", fill(name)).attr("stroke", "#000").attr("stroke-opacity", 0.4)
         })));
 
@@ -116,7 +105,7 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
                 .attr("x", xPos).attr("width", x1.bandwidth())
                 .attr("y", d => y(d.value)).attr("height", d => height - y(d.value));
 
-            // Value labels above bars. Hidden when bars are too narrow (values are still in tooltip + table).
+            // Value labels above bars. Hidden when bars are too narrow (values are still in the tooltip).
             const labelData = x1.bandwidth() >= 44 ? shown : [];
             labelLayer.selectAll("text")
                 .data(labelData, key)
@@ -139,8 +128,10 @@ export function renderBarChart(selector, data, { xLabel = "Category", yLabel = "
                 .text(d => d3.format(",")(d.value));
 
             ensureTabStop(svg);
-            setDescription(svg, [description, summarise(shown)].filter(Boolean).join(" "));
-            table.update(shown.map(d => [d.category, d.series, num(d.value)]));
+            // Description = intro + how to use + summary of what is currently shown
+            setDescription(svg, [description, summarise(shown),
+                "Use Tab then the arrow keys to move between bars. Press Escape to hide the tooltip."]
+                .filter(Boolean).join(" "));
             return shown;
         }
 

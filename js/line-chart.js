@@ -1,6 +1,6 @@
 import {
     getDims, attachTooltip, createBaseSvg, addAxisLabel, setupGridAndAxes, addLegend,
-    ensureTabStop, setDescription, createDataTable, motionDuration, redrawOnResize
+    ensureTabStop, setDescription, motionDuration, redrawOnResize
 } from './shared.js';
 
 const DEFAULT_COLORS = ['#2A7B88', '#B84A39'];
@@ -16,7 +16,7 @@ const num = v => v.toLocaleString();
  * Returns { setFilter('series', value) -> number of points shown, getSummary() } (null value = show all).
  */
 export function renderLineChart(selector, data, {
-    xLabel = "Calendar year", yLabel = "Total Hospitalisations",
+    xLabel = "Calendar Year", yLabel = "Total Hospitalisations",
     colors = DEFAULT_COLORS, description = "", symbolIndex = 0
 } = {}) {
     // One entry per series, sorted by x so lines draw left to right
@@ -35,12 +35,6 @@ export function renderLineChart(selector, data, {
     let selected = null; // series shown (null = all)
     const currentGroups = () => (selected ? groups.filter(g => g.key === selected) : groups);
 
-    const table = createDataTable(selector, {
-        caption: `${yLabel} by ${xLabel.toLowerCase()}`,
-        headers: [xLabel, "Status", yLabel],
-        numericCols: [2]
-    });
-
     // Plain-language summary of the trend (the "main conclusions", slide 7)
     function summarise(shownGroups) {
         if (!shownGroups.length) return "No data to show.";
@@ -54,15 +48,12 @@ export function renderLineChart(selector, data, {
         }).join(" ");
     }
 
-    // Draws the SVG scaffold at the current container width; returns { render }
+    // Draws the SVG at the current container width; returns { render }
     function build() {
-        const dims = getDims(selector);
+        const legendCount = groups.length + (breaks.length ? 1 : 0);
+        const dims = getDims(selector, { legendCount });
         const { width, height } = dims;
-        const svg = createBaseSvg(selector, dims, {
-            description,
-            instructions: "Hover over a point to see its value. With a keyboard, press Tab to reach the chart, " +
-                "then use the arrow keys to move between points. Press Esc to hide the tooltip."
-        });
+        const svg = createBaseSvg(selector, dims, description);
 
         const x = d3.scaleLinear().domain(xDomain).range([0, width]);
         const y = d3.scaleLinear().range([height, 0]);
@@ -95,10 +86,10 @@ export function renderLineChart(selector, data, {
             .attr("text-anchor", "middle").attr("font-size", 13)
             .text("Series break");
 
-        addAxisLabel(svg, xLabel, width / 2, height + dims.margin.bottom - 10);
+        addAxisLabel(svg, xLabel, width / 2, dims.xLabelY);
         addAxisLabel(svg, yLabel, -height / 2, -(dims.margin.left - 16), "rotate(-90)");
 
-        // HTML legend: colour + marker shape for each series, plus the break line
+        // Legend: colour + marker shape for each series, plus the break line
         const items = groups.map(g => ({
             label: g.key,
             draw: sw => {
@@ -110,12 +101,12 @@ export function renderLineChart(selector, data, {
         }));
         if (breaks.length) {
             items.push({
-                label: "Dashed vertical line: break in the data series",
+                label: "Dashed line: series break",
                 draw: sw => sw.append("line").attr("x1", 11).attr("x2", 11).attr("y1", 0).attr("y2", 18)
                     .attr("stroke", BREAK_COLOR).attr("stroke-width", 2).attr("stroke-dasharray", "4,2")
             });
         }
-        addLegend(selector, items);
+        addLegend(svg, dims, items);
 
         function render(dur) {
             const shown = currentGroups();
@@ -160,8 +151,10 @@ export function renderLineChart(selector, data, {
                 .attr("transform", d => `translate(${x(d.x)},${y(d.y)})`);
 
             ensureTabStop(svg);
-            setDescription(svg, [description, summarise(shown)].filter(Boolean).join(" "));
-            table.update(shown.flatMap(g => g.values.map(v => [String(v.x), v.series, num(v.y)])));
+            // Description = intro + summary of what is shown + how to use
+            setDescription(svg, [description, summarise(shown),
+                "Use Tab then the arrow keys to move between points. Press Escape to hide the tooltip."]
+                .filter(Boolean).join(" "));
             return shown;
         }
 

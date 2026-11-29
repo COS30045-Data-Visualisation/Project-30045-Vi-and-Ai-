@@ -1,12 +1,11 @@
 // Add a labelled dropdown to `parent`. onChange gets the chosen value, or null for "All".
-// Styling comes from classes (defined in shared.js), not inline styles, so user stylesheets still work.
 function addSelect(parent, label, values, onChange) {
     const wrap = parent.appendChild(document.createElement('label'));
-    wrap.className = 'chart-select-label';
+    wrap.style.cssText = 'display:inline-flex;align-items:center;gap:8px;font-size:20px';
     wrap.textContent = `${label}: `;
 
     const select = wrap.appendChild(document.createElement('select'));
-    select.className = 'chart-select';
+    select.style.fontSize = '16px';                     // other (non-chart) text should be at least 16px
     select.add(new Option('All', ''));                  // empty value = no filter
     values.forEach(v => select.add(new Option(v, v)));
     select.onchange = () => onChange(select.value || null);
@@ -24,15 +23,15 @@ export function createChartFilter({ containerSelector, chart, data, seriesLabel,
 
     container.innerHTML = '';
     const box = container.appendChild(document.createElement('div'));
-    box.className = 'chart-filters';
+    box.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 12px';
     box.setAttribute('role', 'group');                  // tell screen readers these controls belong together
     box.setAttribute('aria-label', 'Chart filters');
 
     // 4.1.3: visually hidden live region so screen readers hear when the chart changes
     const live = container.appendChild(document.createElement('div'));
-    live.className = 'sr-only';
     live.setAttribute('role', 'status');
     live.setAttribute('aria-live', 'polite');
+    live.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';
 
     // Track the current selection of both dropdowns to build the announcement
     const state = { series: 'All', category: 'All' };
@@ -42,8 +41,7 @@ export function createChartFilter({ containerSelector, chart, data, seriesLabel,
         const chosen = categoryLabel
             ? `${seriesLabel}: ${state.series}, ${categoryLabel}: ${state.category}.`
             : `${seriesLabel}: ${state.series}.`;
-        const summary = chart.getSummary ? ` ${chart.getSummary()}` : '';
-        live.textContent = `Showing ${count} ${markNoun}${count === 1 ? '' : 's'}. ${chosen}${summary}`;
+        live.textContent = `Showing ${count} ${markNoun}${count === 1 ? '' : 's'}. ${chosen} ${chart.getSummary()}`;
     };
 
     addSelect(box, seriesLabel, [...new Set(data.map(d => d.series))].sort(), v => update('series', v));
