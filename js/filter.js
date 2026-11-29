@@ -1,5 +1,5 @@
 // Add a labelled dropdown to `parent`. onChange gets the chosen value, or null for "All".
-// Styling comes from classes (defined in shared.js), not inline styles, so user stylesheets still work.
+// Styling comes from classes in css/styles.css, not inline styles, so user stylesheets still work.
 function addSelect(parent, label, values, onChange) {
     const wrap = parent.appendChild(document.createElement('label'));
     wrap.className = 'chart-select-label';
