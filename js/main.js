@@ -1,4 +1,5 @@
 // Entry point that loads CSV datasets, shapes records, and mounts all dashboard charts.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import { DEFAULT_COLORS } from './shared.js';
 import { renderLineChart } from './line-chart.js';
@@ -11,6 +12,7 @@ import { loadAndRenderStackedBar } from './stacked-bar.js';
 const STATUS_COL = 'First Nations status';
 const STATUSES = ['First Nations people', 'Non-Indigenous'];
 
+// Round once before chart data is shared across scales, summaries, tooltips, and tables.
 const roundToThirdDecimal = value =>
     Math.round((Number(value) + Number.EPSILON) * 1000) / 1000;
 
@@ -71,12 +73,14 @@ function renderWidePercentageChart(
     chartLabel,
     toCountData = wideToLong
 ) {
+    // Load the percentage and count sources together so matching records are ready before drawing.
     Promise.all([d3.csv(percentageCsv), d3.csv(countCsv)])
         .then(([percentageRows, countRows]) => {
             const countByKey = new Map(
                 toCountData(countRows).map(d => [`${d.category}|${d.series}`, d.value])
             );
 
+            // Preserve the percentage CSV's category order while attaching the matching counts.
             const data = percentageRows.flatMap(row =>
                 STATUSES.map(status => ({
                     category: row[categoryColumn],
@@ -139,6 +143,7 @@ Promise.all([
                 }
             ])
         );
+        // Include status in the key so previous-year index values never cross population groups.
         const indexByStatusAndYear = new Map(
             indexRows.map(row => [
                 `${row[STATUS_COL]}|${+row['Calendar year']}`,
@@ -149,6 +154,7 @@ Promise.all([
         const data = indexRows.map(row => {
             const year = +row['Calendar year'];
             const previousYear = year - 1;
+            // The status-and-year lookup prevents a previous-year value from being borrowed from the other series.
             const previousIndexKey = `${row[STATUS_COL]}|${previousYear}`;
             return {
                 series: row[STATUS_COL],

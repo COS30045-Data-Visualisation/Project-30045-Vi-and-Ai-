@@ -1,4 +1,5 @@
 // Shared layout, accessibility, tooltip, and D3 rendering helpers used across all charts.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 export const MAX_WIDTH = 1000;
 export const DEFAULT_COLORS = ['#2A7B88', '#B84A39'];
@@ -7,6 +8,7 @@ export const DEFAULT_COLORS = ['#2A7B88', '#B84A39'];
 export const containerWidth = selector => {
     const node = document.querySelector(selector);
     const width = node ? Math.round(node.clientWidth) : 0;
+    // A zero-width container can occur during initial layout; use the standard width until it is measurable.
     return Math.max(300, Math.min(width || MAX_WIDTH, MAX_WIDTH));
 };
 
@@ -44,6 +46,7 @@ export function redrawOnResize(selector, redraw) {
 
     new ResizeObserver(() => {
         const nextWidth = containerWidth(selector);
+        // Height-only changes do not affect these charts' width-based scales, so they need no rebuild.
         if (nextWidth === lastWidth) return;
         lastWidth = nextWidth;
         clearTimeout(timer);
@@ -72,6 +75,7 @@ function setTabStop(el) {
 // Ensure at least one chart mark holds a tab stop after updates or filters.
 export function ensureTabStop(g) {
     const marks = [...g.node().ownerSVGElement.querySelectorAll('.chart-mark')];
+    // Filtering may remove the current tab stop; restore one so keyboard access never disappears.
     if (marks.length && !marks.some(m => m.getAttribute('tabindex') === '0')) {
         marks[0].setAttribute('tabindex', '0');
     }
@@ -93,6 +97,7 @@ function onArrowKey(e) {
     if (next) next.focus();
 }
 
+// Tab traverses marks while one remains; at either end, normal page navigation continues.
 function onTabKey(e) {
     const marks = [...e.currentTarget.ownerSVGElement.querySelectorAll('.chart-mark')];
     const index = marks.indexOf(e.currentTarget);
@@ -104,9 +109,33 @@ function onTabKey(e) {
 }
 
 function onChartKeydown(e) {
+    // Route Tab separately so traversal can stop at chart boundaries; all other supported keys use arrow navigation.
     if (e.key === 'Tab') onTabKey(e);
     else onArrowKey(e);
 }
+
+const FOCUS_RING_ATTR = 'data-prev-stroke';
+
+// Highlight the currently focused chart mark without breaking its existing stroke.
+function showFocusRing(el) {
+    if (!el || el.hasAttribute(FOCUS_RING_ATTR)) return;
+    el.setAttribute(FOCUS_RING_ATTR, el.getAttribute('stroke') || '');
+    el.setAttribute('stroke', '#111111');
+    el.setAttribute('stroke-width', '3');
+}
+
+// Restore the original stroke when focus leaves a chart mark.
+function hideFocusRing(el) {
+    if (!el || !el.hasAttribute(FOCUS_RING_ATTR)) return;
+    const prevStroke = el.getAttribute(FOCUS_RING_ATTR);
+    el.removeAttribute(FOCUS_RING_ATTR);
+    if (prevStroke) {
+        el.setAttribute('stroke', prevStroke);
+    } else {
+        el.removeAttribute('stroke');
+    }
+}
+
 
 // Attach hover, focus, and keyboard navigation handlers to chart marks.
 export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
@@ -162,6 +191,7 @@ export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
 // Allow Escape to dismiss the tooltip while preserving keyboard focus on the active mark.
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
+        // Dismiss only the visual tooltip; focus stays on its mark for uninterrupted keyboard navigation.
         dismissed = true;
         tooltip.style('opacity', 0);
     }
@@ -314,6 +344,7 @@ export function setupGridAndAxes(svg, x, y, dims, { xFmt, xTicks, yFmt, rotate =
     };
 
     const updateY = transition => {
+        // Reuse the caller's transition when supplied, keeping axis motion in sync with mark updates.
         const run = (group, axis) => (transition ? group.transition(transition) : group).call(axis);
         run(yAxis, d3.axisLeft(y).ticks(6).tickFormat(yFmt || d3.format(',')));
         run(grid, d3.axisLeft(y).ticks(6).tickSize(-dims.width).tickFormat(''));
@@ -360,6 +391,7 @@ export function createDataTable(selector, { caption, headers, numericCols = [] }
 
     return {
         update(rows) {
+            // Rebinding the complete row set removes stale cells after filters change the visible data.
             tbody.selectAll('tr')
                 .data(rows)
                 .join('tr')

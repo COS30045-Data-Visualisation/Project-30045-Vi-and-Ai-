@@ -1,4 +1,5 @@
 // Load age-distribution datasets and render a mirrored population pyramid chart.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import {
     DEFAULT_COLORS,
@@ -27,6 +28,7 @@ function normalizeAgeGroup(label) {
     return label.match(/\(([^)]+)\)$/)?.[1] || label;
 }
 
+// Log the load failure and replace chart contents with an alert that is announced by assistive technology.
 function showLoadError(selector, error) {
     console.error('Failed to render chart 3:', error);
     const container = document.querySelector(selector);
@@ -38,6 +40,7 @@ function showLoadError(selector, error) {
     container.replaceChildren(message);
 }
 
+// Load percentage and count tables, join counts by normalized age/status, and pass the combined rows to the renderer.
 export function loadAndRenderPopulationPyramid(selector) {
     return Promise.all([
         d3.csv('./data/chart3_age_distribution.csv'),
@@ -45,6 +48,7 @@ export function loadAndRenderPopulationPyramid(selector) {
     ])
         .then(([percentageRows, countRows]) => {
             const counts = new Map();
+            // Flatten the wide count table into age/status keys for direct matching with percentage rows.
             countRows.forEach(row => {
                 Object.entries(row)
                     .filter(([key]) => key !== STATUS_COL)
@@ -70,6 +74,7 @@ export function loadAndRenderPopulationPyramid(selector) {
         });
 }
 
+// Build a filterable chart controller from percentage/count rows and render the two statuses on opposite sides.
 function renderPopulationPyramid(selector, data) {
     const categories = [...new Set(data.map(d => d.category))]
         .sort((a, b) => AGE_ORDER.indexOf(a) - AGE_ORDER.indexOf(b));
@@ -77,6 +82,7 @@ function renderPopulationPyramid(selector, data) {
     const patternPrefix = `pat-${toSafeId(selector)}`;
     const filters = { series: null, category: null };
 
+    // Keep filters composable so a selected status and age group can be applied at the same time.
     const getFilteredData = () => data.filter(d =>
         (!filters.series || d.series === filters.series) &&
         (!filters.category || d.category === filters.category)
@@ -88,6 +94,7 @@ function renderPopulationPyramid(selector, data) {
         numericCols: [2, 3]
     });
 
+    // Find the highest percentage per visible status to describe the filtered pyramid succinctly.
     function summarise(rows) {
         if (!rows.length) return 'No data to show.';
 
@@ -97,6 +104,7 @@ function renderPopulationPyramid(selector, data) {
         }).join(' ');
     }
 
+    // Create the mirrored axes and chart layers; rendering then places one status on each side of zero.
     function build() {
         const dims = getDims(selector, { categories });
         const { width, height, margin } = dims;
@@ -152,6 +160,7 @@ function renderPopulationPyramid(selector, data) {
         const barLayer = svg.append('g');
         const labelLayer = svg.append('g').attr('aria-hidden', 'true');
 
+        // Apply current filters, resize the mirrored scale, join bars, and synchronize accessibility outputs.
         function render(duration) {
             const shown = getFilteredData();
             const shownCategories = categories.filter(category =>
@@ -159,6 +168,7 @@ function renderPopulationPyramid(selector, data) {
             );
 
             const maxValue = d3.max(shown, d => d.value) || 1;
+            // A symmetric domain gives both statuses the same visual scale on either side of the center line.
             x.domain([-maxValue * 1.1, maxValue * 1.1]);
             y.domain(shownCategories);
 
@@ -232,6 +242,7 @@ function renderPopulationPyramid(selector, data) {
                 'with First Nations people on the left and Non-Indigenous people on the right.'
             );
             table.update(shown.map(d => [
+                // Keep the accessible table in the same order and units as the currently visible bars.
                 d.category,
                 d.series,
                 formatPercentage(d.value),
@@ -252,10 +263,12 @@ function renderPopulationPyramid(selector, data) {
     });
 
     return {
+        // Save the requested filters, redraw with the shared motion preference, and return the visible bar count.
         setFilter: (key, value) => {
             filters[key] = value;
             return current.render(motionDuration()).length;
         },
+        // Reuse the current filtered rows so screen-reader summaries match the visible bars.
         getSummary: () => summarise(getFilteredData())
     };
 }

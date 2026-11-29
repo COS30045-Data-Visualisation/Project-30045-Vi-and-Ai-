@@ -1,4 +1,5 @@
 // Render a responsive, accessible grouped bar chart with filtering and summary generation.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import {
     DEFAULT_COLORS,
@@ -19,6 +20,7 @@ import {
 
 const formatInteger = v => v.toLocaleString();
 
+// Prepare chart data and shared controls, then expose filtering and summary methods to the dashboard.
 export function renderBarChart(selector, data, {
     xLabel = 'Category',
     yLabel = 'Value',
@@ -27,6 +29,7 @@ export function renderBarChart(selector, data, {
 } = {}) {
     const categories = [...new Set(data.map(d => d.category))];
     const allSeries = [...new Set(data.map(d => d.series))];
+    // Values are already percentages in the source; formatting adds the unit without rescaling them.
     const isPercentage = yLabel.toLowerCase() === 'percentage';
 
     const formatValue = v => isPercentage
@@ -41,8 +44,10 @@ export function renderBarChart(selector, data, {
 
     const patternPrefix = `pat-${toSafeId(selector)}`;
     const filters = { series: null, category: null };
+    // Stable keys let D3 update the same bar when filtering or resizing instead of replacing its DOM node.
     const markKey = d => `${d.category}-${d.series}`;
 
+    // Apply the active series and category constraints together to produce the chart's current rows.
     const getFilteredData = () => sortedData.filter(d =>
         (!filters.series || d.series === filters.series) &&
         (!filters.category || d.category === filters.category)
@@ -54,6 +59,7 @@ export function renderBarChart(selector, data, {
         numericCols: [2]
     });
 
+    // Describe each visible series using its total and extremes, with a special message for a single category.
     function summarise(rows) {
         if (!rows.length) return 'No data to show.';
 
@@ -71,6 +77,7 @@ export function renderBarChart(selector, data, {
         }).join(' ');
     }
 
+    // Recreate the SVG scaffold and layers using dimensions measured from the current container.
     function build() {
         const dims = getDims(selector, { categories, legendCount: allSeries.length });
         const { width, height, margin } = dims;
@@ -96,6 +103,7 @@ export function renderBarChart(selector, data, {
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), 'rotate(-90)');
 
+        // Pair series colors with patterns so status remains identifiable without color alone.
         const { fill } = addPatterns(svg, patternPrefix, allSeries, colors);
         addLegend(selector, allSeries.map(name => ({
             label: name,
@@ -111,6 +119,7 @@ export function renderBarChart(selector, data, {
 
         const xPos = d => x0(d.category) + x1(d.series);
 
+        // Update domains, join bars by stable key, animate labels, and refresh the table and accessible summary.
         function render(duration) {
             const shown = getFilteredData();
 
@@ -204,10 +213,12 @@ export function renderBarChart(selector, data, {
     });
 
     return {
+        // Store the new filter, render the resulting subset, and return its number of bars.
         setFilter: (key, value) => {
             filters[key] = value;
             return current.render(motionDuration()).length;
         },
+        // Generate the same summary text used by the chart description for the current subset.
         getSummary: () => summarise(getFilteredData())
     };
 }

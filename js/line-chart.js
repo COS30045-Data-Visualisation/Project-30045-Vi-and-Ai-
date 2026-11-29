@@ -1,4 +1,5 @@
 // Render a multi-series line chart with double-encoded markers, series breaklines, and filtering.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import {
     DEFAULT_COLORS,
@@ -18,8 +19,10 @@ import {
 const SYMBOLS = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
 const BREAK_YEARS = [2012.5, 2017.5];
 const BREAK_COLOR = '#444';
+// Format whole-number counts with the viewer's locale for readable axes and tooltip values.
 const formatInteger = value => value.toLocaleString();
 
+// Group and format the input records, build the chart and its accessible table, then return filter controls.
 export function renderLineChart(selector, data, {
     xLabel = 'Calendar year',
     yLabel = 'Total Hospitalisations',
@@ -28,16 +31,19 @@ export function renderLineChart(selector, data, {
     symbolIndex = 0,
     yIsPercentage = false
 } = {}) {
+    // Keep percentages and counts in their expected display units across every chart output.
     const formatY = yIsPercentage
         ? value => `${d3.format('.3f')(value)}%`
         : formatInteger;
 
     const groups = Array.from(d3.group(data, d => d.series), ([key, values]) => ({
         key,
+        // Sort each series independently so lines connect observations chronologically, regardless of CSV row order.
         values: [...values].sort((a, b) => a.x - b.x)
     }));
 
     const colorScale = d3.scaleOrdinal(groups.map(g => g.key), colors);
+    // Select a distinct marker shape per series, offset when a chart is rendered with a symbolIndex.
     const symbolPath = key => d3.symbol()
         .type(SYMBOLS[(symbolIndex + groups.findIndex(g => g.key === key)) % SYMBOLS.length])
         .size(110)();
@@ -46,7 +52,10 @@ export function renderLineChart(selector, data, {
     const breaks = BREAK_YEARS.filter(year => year >= xDomain[0] && year <= xDomain[1]);
 
     let selectedSeries = null;
+    // A null selection means all groups; the same selection drives marks, summary text, and table rows.
+    // Return either the selected series or the original full set when the filter is cleared.
     const getShownGroups = () => (selectedSeries ? groups.filter(g => g.key === selectedSeries) : groups);
+    // Only charts with count metadata receive the additional hospitalisation-count column.
     const hasHospitalisationCounts = data.some(point => point.tooltipCounts !== undefined);
 
     const tableHeaders = [xLabel, 'Status', yLabel];
@@ -61,6 +70,7 @@ export function renderLineChart(selector, data, {
         numericCols: numericColumns
     });
 
+    // Build a plain-language overview from each shown series' first, last, and peak observations.
     function summarise(shownGroups) {
         if (!shownGroups.length) return 'No data to show.';
 
@@ -68,6 +78,7 @@ export function renderLineChart(selector, data, {
             const first = group.values[0];
             const last = group.values[group.values.length - 1];
             const peak = d3.greatest(group.values, v => v.y);
+            // Express the change relative to the first observed value, not as an absolute difference.
             const pctChange = first.y ? Math.round(((last.y - first.y) / first.y) * 100) : null;
             const trendText = pctChange === null
                 ? ''
@@ -78,6 +89,7 @@ export function renderLineChart(selector, data, {
         }).join(' ');
     }
 
+    // Create a fresh SVG scaffold, scales, axes, legend, and mark layers for the current container size.
     function build() {
         const dims = getDims(selector);
         const { width, height, margin } = dims;
@@ -99,12 +111,14 @@ export function renderLineChart(selector, data, {
         });
 
         const lineGenerator = d3.line()
+            // Null sentinels deliberately split paths at known gaps in the source series.
             .defined(d => d !== null)
             .curve(d3.curveLinear)
             .x(d => x(d.x))
             .y(d => y(d.y));
 
         // Insert null sentinels at known series break boundaries so lines do not bridge across them.
+        // Copy the values and place nulls at known boundaries so D3's defined() rule starts separate line paths.
         const withBreakSentinels = values => values.flatMap((point, i) => {
             const prev = values[i - 1];
             const isBreak = prev && (
@@ -174,14 +188,17 @@ export function renderLineChart(selector, data, {
 
         addLegend(selector, legendItems);
 
+        // Recompute the visible domain, join series by key, animate marks, and refresh accessible outputs.
         function render(duration) {
             const shown = getShownGroups();
+            // Fit the y-domain to visible data so filtering does not leave excess empty vertical space.
             const maxY = d3.max(shown, g => d3.max(g.values, v => v.y)) || 1;
             y.domain([0, maxY * 1.05]);
 
             const transition = d3.transition().duration(duration);
             axes.updateY(transition);
 
+            // Key groups by series name so D3 can retain the correct path and marker nodes across filter changes.
             const series = svg.selectAll('.series')
                 .data(shown, g => g.key)
                 .join(
@@ -207,6 +224,7 @@ export function renderLineChart(selector, data, {
                             .attr('stroke', '#fff')
                             .attr('stroke-width', 2);
 
+                        // Provide rich visual HTML and a matching spoken label, with optional metadata only when present.
                         attachTooltip(
                             dots,
                             d => {
@@ -283,10 +301,12 @@ export function renderLineChart(selector, data, {
     });
 
     return {
+        // Save the filter choice, redraw with animation, and report how many data points remain visible.
         setFilter: (_, value) => {
             selectedSeries = value;
             return d3.sum(current.render(motionDuration()), g => g.values.length);
         },
+        // Reuse the same filtered groups as the chart for consistent live-region summaries.
         getSummary: () => summarise(getShownGroups())
     };
 }

@@ -1,4 +1,5 @@
 // Load remoteness datasets and render a 100% stacked horizontal bar chart.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import {
     getDims,
@@ -21,6 +22,7 @@ const STACK_COLORS = ['#2A7B88', '#B84A39', '#6A4C93'];
 const formatNumber = d3.format(',');
 const formatPercentage = value => `${d3.format('.3f')(value)}%`;
 
+// Log the load failure and show an accessible alert in place of the unavailable chart.
 function showLoadError(selector, error) {
     console.error('Failed to render chart 5:', error);
     const container = document.querySelector(selector);
@@ -32,6 +34,7 @@ function showLoadError(selector, error) {
     container.replaceChildren(message);
 }
 
+// Load both source tables, join counts onto percentages, and return chart data for the filter controls.
 export function loadAndRenderStackedBar(selector) {
     return Promise.all([
         d3.csv('./data/chart5_remoteness_distribution.csv'),
@@ -74,6 +77,7 @@ export function loadAndRenderStackedBar(selector) {
         });
 }
 
+// Convert each status row into cumulative segments, then expose rendering and filtering controls.
 function renderStackedBar(selector, categories, rows) {
     const patternPrefix = `pat-${toSafeId(selector)}`;
 
@@ -84,6 +88,7 @@ function renderStackedBar(selector, categories, rows) {
 
         return row.values.map(v => {
             const percentage = (v.percentage * 100) / total;
+            // Start/end coordinates are cumulative, allowing each category to occupy its portion of the full bar.
             const segment = {
                 status: row.status,
                 category: v.category,
@@ -98,6 +103,7 @@ function renderStackedBar(selector, categories, rows) {
     });
 
     const filters = { series: null, category: null };
+    // Select visible segments without changing their precomputed start/end positions in the original 100% stack.
     const getFilteredSegments = () => segments.filter(d =>
         (!filters.series || d.status === filters.series) &&
         (!filters.category || d.category === filters.category)
@@ -109,6 +115,7 @@ function renderStackedBar(selector, categories, rows) {
         numericCols: [2, 3]
     });
 
+    // Convert the visible segments into a status-by-remoteness description for assistive technology.
     function summarise(shown) {
         if (!shown.length) return 'No data to show.';
 
@@ -117,6 +124,7 @@ function renderStackedBar(selector, categories, rows) {
         ).join(' ');
     }
 
+    // Construct the fixed 0-100 axis, status rows, category legend, and SVG layers for this container size.
     function build() {
         const dims = getDims(selector, { categories: STATUSES });
         dims.margin.left = Math.max(dims.margin.left, 150);
@@ -172,9 +180,11 @@ function renderStackedBar(selector, categories, rows) {
         const segmentLayer = svg.append('g');
         const labelLayer = svg.append('g').attr('aria-hidden', 'true');
 
+        // Reposition visible segments, remove filtered marks, and keep labels, table, and description in sync.
         function render(duration) {
             const shown = getFilteredSegments();
             const shownStatuses = STATUSES.filter(status => !filters.series || status === filters.series);
+            // Keep both rows on the same 0-100 scale so segment widths remain directly comparable.
             y.domain(shownStatuses);
 
             yAxis.call(d3.axisLeft(y).tickSize(0))
@@ -258,10 +268,12 @@ function renderStackedBar(selector, categories, rows) {
     });
 
     return {
+        // Update one filter, redraw the stack, and report how many segments remain visible.
         setFilter: (key, value) => {
             filters[key] = value;
             return current.render(motionDuration()).length;
         },
+        // Generate the summary from the same segment subset currently shown in the chart.
         getSummary: () => summarise(getFilteredSegments())
     };
 }

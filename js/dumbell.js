@@ -1,4 +1,5 @@
 // Render a horizontal dumbbell chart comparing values and differences across categories.
+// GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 import {
     DEFAULT_COLORS,
@@ -18,6 +19,7 @@ const formatDecimal = value => value.toLocaleString(undefined, {
     maximumFractionDigits: 3
 });
 
+// Build paired points and connectors for each category, then publish the same values accessibly.
 export function renderDumbbellChart(selector, data, {
     xLabel = 'Value',
     yLabel = 'Category',
@@ -34,6 +36,7 @@ export function renderDumbbellChart(selector, data, {
         numericCols: [2]
     });
 
+    // Create the scales, category rows, connectors, points, tooltips, and data table for one chart size.
     function build() {
         const dims = getDims(selector, { categories });
         const { width, height, margin } = dims;
@@ -45,6 +48,7 @@ export function renderDumbbellChart(selector, data, {
         });
 
         const x = d3.scaleLinear()
+            // Start at zero to keep distances visually comparable across age groups.
             .domain([0, (d3.max(data, d => d.value) || 1) * 1.08])
             .range([0, width]);
 
@@ -85,6 +89,7 @@ export function renderDumbbellChart(selector, data, {
                     const match = data.find(d => d.category === category && d.series === series);
                     return { category, series, value: match ? match.value : null };
                 })
+                // Missing observations should not create endpoints for the connector.
                 .filter(d => d.value !== null);
 
             return { category, values };
@@ -113,6 +118,7 @@ export function renderDumbbellChart(selector, data, {
             .attr('stroke-width', 3);
 
         if (allSeries.length >= 2) {
+            // The difference is descriptive only; each endpoint remains the primary value and keeps its own tooltip.
             svg.append('g')
                 .attr('class', 'dumbbell-difference-labels')
                 .attr('aria-hidden', 'true')
@@ -131,6 +137,7 @@ export function renderDumbbellChart(selector, data, {
                     const first = d.values.find(v => v.series === allSeries[0]);
                     const second = d.values.find(v => v.series === allSeries[1]);
                     if (!first || !second) return '';
+                    // Keep the sign tied to the legend's series order to make group comparisons consistent.
                     const diff = first.value - second.value;
                     return `${diff > 0 ? '+' : ''}${formatDecimal(diff)}`;
                 });
@@ -156,6 +163,7 @@ export function renderDumbbellChart(selector, data, {
         ensureTabStop(svg);
         table.update(data.map(d => [d.category, d.series, formatDecimal(d.value)]));
 
+        // Describe each category by its available series values for the chart's accessible SVG label.
         const summary = categories.map(category => {
             const pair = data.filter(d => d.category === category);
             const parts = pair.map(d => `${d.series} ${formatDecimal(d.value)}`);
