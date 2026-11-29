@@ -3,21 +3,27 @@ import { renderLineChart } from './line-chart.js';
 import { renderBarChart } from './bar-chart.js';
 import { createChartFilter } from './filter.js';
 
-const COLORS = ['#0F766E', '#2563EB'];
+const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous
 const STATUS = 'First Nations status'; // CSV column holding the status
 
-// Chart 1 (line): one row per year, one column per status -> { series, x, y } points, plus a status filter
+// Chart 1 (line): render one annual trend chart for each status.
 d3.csv('./data/FirstNationsstatusoveryear.csv')
     .then(rows => {
         const statuses = rows.columns.filter(c => c !== 'Calendar year');
         const data = rows.flatMap(r => statuses.map(s => ({ series: s, x: +r['Calendar year'], y: +r[s] })));
-        const lineChart = renderLineChart('#indigenous-barchart', data, {
-            xLabel: 'Calendar year',
-            yLabel: 'Hospitalisations',
-            colors: COLORS,
-            description: 'Line chart comparing annual hospitalisations for First Nations people and non-Indigenous people from 2011 to 2021. Dashed vertical lines mark 2012 and 2017.'
+        const chartTargets = [
+            { selector: '#first-nations-line-chart', status: 'First Nations people', color: COLORS[0] },
+            { selector: '#non-indigenous-line-chart', status: 'Non-Indigenous', color: COLORS[1] }
+        ];
+
+        chartTargets.forEach(({ selector, status, color }) => {
+            renderLineChart(selector, data.filter(d => d.series === status), {
+                xLabel: 'Calendar year',
+                yLabel: 'Hospitalisations',
+                colors: [color],
+                description: `Line chart showing annual hospitalisations for ${status} from 2011 to 2021. Dashed vertical lines mark the gaps between 2012 and 2013, and between 2017 and 2018.`
+            });
         });
-        createChartFilter({ containerSelector: '#line-filter', chart: lineChart, data, seriesLabel: 'Status' });
     })
     .catch(err => console.error('Failed to render line chart:', err));
 

@@ -21,12 +21,22 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
     const color = d3.scaleOrdinal(groups.map(g => g.key), colors);
 
     const { updateY } = setupGridAndAxes(svg, x, y, d3.format("d")); // "d" = plain years (2020)
-    const line = d3.line().x(d => x(d.x)).y(d => y(d.y));            // reads the current y scale
-    //add a vertical line for 2012 and 2017 (the years of the first and second lockdowns)
+    const line = d3.line()
+        .defined(d => d !== null)
+        .curve(d3.curveLinear)
+        .x(d => x(d.x))
+        .y(d => y(d.y));
+    const lineValues = values => values.flatMap((point, i) => {
+        const previous = values[i - 1];
+        const isBreak = previous &&
+            ((previous.x === 2012 && point.x === 2013) || (previous.x === 2017 && point.x === 2018));
+        return isBreak ? [null, point] : [point];
+    });
+
     svg.append("g")
         .attr("class", "year-breaklines")
         .selectAll("line")
-        .data([2012, 2017].filter(year => year >= x.domain()[0] && year <= x.domain()[1]))
+        .data([2012.5, 2017.5].filter(year => year >= x.domain()[0] && year <= x.domain()[1]))
         .join("line")
         .attr("x1", year => x(year)).attr("x2", year => x(year))
         .attr("y1", 0).attr("y2", height)
@@ -57,12 +67,16 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
                 enter => {
                     const g = enter.append("g").attr("class", "series");
                     g.append("path")
-                        .attr("fill", "none").attr("stroke-width", 2.5)
+                        .attr("fill", "none")
+                        .attr("stroke-width", 3.5)
+                        .attr("stroke-linecap", "round")
+                        .attr("stroke-linejoin", "round")
                         .attr("stroke", d => color(d.key))
-                        .attr("d", d => line(d.values));
+                        .attr("d", d => line(lineValues(d.values)));
                     const dots = g.selectAll("circle").data(d => d.values).join("circle")
-                        .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 4)
+                        .attr("cx", d => x(d.x)).attr("cy", d => y(d.y)).attr("r", 5)
                         .attr("fill", d => color(d.series));
+                    dots.attr("stroke", "#fff").attr("stroke-width", 2);
                     attachTooltip(dots,
                         d => `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${d.y.toLocaleString()}</b>`,
                         d => `${d.series}, ${xLabel} ${d.x}: ${d.y.toLocaleString()}`);
@@ -73,7 +87,7 @@ export function renderLineChart(selector, data, { xLabel = "Calendar Year", yLab
             );
 
         // Move existing lines and dots to the new y scale
-        series.select("path").transition(t).attr("d", g => line(g.values));
+        series.select("path").transition(t).attr("d", g => line(lineValues(g.values)));
         series.selectAll("circle").transition(t).attr("cy", d => y(d.y));
     }
 
