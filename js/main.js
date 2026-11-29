@@ -1,103 +1,244 @@
-// Loads the CSV files, reshapes the data and draws all charts.
+// Entry point that loads CSV datasets, shapes records, and mounts all dashboard charts.
+
+import { DEFAULT_COLORS } from './shared.js';
 import { renderLineChart } from './line-chart.js';
 import { renderBarChart } from './bar-chart.js';
 import { createChartFilter } from './filter.js';
+import { renderDumbbellChart } from './dumbell.js';
+import { loadAndRenderPopulationPyramid } from './population-pyramid.js';
+import { loadAndRenderStackedBar } from './stacked-bar.js';
 
-const COLORS = ['#2A7B88', '#B84A39']; // First Nations, Non-Indigenous (both about 5:1 on white)
-const STATUS = 'First Nations status'; // CSV column holding the status
+const STATUS_COL = 'First Nations status';
+const STATUSES = ['First Nations people', 'Non-Indigenous'];
 
-// If a CSV fails to load, tell the user instead of leaving an empty gap (and announce it).
-function showError(selector, what) {
+const roundToThirdDecimal = value =>
+    Math.round((Number(value) + Number.EPSILON) * 1000) / 1000;
+
+// Render an accessible alert message when a chart fails to load its data.
+function showError(selector, label) {
     const el = document.querySelector(selector);
     if (!el) return;
-    el.textContent = '';
+
     const p = document.createElement('p');
     p.setAttribute('role', 'alert');
-    p.textContent = `Sorry, the ${what} could not be loaded.`;
-    el.appendChild(p);
+    p.textContent = `Sorry, the ${label} could not be loaded.`;
+    el.replaceChildren(p);
 }
 
-// Chart 1 (line): render one annual trend chart for each status.
-d3.csv('./data/FirstNationsstatusoveryear.csv')
-    .then(rows => {
-        const statuses = rows.columns.filter(c => c !== 'Calendar year');
-        const data = rows.flatMap(r => statuses.map(s => ({ series: s, x: +r['Calendar year'], y: +r[s] })));
-        const [firstYear, lastYear] = d3.extent(data, d => d.x);
-        const chartTargets = [
-            { selector: '#first-nations-line-chart', status: 'First Nations people', color: COLORS[0], symbolIndex: 0 },
-            { selector: '#non-indigenous-line-chart', status: 'Non-Indigenous', color: COLORS[1], symbolIndex: 1 }
-        ];
+// Ensure a filter container exists right before a chart and bind its dropdown controls.
+function mountFilter(chartSelector, chart, data, seriesLabel, categoryLabel, markNoun = 'bar') {
+    const filterSelector = `${chartSelector}-filter`;
+    let containerSelector = filterSelector;
 
-        chartTargets.forEach(({ selector, status, color, symbolIndex }) => {
-            renderLineChart(selector, data.filter(d => d.series === status), {
-                xLabel: 'Calendar year',
-                yLabel: 'Hospitalisations',
-                colors: [color],
-                symbolIndex, // circle for First Nations, square for Non-Indigenous (colour + shape)
-                description: `Line chart showing annual hospitalisations for ${status} from ${firstYear} to ${lastYear}. ` +
-                    'Dashed vertical lines mark breaks in the data series between 2012 and 2013, and between 2017 and 2018.'
+    if (!document.querySelector(filterSelector)) {
+        const chartEl = document.querySelector(chartSelector);
+        if (!chartEl) return;
+
+        const filterEl = document.createElement('div');
+        filterEl.id = filterSelector.slice(1);
+        chartEl.before(filterEl);
+        containerSelector = `#${filterEl.id}`;
+    }
+
+    createChartFilter({
+        containerSelector,
+        chart,
+        data,
+        seriesLabel,
+        categoryLabel,
+        markNoun
+    });
+}
+
+// Convert wide-format CSV rows (one column per category) into { category, series, value }.
+function wideToLong(rows) {
+    const categories = rows.columns.filter(col => col !== STATUS_COL);
+    return rows.flatMap(row =>
+        categories.map(category => ({
+            category,
+            series: row[STATUS_COL],
+            value: +row[category]
+        }))
+    );
+}
+
+// Render a grouped percentage bar chart paired with a matching hospitalisation count CSV for tooltips.
+function renderWidePercentageChart(
+    percentageCsv,
+    countCsv,
+    chartSelector,
+    categoryColumn,
+    chartLabel,
+    toCountData = wideToLong
+) {
+    Promise.all([d3.csv(percentageCsv), d3.csv(countCsv)])
+        .then(([percentageRows, countRows]) => {
+            const countByKey = new Map(
+                toCountData(countRows).map(d => [`${d.category}|${d.series}`, d.value])
+            );
+
+            const data = percentageRows.flatMap(row =>
+                STATUSES.map(status => ({
+                    category: row[categoryColumn],
+                    series: status,
+                    value: roundToThirdDecimal(row[status]),
+                    tooltipValue: countByKey.get(`${row[categoryColumn]}|${status}`)
+                }))
+            );
+
+            const chart = renderBarChart(chartSelector, data, {
+                xLabel: chartLabel,
+                yLabel: 'Percentage',
+                colors: DEFAULT_COLORS,
+                description: `Grouped bar chart comparing ${chartLabel.toLowerCase()} percentages by First Nations status.`
             });
+
+            mountFilter(chartSelector, chart, data, 'Status', chartLabel, 'bar');
+        })
+        .catch(err => {
+            console.error(`Failed to render ${chartSelector}:`, err);
+            showError(chartSelector, 'bar chart');
+        });
+}
+
+/* ---------- Chart Initialization ---------- */
+
+// Chart 1: National hospitalisation trend across the whole population.
+d3.csv('./data/chart1_national_trend.csv')
+    .then(rows => {
+        const data = rows.map(row => ({
+            series: 'All people',
+            x: +row['Calendar year'],
+            y: +row['Sum(Hospitalisations)']
+        }));
+
+        renderLineChart('#chart1-national-trend', data, {
+            xLabel: 'Calendar year',
+            yLabel: 'Hospitalisations',
+            colors: [DEFAULT_COLORS[0]],
+            description: 'Line chart showing total hospitalisations across the whole population by calendar year.'
         });
     })
     .catch(err => {
-        console.error('Failed to render line chart:', err);
-        showError('#first-nations-line-chart', 'line chart');
-        showError('#non-indigenous-line-chart', 'line chart');
+        console.error('Failed to render chart 1:', err);
+        showError('#chart1-national-trend', 'national trend chart');
     });
 
-// Default reshape: one row per status, one column per category -> { category, series, value }
-function wideToLong(rows) {
-    const categories = rows.columns.filter(c => c !== STATUS);
-    return rows.flatMap(r => categories.map(c => ({ category: c, series: r[STATUS], value: +r[c] })));
-}
+// Chart 2: Population index (2011 = 100%) with previous-year values and counts in tooltips.
+Promise.all([
+    d3.csv('./data/chart2_population_index.csv'),
+    d3.csv('./data/FirstNationsstatusoveryear.csv')
+])
+    .then(([indexRows, countRows]) => {
+        const countsByYear = new Map(
+            countRows.map(row => [
+                +row['Calendar year'],
+                {
+                    'First Nations people': +row['First Nations people'],
+                    'Non-Indigenous': +row['Non-Indigenous']
+                }
+            ])
+        );
+        const indexByStatusAndYear = new Map(
+            indexRows.map(row => [
+                `${row[STATUS_COL]}|${+row['Calendar year']}`,
+                roundToThirdDecimal(row.Index)
+            ])
+        );
 
-// Age groups: rows are per year, so sum all years for each (age group, status)
-function ageGroupData(rows) {
-    const ages = rows.columns.filter(c => c !== 'Calendar year' && c !== STATUS);
-    const statuses = [...new Set(rows.map(r => r[STATUS]))];
-    return ages.flatMap(age => statuses.map(status => ({
-        category: age,
-        series: status,
-        value: d3.sum(rows.filter(r => r[STATUS] === status), r => +r[age])
-    })));
-}
-
-// Load a CSV, draw a bar chart and add its filter dropdowns
-function drawBarChart({ file, chart, filter, xLabel, description, toData = wideToLong }) {
-    d3.csv(file)
-        .then(rows => {
-            const data = toData(rows);
-            const barChart = renderBarChart(chart, data, { xLabel, yLabel: 'Hospitalisations', colors: COLORS, description });
-            createChartFilter({
-                containerSelector: filter, chart: barChart, data,
-                seriesLabel: 'Status', categoryLabel: xLabel, markNoun: 'bar'
-            });
-        })
-        .catch(err => {
-            console.error(`Failed to render ${chart}:`, err);
-            showError(chart, 'bar chart');
+        const data = indexRows.map(row => {
+            const year = +row['Calendar year'];
+            const previousYear = year - 1;
+            const previousIndexKey = `${row[STATUS_COL]}|${previousYear}`;
+            return {
+                series: row[STATUS_COL],
+                x: year,
+                y: roundToThirdDecimal(row.Index),
+                previousYearIndex: indexByStatusAndYear.has(previousIndexKey)
+                    ? { year: previousYear, value: indexByStatusAndYear.get(previousIndexKey) }
+                    : null,
+                tooltipCounts: countsByYear.get(year),
+                previousYearCounts: countsByYear.has(previousYear)
+                    ? { year: previousYear, counts: countsByYear.get(previousYear) }
+                    : null
+            };
         });
-}
 
-drawBarChart({
-    file: './data/FirstNationsstatusoverrremoteness.csv',
-    chart: '#indigenous-remoteness-barchart',
-    filter: '#remoteness-filter',
-    xLabel: 'Remoteness',
-    description: 'Grouped bar chart comparing hospitalisations for First Nations people and non-Indigenous people across remoteness areas. Filters can narrow the chart by status or area.'
+        renderLineChart('#chart2-population-index', data, {
+            xLabel: 'Calendar year',
+            yLabel: 'Population index (2011 = 100%)',
+            yIsPercentage: true,
+            colors: DEFAULT_COLORS,
+            description: 'Line chart comparing the population index as a percentage of its 2011 baseline for First Nations people and Non-Indigenous people.'
+        });
+    })
+    .catch(err => {
+        console.error('Failed to render chart 2:', err);
+        showError('#chart2-population-index', 'population index chart');
+    });
+
+// Chart 3: Age-group population pyramid.
+loadAndRenderPopulationPyramid('#chart3-age-distribution').then(result => {
+    if (!result) return;
+    mountFilter('#chart3-age-distribution', result.chart, result.data, 'Status', 'Age group', 'bar');
 });
-drawBarChart({
-    file: './data/FirstNationsstatusoverRoadUser.csv',
-    chart: '#indigenous-roaduser-barchart',
-    filter: '#roaduser-filter',
-    xLabel: 'Road user',
-    description: 'Grouped bar chart comparing hospitalisations for First Nations people and non-Indigenous people across road-user categories. Filters can narrow the chart by status or road-user category.'
+
+// Chart 4: Road-user distribution.
+renderWidePercentageChart(
+    './data/chart4_road_user_distribution.csv',
+    './data/FirstNationsstatusoverRoadUser.csv',
+    '#chart4-road-user-distribution',
+    'road_user',
+    'Road user'
+);
+
+// Chart 5: 100% stacked horizontal remoteness distribution.
+loadAndRenderStackedBar('#chart5-remoteness-distribution').then(result => {
+    if (!result) return;
+    mountFilter('#chart5-remoteness-distribution', result.chart, result.data, 'Status', 'Remoteness', 'segment');
 });
-drawBarChart({
-    file: './data/FirstNationsstatusoverAgeGroup.csv',
-    chart: '#indigenous-agegroup-barchart',
-    filter: '#agegroup-filter',
-    xLabel: 'Age group',
-    description: 'Grouped bar chart comparing total hospitalisations summed across years for First Nations people and non-Indigenous people by age group. Filters can narrow the chart by status or age group.',
-    toData: ageGroupData
-});
+
+// Chart 6: Counterparty percentages and hospitalisation counts.
+d3.csv('./data/chart6_counterparty.csv')
+    .then(rows => {
+        const data = rows.map(row => ({
+            category: row.Counterparty,
+            series: row[STATUS_COL],
+            value: roundToThirdDecimal(row.Percentage),
+            tooltipValue: +row['Sum(Hospitalisations)']
+        }));
+
+        const chart = renderBarChart('#chart6-counterparty', data, {
+            xLabel: 'Counterparty',
+            yLabel: 'Percentage',
+            colors: DEFAULT_COLORS,
+            description: 'Grouped bar chart comparing the percentage of hospitalisations by counterparty and First Nations status.'
+        });
+
+        mountFilter('#chart6-counterparty', chart, data, 'Status', 'Counterparty', 'bar');
+    })
+    .catch(err => {
+        console.error('Failed to render chart 6:', err);
+        showError('#chart6-counterparty', 'counterparty chart');
+    });
+
+// Chart 7: Bed days per hospitalisation by age group.
+d3.csv('./data/chart7_bed_days_by_age.csv')
+    .then(rows => {
+        const data = rows.map(row => ({
+            category: row['Age group'],
+            series: row[STATUS_COL],
+            value: roundToThirdDecimal(row['new column'])
+        }));
+
+        renderDumbbellChart('#chart7-bed-days', data, {
+            xLabel: 'Bed days per hospitalisation',
+            yLabel: 'Age group',
+            colors: DEFAULT_COLORS,
+            description: 'Dumbbell chart comparing bed days per hospitalisation for First Nations people and Non-Indigenous people by age group.'
+        });
+    })
+    .catch(err => {
+        console.error('Failed to render chart 7:', err);
+        showError('#chart7-bed-days', 'bed-days chart');
+    });
