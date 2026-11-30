@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>First Nations Road Safety</title>
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style_1_updated.css">
+
+    <!-- Google Fonts: Lato -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
+
+    <!-- ==================================================
+         SITE HEADER (brand + navigation)
+    ================================================== -->
     <header class="site-header">
         <div class="header-inner">
+
             <div class="site-brand">
                 <span class="brand-dot"></span>
                 <span class="brand-name">First Nations Road Safety</span>
@@ -31,12 +41,18 @@
                 <span class="nav-dot"></span>
                 <a href="#">Conclusion</a>
             </nav>
+
         </div>
     </header>
 
+
     <main class="main-content">
-        <!-- OVERVIEW -->
+
+        <!-- ==================================================
+             OVERVIEW (hero title + quote)
+        ================================================== -->
         <section class="hero-section" id="overview">
+
             <div class="section-label">
                 <span><b>BITRE &amp; AIHW DATA STORY</b></span>
             </div>
@@ -51,10 +67,15 @@
                 “About 5 in every 100 hospitalised road crash injuries involve a
                 First Nations patient.”
             </blockquote>
+
         </section>
 
-        <!-- READING GUIDE -->
+
+        <!-- ==================================================
+             READING GUIDE (how to read + colour legend)
+        ================================================== -->
         <section class="reading-guide" aria-labelledby="guide-title">
+
             <div class="guide-heading">
                 <span class="guide-icon">•</span>
                 <h2 id="guide-title">HOW TO READ THIS PAGE</h2>
@@ -68,6 +89,7 @@
 
             <div class="guide-divider"></div>
 
+            <!-- Colour legend -->
             <div class="colour-legend">
                 <span class="legend-title"><b>COLOUR ENCODING:</b></span>
 
@@ -81,8 +103,13 @@
                     <span>Non-Indigenous</span>
                 </div>
             </div>
+
         </section>
 
+
+        <!-- ==================================================
+             SCROLL BUTTON
+        ================================================== -->
         <div class="scroll-container">
             <a href="#national-trend" class="scroll-button">
                 <b>Scroll to explore</b>
@@ -90,16 +117,24 @@
             </a>
         </div>
 
-        <!-- NATIONAL TREND: replaces the previous AGE DISTRIBUTION section -->
+
+        <!-- ==================================================
+             STEP 1: NATIONAL TREND (Chart 1)
+        ================================================== -->
         <section class="national-section" id="national-trend">
+
             <div class="national-divider"></div>
 
             <div class="national-content">
+
+                <!-- Section heading -->
                 <div class="national-label"><b>STEP 1 OF 4 · NATIONAL TREND</b></div>
 
                 <h2 class="national-heading">Across Australia</h2>
 
                 <article class="trend-card">
+
+                    <!-- Card header: badge, title, intro -->
                     <div class="trend-card-header">
                         <span class="trend-badge">ALL AUSTRALIA · 2011–2021</span>
 
@@ -115,6 +150,7 @@
                         </p>
                     </div>
 
+                    <!-- Explanation + KPI card -->
                     <div class="trend-summary">
                         <p class="trend-explanation">
                             Each point is one calendar year. The line shows the
@@ -124,22 +160,23 @@
                         </p>
 
                         <div class="kpi-card">
-                            <span class="kpi-label">Hospitalisations in 2021</span>
+                            <span class="kpi-label"><b>Hospitalisations in 2021</b></span>
                             <strong class="kpi-value">39,505</strong>
-                            <span class="kpi-note">up 16.1% from 34,033 in 2011</span>
+                            <span class="kpi-note">up <b>16.1%</b> from <b>34,033</b> in <b>2011</b></span>
                         </div>
                     </div>
 
                     <div class="trend-divider"></div>
 
-                    <!-- D3.js chart mount point. Render the chart inside this element. -->
+                    <!-- Chart 1 (D3.js mount point, drawn by js/main.js) -->
                     <div
-                        id="national-trend-chart"
+                        id="chart1-national-trend"
                         class="chart-container"
                         role="img"
                         aria-label="Line chart showing annual hospitalised road crash injuries in Australia from 2011 to 2021">
                     </div>
 
+                    <!-- What we see: Chart 1 -->
                     <section class="what-we-see" aria-labelledby="what-we-see-title">
                         <div class="finding-copy">
                             <h4 id="what-we-see-title">What we see</h4>
@@ -163,6 +200,7 @@
                         </div>
                     </section>
 
+                    <!-- Limitations: Chart 1 -->
                     <div class="limitations">
                         <p>
                             <i>What this cannot tell us: these are counts, not rates,
@@ -172,14 +210,187 @@
                             those years may be affected.</i>
                         </p>
                     </div>
+
                 </article>
 
+                <!-- Prompt to next section -->
                 <p class="next-prompt">
                     Next: how does the picture differ for First Nations and
                     Non-Indigenous patients? <span aria-hidden="true">↓</span>
                 </p>
+
             </div>
         </section>
+
+
+        <!-- ==================================================
+             STEP 2: CHANGE OVER TIME (Chart 2)
+        ================================================== -->
+        <section class="change-section" id="change-over-time">
+
+            <div class="change-divider"></div>
+
+            <div class="change-content">
+
+                <!-- Section heading -->
+                <div class="change-label">
+                    <b>STEP 2 OF 4 · EXPLORE THE DIFFERENCES</b>
+                </div>
+
+                <h2 class="change-heading">Change over time</h2>
+
+                <article class="change-card">
+
+                    <!-- Card header: badge, title, intro, explanation -->
+                    <div class="change-card-header">
+                        <span class="change-badge">
+                            FIRST NATIONS VS NON-INDIGENOUS · 2011–2021
+                        </span>
+
+                        <h3 class="change-title">
+                            First Nations hospitalisations rose by about 89%
+                            between 2011 and 2021, compared with about 15%
+                            for Non-Indigenous Australians
+                        </h3>
+
+                        <p class="change-intro">
+                            How did hospitalisations change over time in each
+                            group, relative to 2011? The two groups differ about
+                            twenty times in size, so the chart uses an index:
+                            each group's 2011 count is set to 100.
+                        </p>
+
+                        <p class="change-explanation">
+                            A value of 150 means 50% more admissions than in
+                            2011. Hover over a point, or focus it with the
+                            keyboard, to see the index and the actual number
+                            of admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="change-kpi-grid">
+
+                        <!-- KPI 1: First Nations -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                First Nations, 2021
+                            </span>
+
+                            <strong class="change-kpi-value first-value">
+                                189
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                index (2011 = 100): 1,153 to
+                                2,183 admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 2: Non-Indigenous -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                Non-Indigenous, 2021
+                            </span>
+
+                            <strong class="change-kpi-value second-value">
+                                115
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                index (2011 = 100): 31,491 to
+                                36,186 admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 3: First Nations share -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                First Nations share of admissions
+                            </span>
+
+                            <strong class="change-kpi-value share-value">
+                                3.5% → 5.7%
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                2011 to 2021 (a share of counts,
+                                not a rate)
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="change-chart-divider"></div>
+
+                    <!-- Chart 2 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart2-population-index"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Line chart comparing the population index of First Nations and Non-Indigenous hospitalisations from 2011 to 2021">
+                    </div>
+
+                    <!-- What we see: Chart 2 -->
+                    <section class="what-we-see comparison-finding">
+                        <div class="finding-copy">
+                            <h4>What we see</h4>
+                            <p>
+                                First Nations admissions grew steadily, reaching 196 in 2020
+                                and 189 in 2021. Non-Indigenous admissions rose more slowly,
+                                to about 115 in 2019 and 2021, with a dip in 2020.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis">
+                            <div class="small-kpi">
+                                <span><b>FIRST NATIONS<br>PEAK YEAR</b></span>
+                                <strong>2020</strong>
+                            </div>
+
+                            <div class="small-kpi">
+                                <span><b>NON-INDIGENOUS<br>PEAK YEAR</b></span>
+                                <strong>2019</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 2 -->
+                    <div class="limitations comparison-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: the index compares each group with
+                                itself, so it shows speed of change, not which group is at
+                                higher risk. The data has counts only, no population figures,
+                                and a rise in First Nations counts can come from better
+                                recording of Indigenous status as well as from more injuries.
+                                Victoria (July 2012) and NSW (June 2017) changed how admissions
+                                are recorded, and 2011 sits before the Victorian change.
+                                Figures cover patients with a recorded remoteness area.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="change-next-prompt">
+                    Next: who are these patients?
+                    <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+
     </main>
+
+
+    <!-- ==================================================
+         SCRIPTS
+         d3.js must load before js/main.js
+    ================================================== -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+
 </body>
 </html>

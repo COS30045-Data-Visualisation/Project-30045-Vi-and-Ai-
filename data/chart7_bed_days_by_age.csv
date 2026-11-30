@@ -1,0 +1,13 @@
+"First Nations status","Age group","Sum(Hospitalisations)","Sum(Bed days excluding died in hospitals within 30 days)","new column"
+"First Nations people","0-7",865,3220,3.722543352601156
+"Non-Indigenous","0-7",6651,19942,2.998346113366411
+"First Nations people","8-16",2726,10498,3.851063829787234
+"Non-Indigenous","8-16",24405,68145,2.792255685310387
+"First Nations people","17-25",5510,26889,4.880036297640653
+"Non-Indigenous","17-25",81933,316451,3.8623143300013427
+"First Nations people","26-39",5055,29486,5.833036597428289
+"Non-Indigenous","26-39",92719,372742,4.020125324906438
+"First Nations people","40-64",4131,27044,6.546598886468168
+"Non-Indigenous","40-64",127216,641105,5.039499748459313
+"First Nations people","65+",403,3211,7.967741935483871
+"Non-Indigenous","65+",49595,425921,8.587982659542293

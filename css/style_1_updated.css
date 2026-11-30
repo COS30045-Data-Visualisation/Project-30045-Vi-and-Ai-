@@ -1,4 +1,20 @@
 /* ==================================================
+   TABLE OF CONTENTS
+   1.  General settings
+   2.  Site header (brand + navigation)
+   3.  Overview / hero
+   4.  Reading guide
+   5.  Scroll button
+   6.  Step 1: National trend
+   7.  D3 chart container (chart, legend, instructions)
+   8.  Accessible data table
+   9.  Findings: "What we see" + limitations
+   10. Step 2: Change over time
+   11. Step 2: Comparison findings (chart 2)
+================================================== */
+
+
+/* ==================================================
    1. GENERAL SETTINGS
 ================================================== */
 
@@ -18,9 +34,16 @@ body {
     color: #25282d;
 }
 
+.main-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 92px 42px 70px;
+}
+
 
 /* ==================================================
-   2. SITE HEADER
+   2. SITE HEADER (brand + navigation)
 ================================================== */
 
 .site-header {
@@ -41,10 +64,7 @@ body {
     padding: 18px 28px;
 }
 
-
-/* ==================================================
-   3. WEBSITE BRAND
-================================================== */
+/* ----- Brand ----- */
 
 .site-brand {
     display: flex;
@@ -66,10 +86,7 @@ body {
     letter-spacing: 0.4px;
 }
 
-
-/* ==================================================
-   4. NAVIGATION
-================================================== */
+/* ----- Navigation ----- */
 
 .main-nav {
     display: flex;
@@ -107,19 +124,7 @@ body {
 
 
 /* ==================================================
-   5. MAIN CONTENT
-================================================== */
-
-.main-content {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 92px 42px 70px;
-}
-
-
-/* ==================================================
-   6. OVERVIEW / HERO
+   3. OVERVIEW / HERO
 ================================================== */
 
 .section-label {
@@ -161,7 +166,7 @@ body {
 
 
 /* ==================================================
-   7. READING GUIDE
+   4. READING GUIDE
 ================================================== */
 
 .reading-guide {
@@ -214,6 +219,8 @@ body {
     margin: 20px 0;
 }
 
+/* ----- Colour legend ----- */
+
 .colour-legend {
     display: flex;
     align-items: center;
@@ -249,7 +256,7 @@ body {
 
 
 /* ==================================================
-   8. SCROLL BUTTON
+   5. SCROLL BUTTON
 ================================================== */
 
 .scroll-container {
@@ -283,7 +290,7 @@ body {
 
 
 /* ==================================================
-   9. NATIONAL TREND SECTION
+   6. STEP 1: NATIONAL TREND
 ================================================== */
 
 .national-section {
@@ -317,6 +324,8 @@ body {
     margin-bottom: 22px;
 }
 
+/* ----- Card ----- */
+
 .trend-card {
     width: 100%;
     background-color: #ffffff;
@@ -347,12 +356,13 @@ body {
     margin-bottom: 26px;
 }
 
+/* Body text shared by step 1 and the findings/limitations blocks */
 .trend-intro,
 .trend-explanation,
 .finding-copy p,
 .limitations p {
-    color: #344b61;
-    font-size: 19px;
+    color: black;
+    font-size: 17px;
     line-height: 1.35;
     letter-spacing: 0.25px;
 }
@@ -360,6 +370,8 @@ body {
 .trend-intro {
     max-width: 1000px;
 }
+
+/* ----- Explanation + KPI card ----- */
 
 .trend-summary {
     display: grid;
@@ -413,9 +425,20 @@ body {
     margin: 20px 0 24px;
 }
 
+/* ----- Next-section prompt ----- */
+
+.next-prompt {
+    margin: 76px 24px 0;
+    color: #b84a27;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
 
 /* ==================================================
-   10. D3 CHART CONTAINER
+   7. D3 CHART CONTAINER (chart, legend, instructions)
 ================================================== */
 
 .chart-container {
@@ -425,17 +448,144 @@ body {
     overflow: visible;
 }
 
-/* D3-generated SVG should scale with the chart container. */
-.chart-container svg {
+/* Only the main chart SVG scales with the container (not legend swatches) */
+.chart-container svg.chart-svg {
     display: block;
     width: 100%;
+    max-width: 1000px;
     height: auto;
     overflow: visible;
+    margin: 0 auto;
+}
+
+/* Screen-reader instructions: visually hidden but still announced */
+.chart-instructions {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ----- Legend above the chart ----- */
+
+.chart-legend {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin: 0 0 14px;
+    padding: 0;
+    font-size: 14px;
+    color: #25282d;
+}
+
+.chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-legend svg {
+    width: 22px;
+    height: 18px;
+    flex: none;
 }
 
 
 /* ==================================================
-   11. WHAT WE SEE / FINDINGS
+   8. ACCESSIBLE DATA TABLE (below each chart)
+================================================== */
+
+.chart-table-wrap {
+    width: 100%;
+    max-width: 1000px;
+    margin: 24px auto 0;
+    border: 1px solid #d8d8d8;
+    border-radius: 14px;
+    background-color: #faf8f5;
+    overflow: hidden;
+}
+
+.chart-table-wrap summary {
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #a65338;
+    letter-spacing: 0.2px;
+    list-style-position: inside;
+}
+
+.chart-table-wrap summary:hover {
+    background-color: #f3ece4;
+}
+
+.chart-table-wrap summary:focus-visible,
+.chart-table-scroll:focus-visible {
+    outline: 3px solid #a65338;
+    outline-offset: -3px;
+}
+
+.chart-table-scroll {
+    overflow-x: auto;
+    border-top: 1px solid #d8d8d8;
+    background-color: #ffffff;
+}
+
+.chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    color: #25282d;
+}
+
+.chart-table caption {
+    padding: 14px 20px 6px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #344b61;
+}
+
+.chart-table th,
+.chart-table td {
+    padding: 10px 20px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.chart-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #f7ede1;
+    color: #25282d;
+    font-weight: 700;
+    border-bottom: 2px solid #d9c9b8;
+}
+
+.chart-table tbody tr:nth-child(even) {
+    background-color: #faf8f5;
+}
+
+.chart-table tbody tr:hover {
+    background-color: #f3ece4;
+}
+
+/* Numeric columns: right-aligned, equal-width digits */
+.chart-table th.num,
+.chart-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==================================================
+   9. FINDINGS: "WHAT WE SEE" + LIMITATIONS
 ================================================== */
 
 .what-we-see {
@@ -460,6 +610,8 @@ body {
 .finding-copy p {
     max-width: 650px;
 }
+
+/* ----- Small KPI boxes ----- */
 
 .finding-kpis {
     display: flex;
@@ -494,13 +646,167 @@ body {
     font-weight: 600;
 }
 
+/* ----- Limitations ----- */
+
 .limitations {
     margin-top: 30px;
     padding-top: 14px;
     border-top: 1px solid #bdbdbd;
 }
 
-.next-prompt {
+
+/* ==================================================
+   10. STEP 2: CHANGE OVER TIME
+================================================== */
+
+.change-section {
+    width: 100%;
+    margin-top: 68px;
+    scroll-margin-top: 95px;
+}
+
+.change-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #bdbdbd;
+}
+
+.change-content {
+    padding-top: 84px;
+}
+
+.change-label {
+    color: #b84a27;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.change-heading {
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 22px;
+}
+
+/* ----- Card ----- */
+
+.change-card {
+    width: 100%;
+    padding: 38px 28px 32px;
+    background-color: #ffffff;
+    border: 1px solid #d7d7d7;
+    border-radius: 21px;
+}
+
+.change-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background-color: #f7ede1;
+    color: #d9822b;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+}
+
+.change-title {
+    max-width: 1100px;
+    color: #25282d;
+    font-size: 29px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin-bottom: 26px;
+}
+
+.change-intro,
+.change-explanation {
+    color: black;
+    font-size: 17px;
+    line-height: 1.35;
+    letter-spacing: 0.25px;
+}
+
+.change-intro {
+    margin-bottom: 14px;
+}
+
+.change-explanation {
+    margin-bottom: 30px;
+}
+
+/* ----- Three KPI cards ----- */
+
+.change-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 12px;
+}
+
+.change-kpi {
+    min-height: 154px;
+    padding: 16px 18px;
+    border: 1px solid #d8d8d8;
+    border-radius: 24px;
+    background-color: #faf8f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+}
+
+.change-kpi-label {
+    color: #344b61;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.change-kpi-value {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.first-value,
+.share-value {
+    color: #ad503b;
+}
+
+.second-value {
+    color: #507875;
+}
+
+.change-kpi-note {
+    max-width: 300px;
+    color: #344b61;
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+}
+
+/* ----- Chart 2 ----- */
+
+.change-chart-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #bdbdbd;
+    margin: 30px 0 24px;
+}
+
+#chart2-population-index {
+    width: 100%;
+    min-height: 390px;
+}
+
+/* ----- Next-section prompt ----- */
+
+.change-next-prompt {
     margin: 76px 24px 0;
     color: #b84a27;
     font-family: Georgia, 'Times New Roman', serif;
@@ -511,10 +817,51 @@ body {
 
 
 /* ==================================================
-   12. RESPONSIVE DESIGN
+   11. STEP 2: COMPARISON FINDINGS (chart 2)
+================================================== */
+
+.comparison-finding {
+    margin-top: 28px;
+    margin-bottom: 0;
+    padding: 24px 28px;
+}
+
+.comparison-finding .finding-copy p {
+    max-width: 720px;
+}
+
+.comparison-finding .finding-kpis {
+    gap: 18px;
+}
+
+.comparison-finding .small-kpi {
+    width: 188px;
+    min-height: 105px;
+    padding: 12px 14px;
+}
+
+.comparison-finding .small-kpi span {
+    font-size: 12px;
+    line-height: 1.25;
+}
+
+.comparison-finding .small-kpi strong {
+    font-size: 34px;
+}
+
+.comparison-limitations {
+    margin-top: 30px;
+    padding-top: 14px;
+}
+
+
+/* ==================================================
+   12. RESPONSIVE: TABLET (max-width: 900px)
 ================================================== */
 
 @media (max-width: 900px) {
+
+    /* Header */
     .header-inner {
         flex-direction: column;
         gap: 14px;
@@ -531,6 +878,7 @@ body {
         padding: 65px 28px 55px;
     }
 
+    /* Step 1 */
     .trend-summary {
         grid-template-columns: 1fr;
     }
@@ -541,6 +889,7 @@ body {
         justify-self: end;
     }
 
+    /* Findings */
     .what-we-see {
         grid-template-columns: 1fr;
         margin-left: 2%;
@@ -550,9 +899,36 @@ body {
     .finding-kpis {
         justify-content: flex-start;
     }
+
+    /* Step 2 */
+    .change-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .change-kpi:last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Comparison findings */
+    .comparison-finding {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-finding .finding-kpis {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
 }
 
+
+/* ==================================================
+   13. RESPONSIVE: MOBILE (max-width: 600px)
+================================================== */
+
 @media (max-width: 600px) {
+
+    /* ----- Header ----- */
     .header-inner {
         align-items: flex-start;
     }
@@ -579,6 +955,7 @@ body {
         padding: 48px 18px 45px;
     }
 
+    /* ----- Hero + reading guide ----- */
     .section-label,
     .national-label {
         font-size: 12px;
@@ -615,6 +992,7 @@ body {
         margin-top: 65px;
     }
 
+    /* ----- Step 1 ----- */
     .national-section {
         margin-top: 55px;
     }
@@ -652,11 +1030,18 @@ body {
         max-width: none;
     }
 
+    .next-prompt {
+        margin: 55px 5px 0;
+        font-size: 19px;
+    }
+
+    /* ----- Chart container ----- */
     .chart-container {
         min-height: 280px;
         overflow-x: auto;
     }
 
+    /* ----- Findings ----- */
     .what-we-see {
         margin: 20px 0 0;
         padding: 20px 17px;
@@ -676,8 +1061,87 @@ body {
         min-width: 0;
     }
 
-    .next-prompt {
+    /* ----- Step 2 ----- */
+    .change-section {
+        margin-top: 55px;
+    }
+
+    .change-content {
+        padding-top: 55px;
+    }
+
+    .change-label {
+        font-size: 12px;
+    }
+
+    .change-heading {
+        font-size: 36px;
+    }
+
+    .change-card {
+        padding: 24px 16px 20px;
+        border-radius: 17px;
+    }
+
+    .change-badge {
+        font-size: 11px;
+        padding: 6px 11px;
+        margin-bottom: 22px;
+    }
+
+    .change-title {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    .change-intro,
+    .change-explanation {
+        font-size: 14px;
+    }
+
+    .change-explanation {
+        margin-bottom: 22px;
+    }
+
+    .change-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .change-kpi:last-child {
+        grid-column: auto;
+    }
+
+    .change-kpi {
+        min-height: 130px;
+    }
+
+    .change-kpi-label {
+        font-size: 16px;
+    }
+
+    .change-kpi-value {
+        font-size: 30px;
+    }
+
+    .change-kpi-note {
+        font-size: 13px;
+    }
+
+    #chart2-population-index {
+        min-height: 280px;
+        overflow-x: auto;
+    }
+
+    .change-next-prompt {
         margin: 55px 5px 0;
         font-size: 19px;
+    }
+
+    /* ----- Comparison findings ----- */
+    .comparison-finding .small-kpi {
+        flex: 1;
+        width: auto;
+        min-width: 0;
     }
 }
