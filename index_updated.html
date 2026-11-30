@@ -381,6 +381,148 @@
 
             </div>
         </section>
+        <!-- ==================================================
+             STEP 3: AGE DISTRIBUTION (Chart 3)
+        ================================================== -->
+        <section class="age-section" id="age-section">
+
+            <div class="age-content">
+
+                <article class="age-card">
+
+                    <!-- Card header: badge, title, question, explanation -->
+                    <div class="age-card-header">
+                        <span class="age-badge">
+                            FIRST NATIONS VS NON-INDIGENOUS · 2011–2021
+                        </span>
+
+                        <h3 class="age-title">
+                            Three in four First Nations hospitalisations involve people under
+                            40, against just over half for Non-Indigenous Australians
+                        </h3>
+
+                        <p class="age-question">
+                            Which age groups account for the largest share of each group's hospitalisations?
+                        </p>
+
+                        <p class="age-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations that falls in an age group.
+                            Because each group is measured against its own total, the bars can be compared even though
+                            the groups differ about twenty times in size. Hover over a bar, or focus it with the
+                            keyboard, to see the exact share and number of admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="age-kpi-grid">
+
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                First Nations: largest share
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                17–25
+                            </strong>
+                            <span class="age-kpi-note">
+                                29.5% of admissions
+                            </span>
+                        </div>
+
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                Non-Indigenous: largest share
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                40–64
+                            </strong>
+                            <span class="age-kpi-note">
+                                33.3% of admissions
+                            </span>
+                        </div>
+
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                Under 40 years
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                76% vs 54%
+                            </strong>
+                            <span class="age-kpi-note">
+                                First Nations vs Non-Indigenous
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="age-chart-divider"></div>
+
+                    
+                    <!-- Chart 3 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart3-age-distribution"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares across age groups for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 3 -->
+                    <section class="what-we-see age-finding" aria-labelledby="age-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="age-finding-title">What we see</h4>
+                            <p>
+                                The two age profiles differ. First Nations admissions peak at ages
+                                17–25 (29.5%) and 26–39 (27.0%). Non-Indigenous admissions
+                                peak at 40–64 (33.3%). Children under 17 account for 19.2% of
+                                First Nations admissions and 8.1% of Non-Indigenous, while
+                                people aged 65 and over account for 2.2% and 13.0%.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis age-finding-kpis">
+                            <div class="age-compare-kpi">
+                                <span class="age-compare-label"><b>UNDER 17</b></span>
+                                <div class="age-compare-values">
+                                    <strong>19.2%</strong>
+                                    <span class="age-vs">vs</span>
+                                    <strong>8.1%</strong>
+                                </div>
+                            </div>
+
+                            <div class="age-compare-kpi">
+                                <span class="age-compare-label"><b>65 AND OVER</b></span>
+                                <div class="age-compare-values">
+                                    <strong>2.2%</strong>
+                                    <span class="age-vs">vs</span>
+                                    <strong>13.0%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 3 -->
+                    <div class="limitations age-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these are shares of each group's own
+                                hospitalisations, not rates. A younger profile can reflect the
+                                age structure of a population as well as injuries at young ages,
+                                and the data has no population figures to tell the two apart.
+                                Age bands have different widths (40–64 spans 25 years, 17–25
+                                spans 9), so wider bands naturally hold more cases. Four
+                                suppressed (n.p.) values for July–December 2014, in the 0–7
+                                and 65+ groups, are treated as missing.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+                <!-- Prompt to next section -->
+                <p class="age-next-prompt">
+                    Next: how were these patients travelling?
+                    <span aria-hidden="true">↓</span>
+                </p>
+            </div>
+        </section>
 
     </main>
 

@@ -104,6 +104,92 @@ function renderWidePercentageChart(
             showError(chartSelector, 'bar chart');
         });
 }
+function upgradeSelectsToPills(filterContainerSelector) {
+    const container = document.querySelector(filterContainerSelector);
+    if (!container) return;
+
+    const selects = Array.from(container.querySelectorAll('select'));
+    if (!selects.length) return;
+
+    // Xóa cụm pill cũ nếu có (tránh nhân đôi khi re-render)
+    container.querySelectorAll('.chart-filters').forEach(el => el.remove());
+
+    const filterRow = document.createElement('div');
+    filterRow.className = 'chart-filters';
+
+    selects.forEach((select, index) => {
+        const group = document.createElement('div');
+        group.className = 'filter-group';
+
+        // Tìm nhãn chữ đứng cạnh <select> (hỗ trợ cả <label for="..."> lẫn text node)
+        const labelEl = select.id
+            ? container.querySelector(`label[for="${select.id}"]`)
+            : null;
+
+        let rawLabel = labelEl ? labelEl.textContent : '';
+        if (!rawLabel && select.previousSibling && select.previousSibling.nodeType === Node.TEXT_NODE) {
+            rawLabel = select.previousSibling.textContent;
+            select.previousSibling.textContent = '';
+        }
+        if (labelEl) {
+            labelEl.style.display = 'none';
+        }
+
+        const cleanLabel = (rawLabel || select.name || `Filter ${index + 1}`)
+            .trim()
+            .replace(/:$/, '');
+
+        const title = document.createElement('span');
+        title.className = 'filter-label';
+        title.textContent = `${cleanLabel}:`;
+
+        const pillTrack = document.createElement('div');
+        // Bộ lọc đầu tiên (Status) dùng tông tối, bộ lọc thứ hai (Age group) dùng tông cam ấm
+        pillTrack.className = `filter-pills ${index === 0 ? 'filter-pills--dark' : 'filter-pills--warm'}`;
+        pillTrack.setAttribute('role', 'group');
+        pillTrack.setAttribute('aria-label', cleanLabel);
+
+        // Cập nhật trạng thái active cho các nút pill theo select.value hiện tại
+        const syncPills = () => {
+            pillTrack.querySelectorAll('.filter-pill').forEach(btn => {
+                const active = btn.dataset.value === select.value;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+        };
+
+        // Tạo 1 nút pill cho mỗi <option> trong <select>
+        Array.from(select.options).forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter-pill' + (opt.selected ? ' is-active' : '');
+            btn.dataset.value = opt.value;
+            btn.textContent = opt.textContent;
+            btn.setAttribute('aria-pressed', opt.selected ? 'true' : 'false');
+
+            btn.addEventListener('click', () => {
+                if (select.value === opt.value) return;
+                select.value = opt.value;
+                syncPills();
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+
+            pillTrack.appendChild(btn);
+        });
+
+        // Nếu có code nào đổi select.value từ bên ngoài thì pill cũng cập nhật theo
+        select.addEventListener('change', syncPills);
+
+        // Ẩn dropdown gốc nhưng giữ lại trong DOM
+        select.style.display = 'none';
+
+        group.appendChild(title);
+        group.appendChild(pillTrack);
+        filterRow.appendChild(group);
+    });
+
+    container.appendChild(filterRow);
+}
 
 /* ---------- Chart Initialization ---------- */
 
@@ -187,6 +273,7 @@ Promise.all([
 loadAndRenderPopulationPyramid('#chart3-age-distribution').then(result => {
     if (!result) return;
     mountFilter('#chart3-age-distribution', result.chart, result.data, 'Status', 'Age group', 'bar');
+    upgradeSelectsToPills('#chart3-age-distribution-filter');
 });
 
 // Chart 4: Road-user distribution.
