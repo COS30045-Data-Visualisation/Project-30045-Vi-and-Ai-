@@ -146,7 +146,7 @@ export function renderLineChart(selector, data, {
             .attr('x', year => x(year))
             .attr('y', -10)
             .attr('text-anchor', 'middle')
-            .attr('font-size', 13)
+            .attr('font-size', 14)
             .text('Series break');
 
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);

@@ -231,7 +231,7 @@ function renderPopulationPyramid(selector, data) {
                 .attr('x', d => (d.series === STATUSES[0] ? x(-d.value) - 8 : x(d.value) + 8))
                 .attr('y', d => y(d.category) + y.bandwidth() / 2 + 5)
                 .attr('text-anchor', d => (d.series === STATUSES[0] ? 'end' : 'start'))
-                .attr('font-size', 13)
+                .attr('font-size', 14)
                 .attr('font-weight', 700)
                 .text(d => formatPercentage(d.value));
 

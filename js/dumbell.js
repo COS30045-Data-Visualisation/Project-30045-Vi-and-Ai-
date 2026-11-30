@@ -131,7 +131,7 @@ export function renderDumbbellChart(selector, data, {
                 })
                 .attr('y', d => y(d.category) + y.bandwidth() / 2 - 7)
                 .attr('text-anchor', 'middle')
-                .attr('font-size', 12)
+                .attr('font-size', 14)
                 .attr('font-weight', 700)
                 .text(d => {
                     const first = d.values.find(v => v.series === allSeries[0]);
