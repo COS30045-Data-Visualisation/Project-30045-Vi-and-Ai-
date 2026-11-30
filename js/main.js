@@ -98,6 +98,10 @@ function renderWidePercentageChart(
             });
 
             mountFilter(chartSelector, chart, data, 'Status', chartLabel, 'bar');
+
+            if (chartSelector === '#chart4-road-user-distribution') {
+                upgradeSelectsToPills(`${chartSelector}-filter`);
+            }
         })
         .catch(err => {
             console.error(`Failed to render ${chartSelector}:`, err);
@@ -283,12 +287,14 @@ renderWidePercentageChart(
     '#chart4-road-user-distribution',
     'road_user',
     'Road user'
+    
 );
 
 // Chart 5: 100% stacked horizontal remoteness distribution.
 loadAndRenderStackedBar('#chart5-remoteness-distribution').then(result => {
     if (!result) return;
     mountFilter('#chart5-remoteness-distribution', result.chart, result.data, 'Status', 'Remoteness', 'segment');
+    upgradeSelectsToPills('#chart5-remoteness-distribution-filter');
 });
 
 // Chart 6: Counterparty percentages and hospitalisation counts.
@@ -309,6 +315,7 @@ d3.csv('./data/chart6_counterparty.csv')
         });
 
         mountFilter('#chart6-counterparty', chart, data, 'Status', 'Counterparty', 'bar');
+        upgradeSelectsToPills('#chart6-counterparty-filter');
     })
     .catch(err => {
         console.error('Failed to render chart 6:', err);

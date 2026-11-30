@@ -84,7 +84,10 @@
             <p class="guide-description">
                 Charts show the share of each group's hospitalisations,
                 not injury rates. 'Hospitalised' means admitted to hospital
-                (in-hospital deaths excluded).
+                (in-hospital deaths excluded). <br>
+
+                Hover over a bar to see its percentage and hospitalisation count. Use Tab,
+                Shift+Tab, or the arrow keys to explore bars.
             </p>
 
             <div class="guide-divider"></div>
@@ -237,7 +240,7 @@
                     <b>STEP 2 OF 4 · EXPLORE THE DIFFERENCES</b>
                 </div>
 
-                <h2 class="change-heading">Change over time</h2>
+                <h2 class="change-heading">Explore the differences</h2>
 
                 <article class="change-card">
 
@@ -381,6 +384,7 @@
 
             </div>
         </section>
+
         <!-- ==================================================
              STEP 3: AGE DISTRIBUTION (Chart 3)
         ================================================== -->
@@ -393,7 +397,7 @@
                     <!-- Card header: badge, title, question, explanation -->
                     <div class="age-card-header">
                         <span class="age-badge">
-                            FIRST NATIONS VS NON-INDIGENOUS · 2011–2021
+                            AGE GROUPS
                         </span>
 
                         <h3 class="age-title">
@@ -416,6 +420,7 @@
                     <!-- Three KPI cards -->
                     <div class="age-kpi-grid">
 
+                        <!-- KPI 1: First Nations -->
                         <div class="age-kpi">
                             <span class="age-kpi-label">
                                 First Nations: largest share
@@ -428,6 +433,7 @@
                             </span>
                         </div>
 
+                        <!-- KPI 2: Non-Indigenous -->
                         <div class="age-kpi">
                             <span class="age-kpi-label">
                                 Non-Indigenous: largest share
@@ -440,6 +446,7 @@
                             </span>
                         </div>
 
+                        <!-- KPI 3: Under 40 -->
                         <div class="age-kpi">
                             <span class="age-kpi-label">
                                 Under 40 years
@@ -456,7 +463,6 @@
 
                     <div class="age-chart-divider"></div>
 
-                    
                     <!-- Chart 3 (D3.js mount point, drawn by js/main.js) -->
                     <div
                         id="chart3-age-distribution"
@@ -516,13 +522,364 @@
                     </div>
 
                 </article>
+
                 <!-- Prompt to next section -->
                 <p class="age-next-prompt">
                     Next: how were these patients travelling?
                     <span aria-hidden="true">↓</span>
                 </p>
+
             </div>
         </section>
+
+        <!-- ==================================================
+             STEP 4: ROAD USER DISTRIBUTION (Chart 4)
+        ================================================== -->
+        <section class="road-section" id="road-user-section">
+
+            <div class="road-content">
+
+                <article class="road-card">
+
+                    <!-- Card header: badge, title, question, explanation -->
+                    <div class="road-card-header">
+                        <span class="road-badge">
+                            ROAD USER GROUPS
+                        </span>
+
+                        <h3 class="road-title">
+                            Pedestrians make up a larger share of First Nations
+                            hospitalisations (12.1%) than of Non-Indigenous (6.8%), while
+                            pedal cyclists make up a smaller share (11.1% against 19.0%)
+                        </h3>
+
+                        <p class="road-question">
+                            Which road user groups account for the largest share of each group's hospitalisations?
+                        </p>
+
+                        <p class="road-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations in a road user category.
+                            Hover over a bar, or focus it with the keyboard, to see the exact share and number of
+                            admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="road-kpi-grid">
+
+                        <!-- KPI 1: Car occupants -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                Largest share, both groups
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                Car occupants
+                            </strong>
+                            <span class="road-kpi-note">
+                                54.3% (First Nations) ·<br>
+                                48.2% (Non-Indigenous)
+                            </span>
+                        </div>
+
+                        <!-- KPI 2: Pedestrians -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                Pedestrians
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                12.1% vs 6.8%
+                            </strong>
+                            <span class="road-kpi-note">
+                                First Nations vs Non-Indigenous
+                            </span>
+                        </div>
+
+                        <!-- KPI 3: Pedal cyclists -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                Pedal cyclists
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                11.1% vs 19.0%
+                            </strong>
+                            <span class="road-kpi-note">
+                                First Nations vs Non-Indigenous
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="road-chart-divider"></div>
+
+                    <!-- Chart 4 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart4-road-user-distribution"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares across road user groups for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 4 -->
+                    <section class="what-we-see road-finding" aria-labelledby="road-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="road-finding-title">What we see</h4>
+                            <p>
+                                Car occupants account for the largest share in both groups.
+                                Motorcyclists follow (19.2% and 22.9%). The groups differ in the
+                                mix of people on foot and on bikes: pedestrians are 12.1% of First
+                                Nations admissions against 6.8% of Non-Indigenous, and pedal
+                                cyclists are 11.1% against 19.0%.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis road-finding-kpis">
+                            <div class="road-compare-kpi">
+                                <span class="road-compare-label">
+                                    <b>PEDESTRIAN<br>+<br>CYCLIST<br>COMBINED</b>
+                                </span>
+                                <div class="road-compare-values">
+                                    <strong>23.2%</strong>
+                                    <span class="road-vs">vs</span>
+                                    <strong>25.8%</strong>
+                                </div>
+                            </div>
+
+                            <div class="road-compare-kpi">
+                                <span class="road-compare-label"><b>MOTORCYCLISTS</b></span>
+                                <div class="road-compare-values">
+                                    <strong>19.2%</strong>
+                                    <span class="road-vs">vs</span>
+                                    <strong>22.9%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 4 -->
+                    <div class="limitations road-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these are shares of each group's
+                                hospitalisations, not rates, and there is no data on how
+                                much each group walks, rides or drives. "Other" combines bus,
+                                heavy transport, pick-up or van, and unknown road users.
+                                Sixty-two suppressed (n.p.) values in these small categories
+                                are treated as missing.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="road-next-prompt">
+                    Next: where do these patients live?
+                    <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+        <!-- ==================================================
+             STEP 5 & 6: SPLIT HORIZONTAL 70 / 30 (Chart 6 & 5)
+        ================================================== -->
+        <section class="where-how-section" id="where-how-section">
+
+            <div class="where-how-divider"></div>
+
+            <div class="where-how-content">
+
+                <div class="where-how-label"><b>STEP 3 OF 4 ·</b></div>
+
+                <h2 class="where-how-heading">Where and how do crashes differ?</h2>
+
+                <!-- Row 1: Chart 6 (70% chart / 30% figures) -->
+                <div class="split-chart-row">
+
+                    <!-- Left (70%): Chart + Filter -->
+                    <article class="where-how-card split-chart-main">
+                        <span class="where-how-badge">ROAD USER GROUPS</span>
+
+                        <h3 class="where-how-title">
+                            Pedestrians make up a larger share of First Nations
+                            hospitalisations (12.1%) than of Non-Indigenous (6.8%), while pedal
+                            cyclists make up a smaller share (11.1% against 19.0%)
+                        </h3>
+
+                        <p class="where-how-question">
+                            Which road user groups account for the largest share of each
+                            group's hospitalisations?
+                        </p>
+
+                        <p class="where-how-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations in a
+                            road user category. Hover over a bar, or focus it with the
+                            keyboard, to see the exact share and number of admissions.
+                        </p>
+
+                        <div class="where-how-chart-divider"></div>
+
+                        <div
+                            id="chart6-counterparty"
+                            class="chart-container"
+                            role="img"
+                            aria-label="Chart comparing hospitalised road crash injury shares by counterparty for First Nations and Non-Indigenous Australians, 2011–2021">
+                        </div>
+                    </article>
+
+                    <!-- Right (30%): Figures + What we see + Limitations -->
+                    <aside class="where-how-card split-chart-side">
+                        <div class="split-top-kpis">
+                            <div class="split-top-kpi-card">
+                                <span class="split-top-kpi-sub">Pedestrians</span>
+                                <strong class="split-top-kpi-main">Car occupants</strong>
+                                <span class="split-top-kpi-foot">54.3% (First Nations) · 48.2% (Non-Indigenous)</span>
+                            </div>
+
+                            <div class="split-top-kpi-card">
+                                <span class="split-top-kpi-sub">Pedestrians</span>
+                                <strong class="split-top-kpi-main">12.1% vs 6.8%</strong>
+                                <span class="split-top-kpi-foot">First Nations vs Non-Indigenous</span>
+                            </div>
+                        </div>
+
+                        <section class="what-we-see where-how-finding" aria-labelledby="chart6-finding-title">
+                            <div class="finding-copy">
+                                <h4 id="chart6-finding-title">What we see</h4>
+                                <p>
+                                    Car occupants account for the largest share in both groups.
+                                    Motorcyclists follow (19.2% and 22.9%). The groups differ in the
+                                    mix of people on foot and on bikes: pedestrians are 12.1% of
+                                    First Nations admissions against 6.8% of Non-Indigenous, and
+                                    pedal cyclists are 11.1% against 19.0%.
+                                </p>
+                            </div>
+
+                            <div class="finding-kpis where-how-finding-kpis">
+                                <div class="where-how-compare-kpi">
+                                    <span class="where-how-compare-label"><b>UNDER 17</b></span>
+                                    <div class="where-how-compare-values">
+                                        <strong>19.2%</strong>
+                                        <span class="where-how-vs">vs</span>
+                                        <strong>8.1%</strong>
+                                    </div>
+                                </div>
+
+                                <div class="where-how-compare-kpi">
+                                    <span class="where-how-compare-label"><b>65 AND OVER</b></span>
+                                    <div class="where-how-compare-values">
+                                        <strong>2.2%</strong>
+                                        <span class="where-how-vs">vs</span>
+                                        <strong>13.0%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <p class="split-side-limitations">
+                            What this cannot tell us: these are shares of each group's
+                            hospitalisations, not rates, and there is no data on how much each
+                            group walks, rides or drives. "Other" combines bus, heavy transport,
+                            pick-up or van, and unknown road users. Sixty-two suppressed (n.p.)
+                            values in these small categories are treated as missing.
+                        </p>
+                    </aside>
+
+                </div>
+
+                <!-- Row 2: Chart 5 (70% chart / 30% figures) -->
+                <div class="split-chart-row">
+
+                    <!-- Left (70%): Chart + Filter -->
+                    <article class="where-how-card split-chart-main">
+                        <span class="where-how-badge">ROAD USER GROUPS</span>
+
+                        <h3 class="where-how-title">
+                            Pedestrians make up a larger share of First Nations
+                            hospitalisations (12.1%) than of Non-Indigenous
+                        </h3>
+
+                        <p class="where-how-question">
+                            Which road user groups account for the largest share of each
+                            group's hospitalisations?
+                        </p>
+
+                        <p class="where-how-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations in a
+                            road user category. Hover over a bar, or focus it with the
+                            keyboard, to see the exact share and number of admissions.
+                        </p>
+
+                        <div class="where-how-chart-divider"></div>
+
+                        <div
+                            id="chart5-remoteness-distribution"
+                            class="chart-container"
+                            role="img"
+                            aria-label="Chart comparing hospitalised road crash injury shares by remoteness for First Nations and Non-Indigenous Australians, 2011–2021">
+                        </div>
+                    </article>
+
+                    <!-- Right (30%): Figures + What we see + Limitations -->
+                    <aside class="where-how-card split-chart-side">
+                        <div class="split-top-kpis">
+                            <div class="split-top-kpi-card">
+                                <span class="split-top-kpi-sub">Pedestrians</span>
+                                <strong class="split-top-kpi-main">Car occupants</strong>
+                                <span class="split-top-kpi-foot">54.3% (First Nations) · 48.2% (Non-Indigenous)</span>
+                            </div>
+
+                            <div class="split-top-kpi-card">
+                                <span class="split-top-kpi-sub">Pedestrians</span>
+                                <strong class="split-top-kpi-main">12.1% vs 6.8%</strong>
+                                <span class="split-top-kpi-foot">First Nations vs Non-Indigenous</span>
+                            </div>
+                        </div>
+
+                        <section class="what-we-see where-how-finding" aria-labelledby="chart5-finding-title">
+                            <div class="finding-copy">
+                                <h4 id="chart5-finding-title">What we see</h4>
+                                <p>
+                                    Car occupants account for the largest share in both groups.
+                                    Motorcyclists follow (19.2% and 22.9%). The groups differ in the
+                                    mix of people on foot and on bikes:
+                                </p>
+                            </div>
+
+                            <div class="finding-kpis where-how-finding-kpis">
+                                <div class="where-how-compare-kpi">
+                                    <span class="where-how-compare-label"><b>UNDER 17</b></span>
+                                    <div class="where-how-compare-values">
+                                        <strong>19.2%</strong>
+                                        <span class="where-how-vs">vs</span>
+                                        <strong>8.1%</strong>
+                                    </div>
+                                </div>
+
+                                <div class="where-how-compare-kpi">
+                                    <span class="where-how-compare-label"><b>65 AND OVER</b></span>
+                                    <div class="where-how-compare-values">
+                                        <strong>2.2%</strong>
+                                        <span class="where-how-vs">vs</span>
+                                        <strong>13.0%</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <p class="split-side-limitations">
+                            What this cannot tell us: these are shares of each group's
+                            hospitalisations, not rates, and there is no data on how much each
+                            group walks, rides or drives. "Other" combines bus, heavy transport,
+                            pick-up or van, and unknown road users. Sixty-two suppressed (n.p.)
+                            values in these small categories are treated as missing.
+                        </p>
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
 
     </main>
 
