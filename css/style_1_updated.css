@@ -5,13 +5,13 @@
    3.  Overview / hero
    4.  Reading guide
    5.  Scroll button
-   6.  Step 1: National trend
-   7.  D3 chart container (chart, legend, instructions)
-   8.  Accessible data table
-   9.  Findings: "What we see" + limitations
-   10. Step 2: Change over time
-   11. Step 2: Comparison findings (chart 2)
-   12. Step 3: Age distribution (chart 3)
+   6.  Shared section layout (wrappers, labels, headings, prompts)
+   7.  Shared cards (card, badge, title, text, KPI cards)
+   8.  Step-specific: Step 1 summary
+   9.  D3 chart container (chart, legend, tooltip)
+   10. Chart filters (pills)
+   11. Accessible data table
+   12. Findings: "What we see", compare KPIs, limitations
    13. Responsive: tablet (max-width: 900px)
    14. Responsive: mobile (max-width: 600px)
 ================================================== */
@@ -51,7 +51,7 @@ body {
 
 .site-header {
     width: 100%;
-    background-color: #faf9f7;
+    background-color: #faf8f5;
     border-bottom: 1px solid #cfcfcf;
     position: sticky;
     top: 0;
@@ -102,10 +102,11 @@ body {
     text-decoration: none;
     color: #52606a;
     font-size: 14px;
+    font-weight: 400;
     letter-spacing: 0.3px;
     padding: 8px 0;
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, font-weight 0.2s ease;
 }
 
 .main-nav a:hover,
@@ -114,7 +115,7 @@ body {
 }
 
 .main-nav a.active {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .nav-dot {
@@ -141,7 +142,6 @@ body {
 }
 
 .hero-section h1 {
-    font-family: 'Lato', sans-serif;
     font-size: clamp(38px, 5vw, 54px);
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -163,7 +163,6 @@ body {
     line-height: 1.18;
     max-width: 1160px;
     margin: 0;
-    font-family: 'Lato', sans-serif;
     font-weight: 400;
 }
 
@@ -209,52 +208,14 @@ body {
 }
 
 .guide-description {
-    color: #42566a;
+    color: #25282d;
     font-size: 15px;
-    line-height: 1.25;
+    line-height: 1.55;
     letter-spacing: 0.25px;
 }
 
-.guide-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #eeeeee;
-    margin: 20px 0;
-}
-
-/* ----- Colour legend ----- */
-
-.colour-legend {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 42px;
-}
-
-.legend-title {
-    font-size: 11px;
-    color: #42566a;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.legend-colour {
-    width: 16px;
-    height: 16px;
-}
-
-.first-nations {
-    background-color: #a65338;
-}
-
-.non-indigenous {
-    background-color: #507875;
+.guide-description + .guide-description {
+    margin-top: 18px;
 }
 
 
@@ -293,33 +254,56 @@ body {
 
 
 /* ==================================================
-   6. STEP 1: NATIONAL TREND
+   6. SHARED SECTION LAYOUT
+   Used by: national (1), change (2), age (3), road (4), where-how (5-7)
 ================================================== */
 
-.national-section {
+/* ----- Section wrappers ----- */
+
+.national-section,
+.change-section,
+.age-section,
+.road-section,
+.where-how-section {
     width: 100%;
-    margin-top: 68px;
+    margin-top: 40px;
     scroll-margin-top: 95px;
 }
 
-.national-divider {
+.national-content,
+.change-content,
+.age-content,
+.road-content,
+.where-how-content {
+    padding-top: 84px;
+}
+
+/* ----- Top divider line ----- */
+
+.national-divider,
+.change-divider,
+.where-how-divider {
     width: 100%;
     height: 1px;
     background-color: #bdbdbd;
 }
 
-.national-content {
-    padding-top: 84px;
-}
+/* ----- Step label ("02 — EXPLORE THE DIFFERENCES") ----- */
 
-.national-label {
+.national-label,
+.change-label,
+.where-how-label {
     color: #b84a27;
     font-size: 14px;
     letter-spacing: 1px;
     margin-bottom: 30px;
 }
 
-.national-heading {
+/* ----- Step heading (h2) ----- */
+
+.national-heading,
+.change-heading,
+.where-how-heading {
     font-size: clamp(36px, 4.5vw, 52px);
     line-height: 1.12;
     font-weight: 700;
@@ -327,17 +311,52 @@ body {
     margin-bottom: 22px;
 }
 
+/* ----- "Next: ..." prompt ----- */
+
+.next-prompt,
+.change-next-prompt,
+.age-next-prompt,
+.road-next-prompt {
+    margin: 76px 24px 0;
+    color: #b84a27;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* ==================================================
+   7. SHARED CARDS
+   Used by: trend (1), change (2), age (3), road (4), where-how (5-7)
+================================================== */
+
 /* ----- Card ----- */
 
-.trend-card {
+.trend-card,
+.change-card,
+.age-card,
+.road-card,
+.where-how-card {
     width: 100%;
+    padding: 38px 28px 32px;
     background-color: #ffffff;
     border: 1px solid #d7d7d7;
     border-radius: 21px;
-    padding: 38px 24px 28px;
 }
 
-.trend-badge {
+/* Space between stacked cards inside one section */
+.where-how-card + .where-how-card {
+    margin-top: 32px;
+}
+
+/* ----- Badge (pill above the title) ----- */
+
+.trend-badge,
+.change-badge,
+.age-badge,
+.road-badge,
+.where-how-badge {
     display: inline-block;
     padding: 6px 14px;
     margin-bottom: 18px;
@@ -349,8 +368,14 @@ body {
     letter-spacing: 0.7px;
 }
 
-.trend-title {
-    max-width: 1000px;
+/* ----- Title (h3) ----- */
+
+.trend-title,
+.change-title,
+.age-title,
+.road-title,
+.where-how-title {
+    max-width: 1100px;
     color: #25282d;
     font-size: 29px;
     line-height: 1.12;
@@ -359,22 +384,149 @@ body {
     margin-bottom: 26px;
 }
 
-/* Body text shared by step 1 and the findings/limitations blocks */
+/* ----- Body text (also findings + limitations) ----- */
+
 .trend-intro,
 .trend-explanation,
+.change-intro,
+.change-explanation,
+.age-question,
+.age-explanation,
+.road-question,
+.road-explanation,
+.where-how-question,
+.where-how-explanation,
 .finding-copy p,
-.limitations p {
+.limitations p,
+.where-how-limitations p {
     color: black;
     font-size: 17px;
     line-height: 1.35;
     letter-spacing: 0.25px;
 }
 
+.change-intro,
+.age-question,
+.road-question,
+.where-how-question {
+    margin-bottom: 14px;
+}
+
+.change-explanation,
+.age-explanation,
+.road-explanation,
+.where-how-explanation {
+    margin-bottom: 30px;
+}
+
 .trend-intro {
     max-width: 1000px;
 }
 
-/* ----- Explanation + KPI card ----- */
+.age-explanation,
+.road-explanation,
+.where-how-explanation {
+    max-width: 1040px;
+}
+
+/* ----- Divider between card header and chart ----- */
+
+.trend-divider,
+.change-chart-divider,
+.age-chart-divider,
+.road-chart-divider,
+.where-how-chart-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #bdbdbd;
+    margin: 30px 0 22px;
+}
+
+/* ----- KPI grid (3 cards) ----- */
+
+.change-kpi-grid,
+.age-kpi-grid,
+.road-kpi-grid,
+.where-how-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 12px;
+}
+
+/* ----- KPI card ----- */
+
+.kpi-card,
+.change-kpi,
+.age-kpi,
+.road-kpi,
+.where-how-kpi {
+    min-height: 140px;
+    padding: 16px 18px;
+    border: 1px solid #d8d8d8;
+    border-radius: 22px;
+    background-color: #faf8f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.kpi-label,
+.change-kpi-label,
+.age-kpi-label,
+.road-kpi-label,
+.where-how-kpi-label {
+    color: #344b61;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+.kpi-value,
+.change-kpi-value,
+.age-kpi-value,
+.road-kpi-value,
+.where-how-kpi-value {
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.kpi-note,
+.change-kpi-note,
+.age-kpi-note,
+.road-kpi-note,
+.where-how-kpi-note {
+    max-width: 300px;
+    color: #344b61;
+    font-size: 14px;
+    line-height: 1.3;
+    letter-spacing: 0.2px;
+}
+
+/* ----- KPI value colours ----- */
+
+.kpi-value,
+.first-value,
+.share-value,
+.age-accent,
+.road-accent,
+.where-how-accent {
+    color: #ad503b;
+}
+
+.second-value {
+    color: #507875;
+}
+
+
+/* ==================================================
+   8. STEP-SPECIFIC
+================================================== */
+
+/* ----- Step 1: explanation + KPI side by side ----- */
 
 .trend-summary {
     display: grid;
@@ -388,60 +540,9 @@ body {
     max-width: 820px;
 }
 
-.kpi-card {
-    min-height: 130px;
-    padding: 13px 16px;
-    border: 1px solid #d8d8d8;
-    border-radius: 20px;
-    background-color: #faf8f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    text-align: center;
-}
-
-.kpi-label {
-    color: #344b61;
-    font-size: 15px;
-    letter-spacing: 0.3px;
-}
-
-.kpi-value {
-    color: #ad503b;
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.kpi-note {
-    color: #344b61;
-    font-size: 14px;
-    letter-spacing: 0.2px;
-}
-
-.trend-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-    margin: 20px 0 24px;
-}
-
-/* ----- Next-section prompt ----- */
-
-.next-prompt {
-    margin: 76px 24px 0;
-    color: #b84a27;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.4;
-}
-
 
 /* ==================================================
-   7. D3 CHART CONTAINER (chart, legend, instructions)
+   9. D3 CHART CONTAINER (chart, legend, tooltip)
 ================================================== */
 
 .chart-container {
@@ -499,8 +600,7 @@ body {
     flex: none;
 }
 
-
-/* ----- Tooltip (shown on hover / keyboard focus) ----- */
+/* ----- Tooltip (hover / keyboard focus) ----- */
 
 .chart-tooltip {
     position: absolute;
@@ -518,8 +618,98 @@ body {
     transition: opacity 0.15s ease;
 }
 
+
 /* ==================================================
-   8. ACCESSIBLE DATA TABLE (below each chart)
+   10. CHART FILTERS (segmented pills)
+   Works for every chart: the filter box is created by JS with
+   an id ending in "-filter", placed just above its chart.
+================================================== */
+
+[id$="-filter"] {
+    margin-bottom: 22px;
+}
+
+.chart-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 18px 36px;
+    margin: 0;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #25282d;
+    white-space: nowrap;
+}
+
+/* Rounded outer frame around each group of pills */
+.filter-pills {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid #d8d8d8;
+    border-radius: 999px;
+    background-color: #f7f5f1;
+}
+
+/* Each pill button */
+.filter-pill {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background-color: transparent;
+    color: #42566a;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 8px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-pill:hover:not(.is-active):not([aria-pressed="true"]) {
+    color: #25282d;
+}
+
+.filter-pill:focus-visible {
+    outline: 2.5px solid #a65338;
+    outline-offset: 2px;
+}
+
+/* Selected pill: Status = dark, Category = warm */
+.filter-pills--dark .filter-pill.is-active,
+.filter-pills--dark .filter-pill[aria-pressed="true"] {
+    background-color: #1f2833;
+    color: #ffffff;
+}
+
+.filter-pills--warm .filter-pill.is-active,
+.filter-pills--warm .filter-pill[aria-pressed="true"] {
+    background-color: #c88636;
+    color: #ffffff;
+}
+
+
+/* ==================================================
+   11. ACCESSIBLE DATA TABLE (below each chart)
 ================================================== */
 
 .chart-table-wrap {
@@ -581,8 +771,6 @@ body {
 }
 
 .chart-table thead th {
-    position: sticky;
-    top: 0;
     background-color: #f7ede1;
     color: #25282d;
     font-weight: 700;
@@ -606,7 +794,7 @@ body {
 
 
 /* ==================================================
-   9. FINDINGS: "WHAT WE SEE" + LIMITATIONS
+   12. FINDINGS: "WHAT WE SEE", COMPARE KPIs, LIMITATIONS
 ================================================== */
 
 .what-we-see {
@@ -621,6 +809,12 @@ body {
     background-color: #faf8f5;
 }
 
+.age-finding,
+.road-finding,
+.where-how-finding {
+    padding: 26px 30px;
+}
+
 .finding-copy h4 {
     color: #25282d;
     font-size: 23px;
@@ -632,13 +826,13 @@ body {
     max-width: 650px;
 }
 
-/* ----- Small KPI boxes ----- */
-
 .finding-kpis {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
 }
+
+/* ----- Small KPI boxes (steps 1-2) ----- */
 
 .small-kpi {
     width: 132px;
@@ -667,194 +861,7 @@ body {
     font-weight: 600;
 }
 
-/* ----- Limitations ----- */
-
-.limitations {
-    margin-top: 30px;
-    padding-top: 14px;
-    border-top: 1px solid #bdbdbd;
-}
-
-
-/* ==================================================
-   10. STEP 2: CHANGE OVER TIME
-================================================== */
-
-.change-section {
-    width: 100%;
-    margin-top: 68px;
-    scroll-margin-top: 95px;
-}
-
-.change-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-}
-
-.change-content {
-    padding-top: 84px;
-}
-
-.change-label {
-    color: #b84a27;
-    font-size: 14px;
-    letter-spacing: 1px;
-    margin-bottom: 30px;
-}
-
-.change-heading {
-    font-size: clamp(36px, 4.5vw, 52px);
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 22px;
-}
-
-/* ----- Card ----- */
-
-.change-card {
-    width: 100%;
-    padding: 38px 28px 32px;
-    background-color: #ffffff;
-    border: 1px solid #d7d7d7;
-    border-radius: 21px;
-}
-
-.change-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    margin-bottom: 18px;
-    border-radius: 30px;
-    background-color: #f7ede1;
-    color: #d9822b;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-}
-
-.change-title {
-    max-width: 1100px;
-    color: #25282d;
-    font-size: 29px;
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    margin-bottom: 26px;
-}
-
-.change-intro,
-.change-explanation {
-    color: black;
-    font-size: 17px;
-    line-height: 1.35;
-    letter-spacing: 0.25px;
-}
-
-.change-intro {
-    margin-bottom: 14px;
-}
-
-.change-explanation {
-    margin-bottom: 30px;
-}
-
-/* ----- Three KPI cards ----- */
-
-.change-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 12px;
-}
-
-.change-kpi {
-    min-height: 154px;
-    padding: 16px 18px;
-    border: 1px solid #d8d8d8;
-    border-radius: 24px;
-    background-color: #faf8f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 10px;
-}
-
-.change-kpi-label {
-    color: #344b61;
-    font-size: 15px;
-    letter-spacing: 0.3px;
-}
-
-.change-kpi-value {
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-}
-
-.first-value,
-.share-value {
-    color: #ad503b;
-}
-
-.second-value {
-    color: #507875;
-}
-
-.change-kpi-note {
-    max-width: 300px;
-    color: #344b61;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: 0.2px;
-}
-
-/* ----- Chart 2 ----- */
-
-.change-chart-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-    margin: 30px 0 24px;
-}
-
-#chart2-population-index {
-    width: 100%;
-    min-height: 390px;
-}
-
-/* ----- Next-section prompt ----- */
-
-.change-next-prompt {
-    margin: 76px 24px 0;
-    color: #b84a27;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.4;
-}
-
-
-/* ==================================================
-   11. STEP 2: COMPARISON FINDINGS (chart 2)
-================================================== */
-
-.comparison-finding {
-    margin-top: 28px;
-    margin-bottom: 0;
-    padding: 24px 28px;
-}
-
-.comparison-finding .finding-copy p {
-    max-width: 720px;
-}
-
-.comparison-finding .finding-kpis {
-    gap: 18px;
-}
-
+/* Step 2: wider boxes with two-line labels */
 .comparison-finding .small-kpi {
     width: 188px;
     min-height: 105px;
@@ -870,258 +877,11 @@ body {
     font-size: 34px;
 }
 
-.comparison-limitations {
-    margin-top: 30px;
-    padding-top: 14px;
-}
+/* ----- Compare KPI boxes ("19.2% vs 8.1%", steps 3-7) ----- */
 
-
-/* ==================================================
-   12. STEP 3: AGE DISTRIBUTION (chart 3)
-================================================== */
-
-.age-section {
-    width: 100%;
-    margin-top: 68px;
-    scroll-margin-top: 95px;
-}
-
-.age-content {
-    padding-top: 84px;
-}
-
-/* Not used in the HTML yet (kept for a future label + heading like steps 1-2) */
-.age-label {
-    color: #b84a27;
-    font-size: 14px;
-    letter-spacing: 1px;
-    margin-bottom: 30px;
-}
-
-.age-heading {
-    font-size: clamp(36px, 4.5vw, 52px);
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 22px;
-}
-
-/* ----- Card ----- */
-
-.age-card {
-    width: 100%;
-    padding: 38px 28px 32px;
-    background-color: #ffffff;
-    border: 1px solid #d7d7d7;
-    border-radius: 21px;
-}
-
-.age-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    margin-bottom: 18px;
-    border-radius: 30px;
-    background-color: #f7ede1;
-    color: #d9822b;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-}
-
-.age-title {
-    max-width: 1100px;
-    color: #25282d;
-    font-size: 29px;
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    margin-bottom: 22px;
-}
-
-.age-question,
-.age-explanation {
-    color: #25282d;
-    font-size: 17px;
-    line-height: 1.35;
-    letter-spacing: 0.25px;
-}
-
-.age-question {
-    margin-bottom: 14px;
-}
-
-.age-explanation {
-    max-width: 1040px;
-    margin-bottom: 30px;
-}
-
-/* ----- Three KPI cards ----- */
-
-.age-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 12px;
-}
-
-.age-kpi {
-    min-height: 148px;
-    padding: 18px 20px;
-    border: 1px solid #d8d8d8;
-    border-radius: 24px;
-    background-color: #faf8f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 10px;
-}
-
-.age-kpi-label {
-    color: #344b61;
-    font-size: 15px;
-    letter-spacing: 0.3px;
-}
-
-.age-kpi-value {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.age-accent {
-    color: #ad503b;
-}
-
-.age-kpi-note {
-    max-width: 260px;
-    color: #344b61;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: 0.2px;
-}
-
-/* ----- Divider + chart 3 ----- */
-
-.age-chart-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-    margin: 30px 0 22px;
-}
-
-#chart3-age-distribution {
-    width: 100%;
-    min-height: 360px;
-}
-
-/* ----- Segmented pill filters (Status & Age group) ----- */
-
-#chart3-age-distribution-filter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 18px 36px;
-    margin-bottom: 22px;
-}
-
-#chart3-age-distribution-filter .chart-filters {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 18px 36px;
-    margin: 0;
-}
-
-#chart3-age-distribution-filter .filter-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-#chart3-age-distribution-filter .filter-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #25282d;
-    white-space: nowrap;
-}
-
-/* Rounded outer frame around each group of pills */
-#chart3-age-distribution-filter .filter-pills {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 4px;
-    border: 1px solid #d8d8d8;
-    border-radius: 999px;
-    background-color: #f7f5f1;
-}
-
-/* Each pill button */
-#chart3-age-distribution-filter .filter-pill {
-    appearance: none;
-    -webkit-appearance: none;
-    border: 0;
-    background-color: transparent;
-    color: #42566a;
-    font-family: 'Lato', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 8px 20px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#chart3-age-distribution-filter .filter-pill:hover:not(.is-active):not([aria-pressed="true"]) {
-    color: #25282d;
-}
-
-#chart3-age-distribution-filter .filter-pill:focus-visible {
-    outline: 2.5px solid #a65338;
-    outline-offset: 2px;
-}
-
-/* Selected pill: Status = dark (#1f2833), Age group = warm (#c88636) */
-#chart3-age-distribution-filter .filter-pills--dark .filter-pill.is-active,
-#chart3-age-distribution-filter .filter-pills--dark .filter-pill[aria-pressed="true"] {
-    background-color: #1f2833;
-    color: #ffffff;
-}
-
-#chart3-age-distribution-filter .filter-pills--warm .filter-pill.is-active,
-#chart3-age-distribution-filter .filter-pills--warm .filter-pill[aria-pressed="true"] {
-    background-color: #c88636;
-    color: #ffffff;
-}
-
-/* ----- What we see + comparison KPIs ----- */
-
-.age-finding {
-    margin-top: 28px;
-    margin-bottom: 0;
-    padding: 26px 30px;
-}
-
-.age-finding .finding-copy p {
-    max-width: 680px;
-}
-
-.age-finding-kpis {
-    gap: 18px;
-}
-
-.age-compare-kpi {
+.age-compare-kpi,
+.road-compare-kpi,
+.where-how-compare-kpi {
     width: 156px;
     min-height: 152px;
     padding: 18px 14px;
@@ -1136,753 +896,55 @@ body {
     text-align: center;
 }
 
-.age-compare-label {
-    font-size: 12px;
-    letter-spacing: 0.4px;
-    color: #25282d;
-}
-
-.age-compare-values {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.age-compare-values strong {
-    color: #ad503b;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.age-vs {
-    color: #ad503b;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.1;
-}
-
-.age-limitations {
-    margin-top: 30px;
-    padding-top: 16px;
-}
-
-/* ----- Next-section prompt ----- */
-
-.age-next-prompt {
-    margin: 76px 24px 0;
-    color: #b84a27;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.4;
-}
-
-
-/* ==================================================
-12b. STEP 4: ROAD USER DISTRIBUTION (chart 4)
-================================================== */
-
-.road-section {
-    width: 100%;
-    margin-top: 68px;
-    scroll-margin-top: 95px;
-}
-
-.road-content {
-    padding-top: 84px;
-}
-
-/* ----- Card ----- */
-
-.road-card {
-    width: 100%;
-    padding: 38px 28px 32px;
-    background-color: #ffffff;
-    border: 1px solid #d7d7d7;
-    border-radius: 21px;
-}
-
-.road-badge {
-    display: inline-block;
-    padding: 6px 14px;
-    margin-bottom: 18px;
-    border-radius: 30px;
-    background-color: #f7ede1;
-    color: #d9822b;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-}
-
-.road-title {
-    max-width: 1100px;
-    color: #25282d;
-    font-size: 29px;
-    line-height: 1.12;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-    margin-bottom: 22px;
-}
-
-.road-question,
-.road-explanation {
-    color: #25282d;
-    font-size: 17px;
-    line-height: 1.35;
-    letter-spacing: 0.25px;
-}
-
-.road-question {
-    margin-bottom: 14px;
-}
-
-.road-explanation {
-    max-width: 1040px;
-    margin-bottom: 30px;
-}
-
-/* ----- Three KPI cards ----- */
-
-.road-kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 12px;
-}
-
-.road-kpi {
-    min-height: 148px;
-    padding: 18px 20px;
-    border: 1px solid #d8d8d8;
-    border-radius: 24px;
-    background-color: #faf8f5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 10px;
-}
-
-.road-kpi-label {
-    color: #344b61;
-    font-size: 15px;
-    letter-spacing: 0.3px;
-}
-
-.road-kpi-value {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-}
-
-.road-accent {
-    color: #ad503b;
-}
-
-.road-kpi-note {
-    max-width: 260px;
-    color: #344b61;
-    font-size: 14px;
-    line-height: 1.3;
-    letter-spacing: 0.2px;
-}
-
-/* ----- Divider + chart 4 ----- */
-
-.road-chart-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-    margin: 30px 0 22px;
-}
-
-#chart4-road-user-distribution {
-    width: 100%;
-    min-height: 360px;
-}
-
-/* ----- Segmented pill filters (Status & Road user) ----- */
-
-#chart4-road-user-distribution-filter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 18px 36px;
-    margin-bottom: 22px;
-}
-
-#chart4-road-user-distribution-filter .chart-filters {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 18px 36px;
-    margin: 0;
-}
-
-#chart4-road-user-distribution-filter .filter-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-#chart4-road-user-distribution-filter .filter-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #25282d;
-    white-space: nowrap;
-}
-
-#chart4-road-user-distribution-filter .filter-pills {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 4px;
-    border: 1px solid #d8d8d8;
-    border-radius: 999px;
-    background-color: #f7f5f1;
-}
-
-#chart4-road-user-distribution-filter .filter-pill {
-    appearance: none;
-    -webkit-appearance: none;
-    border: 0;
-    background-color: transparent;
-    color: #42566a;
-    font-family: 'Lato', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 8px 20px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#chart4-road-user-distribution-filter .filter-pill:hover:not(.is-active):not([aria-pressed="true"]) {
-    color: #25282d;
-}
-
-#chart4-road-user-distribution-filter .filter-pill:focus-visible {
-    outline: 2.5px solid #a65338;
-    outline-offset: 2px;
-}
-
-#chart4-road-user-distribution-filter .filter-pills--dark .filter-pill.is-active,
-#chart4-road-user-distribution-filter .filter-pills--dark .filter-pill[aria-pressed="true"] {
-    background-color: #1f2833;
-    color: #ffffff;
-}
-
-#chart4-road-user-distribution-filter .filter-pills--warm .filter-pill.is-active,
-#chart4-road-user-distribution-filter .filter-pills--warm .filter-pill[aria-pressed="true"] {
-    background-color: #c88636;
-    color: #ffffff;
-}
-
-/* ----- What we see + comparison KPIs ----- */
-
-.road-finding {
-    margin-top: 28px;
-    margin-bottom: 0;
-    padding: 26px 30px;
-}
-
-.road-finding .finding-copy p {
-    max-width: 680px;
-}
-
-.road-finding-kpis {
-    gap: 18px;
-}
-
 .road-compare-kpi {
-    width: 156px;
     min-height: 168px;
-    padding: 18px 14px;
-    border: 1px solid #d8d8d8;
-    border-radius: 24px;
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    text-align: center;
 }
 
-.road-compare-label {
+.age-compare-label,
+.road-compare-label,
+.where-how-compare-label {
     font-size: 12px;
     line-height: 1.25;
     letter-spacing: 0.4px;
     color: #25282d;
 }
 
-.road-compare-values {
+.age-compare-values,
+.road-compare-values,
+.where-how-compare-values {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
 }
 
-.road-compare-values strong {
+.age-compare-values strong,
+.road-compare-values strong,
+.where-how-compare-values strong {
     color: #ad503b;
     font-size: 28px;
     font-weight: 700;
     line-height: 1.1;
 }
 
-.road-vs {
-    color: #ad503b;
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.1;
-}
-
-.road-limitations {
-    margin-top: 30px;
-    padding-top: 16px;
-}
-
-/* ----- Next-section prompt ----- */
-
-.road-next-prompt {
-    margin: 76px 24px 0;
-    color: #b84a27;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.4;
-}
-/* ----- Segmented pill filters (Status & Road user) ----- */
-
-#chart4-road-user-distribution-filter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 18px 36px;
-    margin-bottom: 22px;
-}
-
-#chart4-road-user-distribution-filter .chart-filters {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    width: 100%;
-    gap: 18px 36px;
-    margin: 0;
-}
-
-#chart4-road-user-distribution-filter .filter-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-#chart4-road-user-distribution-filter .filter-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #25282d;
-    white-space: nowrap;
-}
-
-#chart4-road-user-distribution-filter .filter-pills {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 4px;
-    border: 1px solid #d8d8d8;
-    border-radius: 999px;
-    background-color: #f7f5f1;
-}
-
-#chart4-road-user-distribution-filter .filter-pill {
-    appearance: none;
-    -webkit-appearance: none;
-    border: 0;
-    background-color: transparent;
-    color: #42566a;
-    font-family: 'Lato', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 8px 20px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#chart4-road-user-distribution-filter .filter-pill:hover:not(.is-active):not([aria-pressed="true"]) {
-    color: #25282d;
-}
-
-#chart4-road-user-distribution-filter .filter-pill:focus-visible {
-    outline: 2.5px solid #a65338;
-    outline-offset: 2px;
-}
-
-#chart4-road-user-distribution-filter .filter-pills--dark .filter-pill.is-active,
-#chart4-road-user-distribution-filter .filter-pills--dark .filter-pill[aria-pressed="true"] {
-    background-color: #1f2833;
-    color: #ffffff;
-}
-
-#chart4-road-user-distribution-filter .filter-pills--warm .filter-pill.is-active,
-#chart4-road-user-distribution-filter .filter-pills--warm .filter-pill[aria-pressed="true"] {
-    background-color: #c88636;
-    color: #ffffff;
-}
-
-/* ==================================================
-12c. SPLIT HORIZONTAL 70 / 30 (CHART LEFT + FIGURES RIGHT)
-================================================== */
-
-.where-how-section {
-    width: 100%;
-    margin-top: 68px;
-    scroll-margin-top: 95px;
-}
-
-.where-how-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #bdbdbd;
-}
-
-.where-how-content {
-    padding-top: 72px;
-}
-
-.where-how-label {
-    color: #b84a27;
-    font-size: 13px;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-}
-
-.where-how-heading {
-    font-size: clamp(34px, 4.2vw, 48px);
-    line-height: 1.15;
-    font-weight: 700;
-    color: #25282d;
-    margin-bottom: 34px;
-}
-
-/* 70% chart / 30% figures, right column stays compact when table opens */
-.split-chart-row {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-    gap: 24px;
-    align-items: start;
-    margin-bottom: 32px;
-}
-
-.where-how-card {
-    display: flex;
-    flex-direction: column;
-    background-color: #ffffff;
-    border: 1px solid #d7d7d7;
-    border-radius: 21px;
-    padding: 34px 28px 28px;
-    height: auto;
-}
-
-.where-how-badge {
-    display: inline-block;
-    align-self: flex-start;
-    padding: 6px 14px;
-    margin-bottom: 18px;
-    border-radius: 30px;
-    background-color: #f7ede1;
-    color: #d9822b;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.7px;
-}
-
-.where-how-title {
-    color: #25282d;
-    font-size: 27px;
-    line-height: 1.18;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.where-how-question,
-.where-how-explanation {
-    color: #42566a;
-    font-size: 16px;
-    line-height: 1.45;
-}
-
-.where-how-question {
-    margin-bottom: 14px;
-}
-
-.where-how-explanation {
-    margin-bottom: 24px;
-}
-
-.where-how-chart-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #d8d8d8;
-    margin: 6px 0 22px;
-}
-
-#chart5-remoteness-distribution,
-#chart6-counterparty {
-    width: 100%;
-    min-height: 260px;
-}
-
-/* Segmented pill filters for Chart 5 & Chart 6 */
-#chart5-remoteness-distribution-filter,
-#chart6-counterparty-filter {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px 24px;
-    margin-bottom: 18px;
-}
-
-#chart5-remoteness-distribution-filter .chart-filters,
-#chart6-counterparty-filter .chart-filters {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    width: 100%;
-    margin: 0;
-}
-
-#chart5-remoteness-distribution-filter .filter-group,
-#chart6-counterparty-filter .filter-group {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-#chart5-remoteness-distribution-filter .filter-label,
-#chart6-counterparty-filter .filter-label {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: #25282d;
-    white-space: nowrap;
-}
-
-#chart5-remoteness-distribution-filter .filter-pills,
-#chart6-counterparty-filter .filter-pills {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 4px;
-    border: 1px solid #d8d8d8;
-    border-radius: 999px;
-    background-color: #f7f5f1;
-}
-
-#chart5-remoteness-distribution-filter .filter-pill,
-#chart6-counterparty-filter .filter-pill {
-    appearance: none;
-    -webkit-appearance: none;
-    border: 0;
-    background-color: transparent;
-    color: #42566a;
-    font-family: 'Lato', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 7px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-#chart5-remoteness-distribution-filter .filter-pill:hover:not(.is-active):not([aria-pressed="true"]),
-#chart6-counterparty-filter .filter-pill:hover:not(.is-active):not([aria-pressed="true"]) {
-    color: #25282d;
-}
-
-#chart5-remoteness-distribution-filter .filter-pill:focus-visible,
-#chart6-counterparty-filter .filter-pill:focus-visible {
-    outline: 2.5px solid #a65338;
-    outline-offset: 2px;
-}
-
-#chart5-remoteness-distribution-filter .filter-pills--dark .filter-pill.is-active,
-#chart5-remoteness-distribution-filter .filter-pills--dark .filter-pill[aria-pressed="true"],
-#chart6-counterparty-filter .filter-pills--dark .filter-pill.is-active,
-#chart6-counterparty-filter .filter-pills--dark .filter-pill[aria-pressed="true"] {
-    background-color: #1f2833;
-    color: #ffffff;
-}
-
-#chart5-remoteness-distribution-filter .filter-pills--warm .filter-pill.is-active,
-#chart5-remoteness-distribution-filter .filter-pills--warm .filter-pill[aria-pressed="true"],
-#chart6-counterparty-filter .filter-pills--warm .filter-pill.is-active,
-#chart6-counterparty-filter .filter-pills--warm .filter-pill[aria-pressed="true"] {
-    background-color: #c88636;
-    color: #ffffff;
-}
-
-/* Right column (30%): figures, What we see & limitations */
-.split-chart-side {
-    gap: 20px;
-    padding: 24px 20px;
-}
-
-.split-top-kpis {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.split-top-kpi-card {
-    padding: 16px 14px;
-    border: 1px solid #dcdcdc;
-    border-radius: 18px;
-    background-color: #ffffff;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.split-top-kpi-sub {
-    font-size: 13px;
-    color: #555e68;
-}
-
-.split-top-kpi-main {
-    font-size: 24px;
-    line-height: 1.15;
-    font-weight: 700;
-    color: #ad503b;
-}
-
-.split-top-kpi-foot {
-    font-size: 12px;
-    line-height: 1.35;
-    color: #555e68;
-}
-
-.where-how-finding {
-    margin: 0;
-    padding: 20px 16px;
-    border-radius: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-}
-
-.where-how-finding .finding-copy p {
-    max-width: none;
-    color: #42566a;
-    font-size: 15px;
-    line-height: 1.45;
-}
-
-.where-how-finding-kpis {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.where-how-compare-kpi {
-    flex: 1 1 100px;
-    min-height: 118px;
-    padding: 12px 10px;
-    border: 1px solid #d8d8d8;
-    border-radius: 18px;
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    text-align: center;
-}
-
-.where-how-compare-label {
-    font-size: 11px;
-    letter-spacing: 0.4px;
-    color: #25282d;
-}
-
-.where-how-compare-values {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-}
-
-.where-how-compare-values strong {
-    color: #ad503b;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.1;
-}
-
+.age-vs,
+.road-vs,
 .where-how-vs {
     color: #ad503b;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 1.1;
 }
 
-.split-side-limitations {
-    margin: 0;
-    color: #42566a;
-    font-size: 14px;
-    line-height: 1.45;
+/* ----- Limitations ----- */
+
+.limitations,
+.where-how-limitations {
+    margin-top: 30px;
+    padding-top: 14px;
+    border-top: 1px solid #bdbdbd;
 }
 
-@media (max-width: 900px) {
-    .split-chart-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    .where-how-card {
-        padding: 24px 16px 20px;
-        border-radius: 17px;
-    }
-
-    .where-how-title {
-        font-size: 22px;
-    }
-
-    .where-how-question,
-    .where-how-explanation,
-    .where-how-finding .finding-copy p {
-        font-size: 14px;
-    }
-}
 
 /* ==================================================
    13. RESPONSIVE: TABLET (max-width: 900px)
@@ -1890,7 +952,7 @@ body {
 
 @media (max-width: 900px) {
 
-    /* Header */
+    /* ----- Header ----- */
     .header-inner {
         flex-direction: column;
         gap: 14px;
@@ -1907,7 +969,7 @@ body {
         padding: 65px 28px 55px;
     }
 
-    /* Step 1 */
+    /* ----- Step 1 ----- */
     .trend-summary {
         grid-template-columns: 1fr;
     }
@@ -1918,7 +980,23 @@ body {
         justify-self: end;
     }
 
-    /* Findings */
+    /* ----- KPI grids (steps 2-7): 2 columns, last card full width ----- */
+    .change-kpi-grid,
+    .age-kpi-grid,
+    .road-kpi-grid,
+    .where-how-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .change-kpi-grid > :last-child,
+    .age-kpi-grid > :last-child,
+    .road-kpi-grid > :last-child,
+    .where-how-kpi-grid > :last-child {
+        grid-column: 1 / -1;
+    }
+
+    /* ----- Findings: stack text above KPIs ----- */
     .what-we-see {
         grid-template-columns: 1fr;
         margin-left: 2%;
@@ -1927,67 +1005,7 @@ body {
 
     .finding-kpis {
         justify-content: flex-start;
-    }
-
-    /* Step 2 */
-    .change-kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-    .change-kpi:last-child {
-        grid-column: 1 / -1;
-    }
-
-    /* Step 2: comparison findings */
-    .comparison-finding {
-        grid-template-columns: 1fr;
-    }
-
-    .comparison-finding .finding-kpis {
-        justify-content: flex-start;
         flex-wrap: wrap;
-    }
-
-    /* Step 3 (new) */
-    .age-kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-    .age-kpi:last-child {
-        grid-column: 1 / -1;
-    }
-
-    .age-finding {
-        grid-template-columns: 1fr;
-    }
-
-    .age-finding-kpis {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .road-kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-    }
-
-    .road-kpi:last-child {
-        grid-column: 1 / -1;
-    }
-
-    .road-finding {
-        grid-template-columns: 1fr;
-    }
-
-    .road-finding-kpis {
-        justify-content: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .where-how-grid {
-        grid-template-columns: 1fr;
     }
 }
 
@@ -2026,8 +1044,7 @@ body {
     }
 
     /* ----- Hero + reading guide ----- */
-    .section-label,
-    .national-label {
+    .section-label {
         font-size: 12px;
     }
 
@@ -2050,45 +1067,94 @@ body {
         padding: 19px;
     }
 
-    .colour-legend {
-        gap: 16px 22px;
-    }
-
-    .legend-title {
-        width: 100%;
-    }
-
     .scroll-container {
         margin-top: 65px;
     }
 
-    /* ----- Step 1 ----- */
-    .national-section {
+    /* ----- Shared section layout ----- */
+    .national-section,
+    .change-section,
+    .age-section,
+    .road-section,
+    .where-how-section {
         margin-top: 55px;
     }
 
-    .national-content {
+    .national-content,
+    .change-content,
+    .age-content,
+    .road-content,
+    .where-how-content {
         padding-top: 55px;
     }
 
-    .national-heading {
+    .national-label,
+    .change-label,
+    .where-how-label {
+        font-size: 12px;
+    }
+
+    .national-heading,
+    .change-heading,
+    .where-how-heading {
         font-size: 36px;
     }
 
-    .trend-card {
+    .next-prompt,
+    .change-next-prompt,
+    .age-next-prompt,
+    .road-next-prompt {
+        margin: 55px 5px 0;
+        font-size: 19px;
+    }
+
+    /* ----- Shared cards ----- */
+    .trend-card,
+    .change-card,
+    .age-card,
+    .road-card,
+    .where-how-card {
         padding: 24px 16px 20px;
         border-radius: 17px;
     }
 
-    .trend-title {
+    .trend-badge,
+    .change-badge,
+    .age-badge,
+    .road-badge,
+    .where-how-badge {
+        font-size: 11px;
+        padding: 6px 11px;
+        margin-bottom: 22px;
+    }
+
+    .trend-title,
+    .change-title,
+    .age-title,
+    .road-title,
+    .where-how-title {
         font-size: 23px;
+        margin-bottom: 22px;
     }
 
     .trend-intro,
     .trend-explanation,
+    .change-intro,
+    .change-explanation,
+    .age-question,
+    .age-explanation,
+    .road-question,
+    .road-explanation,
+    .where-how-question,
+    .where-how-explanation,
     .finding-copy p,
-    .limitations p {
+    .limitations p,
+    .where-how-limitations p {
         font-size: 14px;
+    }
+
+    .change-explanation {
+        margin-bottom: 22px;
     }
 
     .trend-summary {
@@ -2100,15 +1166,51 @@ body {
         max-width: none;
     }
 
-    .next-prompt {
-        margin: 55px 5px 0;
-        font-size: 19px;
+    /* ----- KPI grids: 1 column ----- */
+    .change-kpi-grid,
+    .age-kpi-grid,
+    .road-kpi-grid,
+    .where-how-kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
     }
 
-    /* ----- Chart container ----- */
+    .change-kpi-grid > :last-child,
+    .age-kpi-grid > :last-child,
+    .road-kpi-grid > :last-child,
+    .where-how-kpi-grid > :last-child {
+        grid-column: auto;
+    }
+
+    .kpi-card,
+    .change-kpi,
+    .age-kpi,
+    .road-kpi,
+    .where-how-kpi {
+        min-height: 130px;
+    }
+
+    .kpi-note,
+    .change-kpi-note,
+    .age-kpi-note,
+    .road-kpi-note,
+    .where-how-kpi-note {
+        font-size: 13px;
+    }
+
+    /* ----- Chart container + filters ----- */
     .chart-container {
         min-height: 280px;
         overflow-x: auto;
+    }
+
+    .filter-pills {
+        border-radius: 18px;
+    }
+
+    .filter-pill {
+        padding: 7px 14px;
+        font-size: 13px;
     }
 
     /* ----- Findings ----- */
@@ -2125,247 +1227,14 @@ body {
         gap: 10px;
     }
 
-    .small-kpi {
-        flex: 1;
-        width: auto;
-        min-width: 0;
-    }
-
-    /* ----- Step 2 ----- */
-    .change-section {
-        margin-top: 55px;
-    }
-
-    .change-content {
-        padding-top: 55px;
-    }
-
-    .change-label {
-        font-size: 12px;
-    }
-
-    .change-heading {
-        font-size: 36px;
-    }
-
-    .change-card {
-        padding: 24px 16px 20px;
-        border-radius: 17px;
-    }
-
-    .change-badge {
-        font-size: 11px;
-        padding: 6px 11px;
-        margin-bottom: 22px;
-    }
-
-    .change-title {
-        font-size: 23px;
-        margin-bottom: 22px;
-    }
-
-    .change-intro,
-    .change-explanation {
-        font-size: 14px;
-    }
-
-    .change-explanation {
-        margin-bottom: 22px;
-    }
-
-    .change-kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .change-kpi:last-child {
-        grid-column: auto;
-    }
-
-    .change-kpi {
-        min-height: 130px;
-    }
-
-    .change-kpi-label {
-        font-size: 16px;
-    }
-
-    .change-kpi-value {
-        font-size: 30px;
-    }
-
-    .change-kpi-note {
-        font-size: 13px;
-    }
-
-    #chart2-population-index {
-        min-height: 280px;
-        overflow-x: auto;
-    }
-
-    .change-next-prompt {
-        margin: 55px 5px 0;
-        font-size: 19px;
-    }
-
-    /* ----- Step 2: comparison findings ----- */
-    .comparison-finding .small-kpi {
-        flex: 1;
-        width: auto;
-        min-width: 0;
-    }
-
-    /* ----- Step 3 ----- */
-    .age-section {
-        margin-top: 55px;
-    }
-
-    .age-content {
-        padding-top: 55px;
-    }
-
-    .age-card {
-        padding: 24px 16px 20px;
-        border-radius: 17px;
-    }
-
-    .age-badge {
-        font-size: 11px;
-        padding: 6px 11px;
-        margin-bottom: 22px;
-    }
-
-    .age-title {
-        font-size: 23px;
-    }
-
-    .age-question,
-    .age-explanation {
-        font-size: 14px;
-    }
-
-    .age-kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .age-kpi:last-child {
-        grid-column: auto;
-    }
-
-    .age-kpi {
-        min-height: 130px;
-    }
-
-    #chart3-age-distribution {
-        min-height: 280px;
-        overflow-x: auto;
-    }
-
-    #chart3-age-distribution-filter .filter-pills {
-        border-radius: 18px;
-    }
-
-    #chart3-age-distribution-filter .filter-pill {
-        padding: 7px 14px;
-        font-size: 13px;
-    }
-
-    .age-finding {
-        padding: 20px 17px;
-    }
-
-    .age-compare-kpi {
+    .small-kpi,
+    .comparison-finding .small-kpi,
+    .age-compare-kpi,
+    .road-compare-kpi,
+    .where-how-compare-kpi {
         flex: 1;
         width: auto;
         min-width: 0;
         min-height: 130px;
     }
-
-    .age-next-prompt {
-        margin: 55px 5px 0;
-        font-size: 19px;
-    }
-
-    .road-section {
-        margin-top: 55px;
-    }
-
-    .road-content {
-        padding-top: 55px;
-    }
-
-    .road-card {
-        padding: 24px 16px 20px;
-        border-radius: 17px;
-    }
-
-    .road-badge {
-        font-size: 11px;
-        padding: 6px 11px;
-        margin-bottom: 22px;
-    }
-
-    .road-title {
-        font-size: 23px;
-    }
-
-    .road-question,
-    .road-explanation {
-        font-size: 14px;
-    }
-
-    .road-kpi-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .road-kpi:last-child {
-        grid-column: auto;
-    }
-
-    .road-kpi {
-        min-height: 130px;
-    }
-
-    #chart4-road-user-distribution {
-        min-height: 280px;
-        overflow-x: auto;
-    }
-
-    #chart4-road-user-distribution-filter .filter-pills {
-        border-radius: 18px;
-    }
-
-    #chart4-road-user-distribution-filter .filter-pill {
-        padding: 7px 14px;
-        font-size: 13px;
-    }
-
-    .road-finding {
-        padding: 20px 17px;
-    }
-
-    .road-compare-kpi {
-        flex: 1;
-        width: auto;
-        min-width: 0;
-        min-height: 130px;
-    }
-
-    .road-next-prompt {
-        margin: 55px 5px 0;
-        font-size: 19px;
-    }
-
-    #chart4-road-user-distribution-filter .filter-pills {
-        border-radius: 18px;
-    }
-
-    #chart4-road-user-distribution-filter .filter-pill {
-        padding: 7px 14px;
-        font-size: 13px;
-    }
-
-    
 }

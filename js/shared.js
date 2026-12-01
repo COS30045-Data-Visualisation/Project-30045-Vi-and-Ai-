@@ -26,10 +26,14 @@ export function getDims(selector, { categories = [] } = {}) {
     const margin = { top: 36, right: narrow ? 16 : 84, bottom: 60, left: narrow ? 74 : 96 };
     const width = W - margin.left - margin.right;
 
+    // Long category names wrap onto several lines instead of rotating.
+    // Rotation is only used on narrow screens, where wrapping would not fit.
     const maxLen = d3.max(categories, c => String(c).length) || 0;
-    const rotate = categories.length > 0 && maxLen * 7.5 > (width / categories.length) * 0.85;
+    const rotate = narrow && categories.length > 0 && maxLen * 7.5 > (width / categories.length) * 0.85;
     if (rotate) {
         margin.bottom = Math.min(170, Math.ceil(maxLen * 7.5 * 0.58) + 60);
+    } else if (categories.length > 0 && maxLen * 7.5 > (width / categories.length) * 0.85) {
+        margin.bottom = 100; // room for up to 3 wrapped lines
     }
 
     const H = (narrow ? 420 : 500) + (margin.bottom - 60);
@@ -307,6 +311,34 @@ export function addPatterns(g, prefix, names, colors) {
 
     return { fill: name => `url(#${prefix}-${names.indexOf(name)})` };
 }
+// Wrap long x-axis labels onto multiple lines, centred under each tick.
+export function wrapTickLabels(axisGroup, maxWidth) {
+    axisGroup.selectAll('.tick text').each(function () {
+        const text = d3.select(this);
+        const words = text.text().split(/\s+/).reverse();
+        const dy = parseFloat(text.attr('dy')) || 0.71;
+        let line = [];
+        let word;
+
+        // The tspans carry the vertical offset, so clear it from the <text> itself
+        text.text(null).attr('dy', null);
+        let tspan = text.append('tspan').attr('x', 0).attr('dy', `${dy}em`);
+
+        while ((word = words.pop())) {
+            line.push(word);
+            tspan.text(line.join(' '));
+            if (tspan.node().getComputedTextLength() > maxWidth && line.length > 1) {
+                line.pop();
+                tspan.text(line.join(' '));
+                line = [word];
+                tspan = text.append('tspan')
+                    .attr('x', 0)
+                    .attr('dy', '1.1em')
+                    .text(word);
+            }
+        }
+    });
+}
 
 // Initialize x/y axes and horizontal gridlines; returns updateX() and updateY(transition).
 export function setupGridAndAxes(svg, x, y, dims, { xFmt, xTicks, yFmt, rotate = false } = {}) {
@@ -334,6 +366,12 @@ export function setupGridAndAxes(svg, x, y, dims, { xFmt, xTicks, yFmt, rotate =
 
     const updateX = () => {
         xAxis.call(makeXAxis()).attr('font-size', 14);
+
+        // Band scales (bar charts): wrap long labels to the width of one group
+        if (!rotate && typeof x.step === 'function') {
+            wrapTickLabels(xAxis, x.step() - 10);
+        }
+
         if (rotate) {
             xAxis.selectAll('text')
                 .attr('transform', 'rotate(-35)')
