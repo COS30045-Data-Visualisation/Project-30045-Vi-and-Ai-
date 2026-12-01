@@ -16,6 +16,16 @@
     z-index: 10;
 }
 
+.chart-tooltip .tooltip-change {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: #ffe082;
+    color: #111;
+    font-weight: bold;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
