@@ -53,10 +53,18 @@ export function renderBarChart(selector, data, {
         (!filters.category || d.category === filters.category)
     );
 
+    const hasHospitalisationCounts = data.some(d => d.tooltipValue !== undefined);
+    const tableHeaders = [xLabel, 'Status', yLabel];
+    const numericColumns = [2];
+    if (hasHospitalisationCounts) {
+        tableHeaders.push('Hospitalisations');
+        numericColumns.push(3);
+    }
+
     const table = createDataTable(selector, {
         caption: `${yLabel} by ${xLabel.toLowerCase()} and status`,
-        headers: [xLabel, 'Status', yLabel],
-        numericCols: [2]
+        headers: tableHeaders,
+        numericCols: numericColumns
     });
 
     // Describe each visible series using its total and extremes, with a special message for a single category.
@@ -197,7 +205,13 @@ export function renderBarChart(selector, data, {
 
             ensureTabStop(svg);
             setDescription(svg, [description, summarise(shown)].filter(Boolean).join(' '));
-            table.update(shown.map(d => [d.category, d.series, formatValue(d.value)]));
+            table.update(shown.map(d => {
+                const row = [d.category, d.series, formatValue(d.value)];
+                if (hasHospitalisationCounts) {
+                    row.push(d.tooltipValue === undefined ? '' : formatInteger(d.tooltipValue));
+                }
+                return row;
+            }));
 
             return shown;
         }
