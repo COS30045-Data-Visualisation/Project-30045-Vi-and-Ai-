@@ -19,6 +19,7 @@ import {
 const SYMBOLS = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
 const BREAK_YEARS = [2012.5, 2017.5];
 const BREAK_COLOR = '#444';
+const formatInteger = value => value.toLocaleString();
 // Format whole-number counts with the viewer's locale for readable axes and tooltip values.
 const formatPercentChange = (current, previous) => {
     if (!Number.isFinite(current) || !Number.isFinite(previous) || previous === 0) return null;
