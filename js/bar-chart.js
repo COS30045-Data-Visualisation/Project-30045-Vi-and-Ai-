@@ -54,8 +54,10 @@ export function renderBarChart(selector, data, {
     );
 
     const hasHospitalisationCounts = data.some(d => d.tooltipValue !== undefined);
+
     const tableHeaders = [xLabel, 'Status', yLabel];
     const numericColumns = [2];
+
     if (hasHospitalisationCounts) {
         tableHeaders.push('Hospitalisations');
         numericColumns.push(3);
@@ -207,9 +209,11 @@ export function renderBarChart(selector, data, {
             setDescription(svg, [description, summarise(shown)].filter(Boolean).join(' '));
             table.update(shown.map(d => {
                 const row = [d.category, d.series, formatValue(d.value)];
+
                 if (hasHospitalisationCounts) {
                     row.push(d.tooltipValue === undefined ? '' : formatInteger(d.tooltipValue));
                 }
+
                 return row;
             }));
 

@@ -19,8 +19,8 @@ import {
 const SYMBOLS = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
 const BREAK_YEARS = [2012.5, 2017.5];
 const BREAK_COLOR = '#444';
-// Format whole-number counts with the viewer's locale for readable axes and tooltip values.
 const formatInteger = value => value.toLocaleString();
+// Format whole-number counts with the viewer's locale for readable axes and tooltip values.
 const formatPercentChange = (current, previous) => {
     if (!Number.isFinite(current) || !Number.isFinite(previous) || previous === 0) return null;
     return `${d3.format('+.2f')(((current - previous) / previous) * 100)}%`;
@@ -46,6 +46,7 @@ export function renderLineChart(selector, data, {
         // Sort each series independently so lines connect observations chronologically, regardless of CSV row order.
         values: [...values].sort((a, b) => a.x - b.x)
     }));
+
     const pointBySeriesAndYear = showYearOverYearChange
         ? new Map(data.map(point => [`${point.series}|${point.x}`, point]))
         : null;
@@ -115,7 +116,7 @@ export function renderLineChart(selector, data, {
         const axes = setupGridAndAxes(svg, x, y, dims, {
             xFmt: d3.format('d'),
             xTicks: dims.narrow ? 5 : Math.max(2, yearSpan + 1),
-            yFmt: yIsPercentage ? value => `${d3.format('.3f')(value)}%` : d3.format(',')
+            yFmt: yIsPercentage ? value => `${d3.format('.0f')(value)}%` : d3.format(',')
         });
 
         const lineGenerator = d3.line()
@@ -233,6 +234,8 @@ export function renderLineChart(selector, data, {
                             .attr('stroke-width', 2);
 
                         // Provide rich visual HTML and a matching spoken label, with optional metadata only when present.
+            
+                        // Provide visual tooltip and accessible labels, including optional year-over-year change.
                         attachTooltip(
                             dots,
                             d => {
@@ -243,19 +246,23 @@ export function renderLineChart(selector, data, {
                                 const pointChangeHtml = showYearOverYearChange
                                     ? `<br/><span class="tooltip-change">Change from previous year: <b>${pointChange ?? 'unavailable'}</b></span>`
                                     : '';
+
                                 const previousIndexHtml = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
                                         ? `<br/>Population index (${d.previousYearIndex.year}): <b>${formatY(d.previousYearIndex.value)}</b>`
                                         : '<br/>Previous year population index: unavailable'
                                     : '';
+
                                 const currentCountsHtml = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined
                                     ? `<br/>${d.series} hospitalisations in ${d.x}: <b>${formatInteger(d.tooltipCounts[d.series])}</b>`
                                     : '';
+
                                 const previousCountsHtml = d.previousYearCounts !== undefined
                                     ? d.previousYearCounts
                                         ? `<br/>${d.series} hospitalisations in ${d.previousYearCounts.year}: <b>${formatInteger(d.previousYearCounts.counts[d.series])}</b>`
                                         : '<br/>Previous year hospitalisations: unavailable'
                                     : '';
+
                                 return `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${formatY(d.y)}</b>${previousIndexHtml}${pointChangeHtml}${currentCountsHtml}${previousCountsHtml}`;
                             },
                             d => {
@@ -266,23 +273,26 @@ export function renderLineChart(selector, data, {
                                 const pointChangeAria = showYearOverYearChange
                                     ? `, change from previous year ${pointChange ?? 'unavailable'}`
                                     : '';
+
                                 const previousIndexAria = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
                                         ? `, population index in ${d.previousYearIndex.year} ${formatY(d.previousYearIndex.value)}`
                                         : ', previous year population index unavailable'
                                     : '';
+
                                 const currentCountsAria = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined
                                     ? `, ${d.series} hospitalisations in ${d.x} ${formatInteger(d.tooltipCounts[d.series])}`
                                     : '';
+
                                 const previousCountsAria = d.previousYearCounts !== undefined
                                     ? d.previousYearCounts
                                         ? `, ${d.series} hospitalisations in ${d.previousYearCounts.year} ${formatInteger(d.previousYearCounts.counts[d.series])}`
                                         : ', previous year hospitalisations unavailable'
                                     : '';
+
                                 return `${d.series}, ${xLabel} ${d.x}: ${formatY(d.y)}${previousIndexAria}${pointChangeAria}${currentCountsAria}${previousCountsAria}`;
                             }
                         );
-
                         return group;
                     },
                     update => update,

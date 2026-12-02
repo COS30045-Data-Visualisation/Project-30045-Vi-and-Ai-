@@ -2,58 +2,1115 @@
 <!-- Document type declaration for standards-mode HTML5 rendering. -->
 <html lang="en">
 <head>
-    <!-- Character encoding to correctly display symbols and punctuation in text. -->
     <meta charset="UTF-8">
     <!-- Responsive viewport settings for proper scaling on mobile/tablet screens. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Browser tab title describing the dashboard/page content. -->
-    <title>Hospitalised Road Injuries — First Nations Status</title>
-    <!-- Shared page and chart accessibility styles. -->
-    <link rel="stylesheet" href="css/stylesinchart.css">
+    <title>First Nations Road Safety</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Additional supplied datasets: Chart 1 to Chart 7 -->
-    <section class="chart-section">
-        <h2 class="chart-heading">Total hospitalisations over calendar year</h2>
-        <div class="chart-container" id="chart1-national-trend"></div>
-    </section>
 
-    <section class="chart-section">
-        <h2 class="chart-heading">Population index by First Nations status</h2>
-        <div class="chart-container" id="chart2-population-index"></div>
-    </section>
+    <!-- ==================================================
+         SITE HEADER (brand + navigation)
+    ================================================== -->
+    <header class="site-header">
+        <div class="header-inner">
 
-    <section class="chart-section">
-        <h2 class="chart-heading">Population pyramid by age group</h2>
-        <div id="chart3-age-distribution-filter" class="chart-filter"></div>
-        <div class="chart-container" id="chart3-age-distribution"></div>
-    </section>
+            <div class="site-brand">
+                <span class="brand-dot"></span>
+                <span class="brand-name">First Nations Road Safety</span>
+            </div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#overview">Overview</a>
+                <span class="nav-dot"></span>
 
-    <section class="chart-section">
-        <h2 class="chart-heading">Road-user distribution by First Nations status</h2>
-        <div class="chart-container" id="chart4-road-user-distribution"></div>
-    </section>
+                <a href="#explore-differences">Explore the Differences</a>
+                <span class="nav-dot"></span>
 
-    <section class="chart-section">
-        <h2 class="chart-heading">100% stacked remoteness by First Nations status</h2>
-        <div id="chart5-remoteness-distribution-filter" class="chart-filter"></div>
-        <div class="chart-container" id="chart5-remoteness-distribution"></div>
-    </section>
+                <a href="#where-and-how">Where &amp; What</a>
+                <span class="nav-dot"></span>
 
-    <section class="chart-section">
-        <h2 class="chart-heading">Hospitalisations by counterparty and First Nations status</h2>
-        <div id="chart6-counterparty-filter" class="chart-filter"></div>
-        <div class="chart-container" id="chart6-counterparty"></div>
-    </section>
+                <a href="#burden-section">Hospital Stay</a>
+                <span class="nav-dot"></span>
 
-    <section class="chart-section">
-        <h2 class="chart-heading">Bed days per hospitalisation by age group and First Nations status</h2>
-        <div class="chart-container" id="chart7-bed-days"></div>
-    </section>
+                <a href="#conclusion-section">Conclusion</a>
+            </nav>
 
-    <!-- Load D3.js library (required by shared/chart modules and main.js). -->
+        </div>
+    </header>
+
+
+    <main class="main-content">
+
+        <!-- ==================================================
+             OVERVIEW (hero title + quote)
+        ================================================== -->
+        <section class="hero-section" id="overview">
+
+            <div class="section-label">
+                <span><b>BITRE &amp; AIHW DATA STORY</b></span>
+            </div>
+
+            <h1>First Nations Road Safety</h1>
+
+            <p class="hero-subtitle">
+                Hospitalised road crash injuries in Australia, 2011–2021
+            </p>
+
+            <blockquote class="hero-quote">
+                “About 5 in every 100 hospitalised road crash injuries involve a
+                First Nations patient.”
+            </blockquote>
+
+        </section>
+
+
+        <!-- ==================================================
+             READING GUIDE (how to read + colour legend)
+        ================================================== -->
+        <section class="reading-guide" aria-labelledby="guide-title">
+
+            <div class="guide-heading">
+                <span class="guide-icon">•</span>
+                <h2 id="guide-title">HOW TO READ THIS PAGE</h2>
+            </div>
+
+            <p class="guide-description">
+                Charts show the share of each group's hospitalisations,
+                not population-based injury rates. "Hospitalised" means
+                admitted to hospital; in-hospital deaths are excluded
+                where recorded.
+            </p>
+
+            <p class="guide-description">
+                Hover over a chart element to see the exact percentage
+                and hospitalisation count. Use Tab, Shift+Tab, or the
+                arrow keys to explore the charts.
+            </p>
+
+        </section>
+
+
+        <!-- ==================================================
+             SCROLL BUTTON
+        ================================================== -->
+        <div class="scroll-container">
+            <a href="#national-trend" class="scroll-button">
+                <b>Scroll to explore</b>
+                <span class="scroll-arrow">↓</span>
+            </a>
+        </div>
+
+
+        <!-- ==================================================
+             STEP 1: NATIONAL TREND (Chart 1)
+        ================================================== -->
+        <section class="national-section" id="national-trend">
+
+            <div class="national-divider"></div>
+
+            <div class="national-content">
+
+                <!-- Section heading -->
+                <div class="national-label"><b>01 — NATIONAL TREND</b></div>
+
+                <h2 class="national-heading">Across Australia</h2>
+
+                <article class="trend-card">
+
+                    <!-- Card header: badge, title, intro -->
+                    <div class="trend-card-header">
+                        <span class="trend-badge">ALL AUSTRALIA · 2011–2021</span>
+
+                        <h3 class="trend-title">
+                            Hospitalised road crash injuries rose by about 16%
+                            between 2011 and 2021
+                        </h3>
+
+                        <p class="trend-intro">
+                            How did the total number of road crash hospitalisations
+                            in Australia change? Before comparing First Nations and
+                            Non-Indigenous patients, here is the national picture.
+                        </p>
+                    </div>
+
+                    <!-- Explanation + KPI card -->
+                    <div class="trend-summary">
+                        <p class="trend-explanation">
+                            Each point is one calendar year. The line shows the
+                            number of hospital admissions (counts, not rates) for
+                            all Australians. Hover over a point, or focus it with
+                            the keyboard, to see the exact figure.
+                        </p>
+
+                        <div class="kpi-card">
+                            <span class="kpi-label"><b>Hospitalisations in 2021</b></span>
+                            <strong class="kpi-value">39,505</strong>
+                            <span class="kpi-note">up <b>16.1%</b> from <b>34,033</b> in <b>2011</b></span>
+                        </div>
+                    </div>
+
+                    <div class="trend-divider"></div>
+
+                    <!-- Chart 1 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart1-national-trend"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Line chart showing annual hospitalised road crash injuries in Australia from 2011 to 2021">
+                    </div>
+
+                    <!-- What we see: Chart 1 -->
+                    <section class="what-we-see" aria-labelledby="what-we-see-title">
+                        <div class="finding-copy">
+                            <h4 id="what-we-see-title">What we see</h4>
+                            <p>
+                                Hospitalisations rose from 34,033 in 2011 to
+                                39,505 in 2021 and peaked at 39,866 in 2019.
+                                They fell in 2020, then rose again in 2021.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis">
+                            <div class="small-kpi">
+                                <span><b>PEAK YEAR</b></span>
+                                <strong>2019</strong>
+                            </div>
+
+                            <div class="small-kpi">
+                                <span><b>2020 vs 2019</b></span>
+                                <strong>−4.8%</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 1 -->
+                    <div class="limitations">
+                        <p>
+                            <i>What this cannot tell us: these are counts, not rates,
+                            and the data cannot show why the numbers changed.
+                            Victoria changed how admissions are recorded from
+                            July 2012 and NSW from June 2017, so trends across
+                            those years may be affected.</i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="next-prompt">
+                    Next: how does the picture differ for First Nations and
+                    Non-Indigenous patients? <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             STEP 2: CHANGE OVER TIME (Chart 2)
+        ================================================== -->
+        <section class="change-section" id="explore-differences">
+
+            <div class="change-divider"></div>
+
+            <div class="change-content">
+
+                <!-- Section heading -->
+                <div class="change-label">
+                    <b>02 — EXPLORE THE DIFFERENCES</b>
+                </div>
+
+                <h2 class="change-heading">Explore the differences</h2>
+
+                <article class="change-card">
+
+                    <!-- Card header: badge, title, intro, explanation -->
+                    <div class="change-card-header">
+                        <span class="change-badge">
+                            CHART 02 · FIRST NATIONS VS NON-INDIGENOUS
+                        </span>
+
+                        <h3 class="change-title">
+                            First Nations hospitalisations rose by about 90.2%
+                            between 2011 and 2021, compared with about 14.9%
+                            for Non-Indigenous Australians
+                        </h3>
+
+                        <p class="change-intro">
+                            How did hospitalisations change over time in each
+                            group, relative to 2011? The two groups differ about
+                            twenty times in size, so the chart uses an index:
+                            each group's 2011 count is set to 100.
+                        </p>
+
+                        <p class="change-explanation">
+                            A value of 150 means 50% more admissions than in
+                            2011. Hover over a point, or focus it with the
+                            keyboard, to see the index and the actual number
+                            of admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="change-kpi-grid">
+
+                        <!-- KPI 1: First Nations -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                <b>First Nations, 2021</b>
+                            </span>
+
+                            <strong class="change-kpi-value first-value">
+                                190
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                <b>index (2011 = 100)</b>: <b>1,167</b> to
+                                <b>2,220</b> admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 2: Non-Indigenous -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                <b>Non-Indigenous, 2021</b>
+                            </span>
+
+                            <strong class="change-kpi-value second-value">
+                                115
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                <b>index (2011 = 100)</b>: <b>31,997</b> to
+                                <b>36,755</b> admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 3: First Nations share -->
+                        <div class="change-kpi">
+                            <span class="change-kpi-label">
+                                <b>First Nations share of admissions</b>
+                            </span>
+
+                            <strong class="change-kpi-value share-value">
+                                3.5% → 5.7%
+                            </strong>
+
+                            <span class="change-kpi-note">
+                                <b>2011</b> to <b>2021</b> (a share of counts,
+                                not a rate)
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="change-chart-divider"></div>
+
+                    <!-- Chart 2 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart2-population-index"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Line chart comparing the population index of First Nations and Non-Indigenous hospitalisations from 2011 to 2021">
+                    </div>
+
+                    <!-- What we see: Chart 2 -->
+                    <section class="what-we-see comparison-finding">
+                        <div class="finding-copy">
+                            <h4>What we see</h4>
+                            <p>
+                                First Nations hospitalisations increased overall, 
+                                reaching an index of approximately 196 in 2020 before 
+                                declining to 190 in 2021. Non-Indigenous hospitalisations 
+                                increased more slowly overall, reaching approximately 117 in 2019, 
+                                falling in 2020, and returning to approximately 115 in 2021.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis">
+                            <div class="small-kpi">
+                                <span><b>FIRST NATIONS<br>PEAK YEAR</b></span>
+                                <strong>2020</strong>
+                            </div>
+
+                            <div class="small-kpi">
+                                <span><b>NON-INDIGENOUS<br>PEAK YEAR</b></span>
+                                <strong>2019</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 2 -->
+                    <div class="limitations comparison-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: the index compares each group with
+                                itself, so it shows the speed of change in recorded
+                                hospitalisations, not which group is at higher risk. The data
+                                contains counts but no population denominators, and an increase
+                                in First Nations counts may reflect improved recording of
+                                Indigenous status as well as changes in injury occurrence.
+                                Victoria changed how admissions were recorded from July 2012
+                                and NSW from June 2017, which may affect trends across those
+                                years. Some age-table values were not published (n.p.) and are
+                                treated as unavailable rather than zero.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="change-next-prompt">
+                    Next: who are these patients?
+                    <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ==================================================
+             STEP 3: AGE DISTRIBUTION (Chart 3)
+        ================================================== -->
+        <section class="age-section" id="age-section">
+
+            <div class="age-content">
+
+                <article class="age-card">
+
+                    <!-- Card header: badge, title, question, explanation -->
+                    <div class="age-card-header">
+                        <span class="age-badge">
+                            CHART 03 · AGE GROUPS
+                        </span>
+
+                        <h3 class="age-title">
+                            Three in four First Nations hospitalisations involve people under
+                            40, against just over half for Non-Indigenous Australians
+                        </h3>
+
+                        <p class="age-question">
+                            Which age groups account for the largest share of each group's hospitalisations?
+                        </p>
+
+                        <p class="age-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations that falls in an age group.
+                            Because each group is measured against its own total, the bars can be compared even though
+                            the groups differ about twenty times in size. Hover over a bar, or focus it with the
+                            keyboard, to see the exact share and number of admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="age-kpi-grid">
+
+                        <!-- KPI 1: First Nations -->
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                <b>First Nations: largest share</b>
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                17–25
+                            </strong>
+                            <span class="age-kpi-note">
+                                <b>29.5%</b> of admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 2: Non-Indigenous -->
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                <b>Non-Indigenous: largest share</b>
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                40–64
+                            </strong>
+                            <span class="age-kpi-note">
+                                <b>33.3%</b> of admissions
+                            </span>
+                        </div>
+
+                        <!-- KPI 3: Under 40 -->
+                        <div class="age-kpi">
+                            <span class="age-kpi-label">
+                                <b>Under 40 years</b>
+                            </span>
+                            <strong class="age-kpi-value age-accent">
+                                76% vs 54%
+                            </strong>
+                            <span class="age-kpi-note">
+                                <b>First Nations</b> vs <b>Non-Indigenous</b>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="age-chart-divider"></div>
+
+                    <!-- Chart 3 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart3-age-distribution"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares across age groups for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 3 -->
+                    <section class="what-we-see age-finding" aria-labelledby="age-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="age-finding-title">What we see</h4>
+                            <p>
+                                The age distribution shows a younger profile among recorded First 
+                                Nations hospitalisations. Around 75.7% were among people aged under 40, 
+                                compared with 53.8% of Non-Indigenous hospitalisations. The largest age 
+                                group for First Nations people was 17–25 (29.5%), while the largest group 
+                                for Non-Indigenous people was 40–64 (33.3%). People aged 65 and over accounted 
+                                for 13.0% of Non-Indigenous hospitalisations, compared with 2.2% of First Nations hospitalisations.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis age-finding-kpis">
+                            <div class="age-compare-kpi">
+                                <span class="age-compare-label"><b>UNDER 17</b></span>
+                                <div class="age-compare-values">
+                                    <strong>19.2%</strong>
+                                    <span class="age-vs">vs</span>
+                                    <strong>8.1%</strong>
+                                </div>
+                            </div>
+
+                            <div class="age-compare-kpi">
+                                <span class="age-compare-label"><b>65 AND OVER</b></span>
+                                <div class="age-compare-values">
+                                    <strong>2.2%</strong>
+                                    <span class="age-vs">vs</span>
+                                    <strong>13.0%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 3 -->
+                    <div class="limitations age-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these are shares of each group's own
+                                hospitalisations, not rates. A younger profile can reflect the
+                                age structure of a population as well as injuries at young ages,
+                                and the data has no population figures to tell the two apart.
+                                Age bands have different widths (40–64 spans 25 years, 17–25
+                                spans 9), so wider bands naturally hold more cases. Four
+                                suppressed (n.p.) values for July–December 2014, in the 0–7
+                                and 65+ groups, are treated as missing.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="age-next-prompt">
+                    Next: how were these patients travelling?
+                    <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- ==================================================
+             STEP 4: ROAD USER DISTRIBUTION (Chart 4)
+        ================================================== -->
+        <section class="road-section" id="road-user-section">
+
+            <div class="road-content">
+
+                <article class="road-card">
+
+                    <!-- Card header: badge, title, question, explanation -->
+                    <div class="road-card-header">
+                        <span class="road-badge">
+                            CHART 04 · ROAD USER GROUPS
+                        </span>
+
+                        <h3 class="road-title">
+                            Pedestrians make up a larger share of First Nations
+                            hospitalisations (12.1%) than of Non-Indigenous (6.8%), while
+                            pedal cyclists make up a smaller share (11.1% against 19.0%)
+                        </h3>
+
+                        <p class="road-question">
+                            Which road user groups account for the largest share of each group's hospitalisations?
+                        </p>
+
+                        <p class="road-explanation">
+                            Each bar shows the percentage of a group's own hospitalisations in a road user category.
+                            Hover over a bar, or focus it with the keyboard, to see the exact share and number of
+                            admissions.
+                        </p>
+                    </div>
+
+                    <!-- Three KPI cards -->
+                    <div class="road-kpi-grid">
+
+                        <!-- KPI 1: Car occupants -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                <b>Largest share, both groups</b>
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                Car occupants
+                            </strong>
+                            <span class="road-kpi-note">
+                                <b>54.3%</b> (First Nations) · 
+                                <b>48.2%</b> (Non-Indigenous)
+                            </span>
+                        </div>
+
+                        <!-- KPI 2: Pedestrians -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                <b>Pedestrians</b>
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                12.1% vs 6.8%
+                            </strong>
+                            <span class="road-kpi-note">
+                                <b>First Nations</b> vs <b>Non-Indigenous</b>
+                            </span>
+                        </div>
+
+                        <!-- KPI 3: Pedal cyclists -->
+                        <div class="road-kpi">
+                            <span class="road-kpi-label">
+                                <b>Pedal cyclists</b>
+                            </span>
+                            <strong class="road-kpi-value road-accent">
+                                11.1% vs 19.0%
+                            </strong>
+                            <span class="road-kpi-note">
+                                <b>First Nations</b> vs <b>Non-Indigenous</b>
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="road-chart-divider"></div>
+
+                    <!-- Chart 4 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart4-road-user-distribution"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares across road user groups for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 4 -->
+                    <section class="what-we-see road-finding" aria-labelledby="road-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="road-finding-title">What we see</h4>
+                            <p>
+                                Car occupants accounted for the largest share of recorded 
+                                hospitalisations in both population groups, representing 54.3% 
+                                of First Nations hospitalisations and 48.2% of Non-Indigenous hospitalisations. 
+                                Pedestrian hospitalisations made up a larger share among First Nations people 
+                                (12.1%) than Non-Indigenous people (6.8%). In contrast, pedal cyclists accounted 
+                                for a larger share of Non-Indigenous hospitalisations (19.0%) than First Nations 
+                                hospitalisations (11.1%).
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis road-finding-kpis">
+                            <div class="road-compare-kpi">
+                                <span class="road-compare-label">
+                                    <b>PEDESTRIAN<br>+<br>CYCLIST<br>COMBINED</b>
+                                </span>
+                                <div class="road-compare-values">
+                                    <strong>23.2%</strong>
+                                    <span class="road-vs">vs</span>
+                                    <strong>25.8%</strong>
+                                </div>
+                            </div>
+
+                            <div class="road-compare-kpi">
+                                <span class="road-compare-label"><b>MOTORCYCLISTS</b></span>
+                                <div class="road-compare-values">
+                                    <strong>19.2%</strong>
+                                    <span class="road-vs">vs</span>
+                                    <strong>22.9%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 4 -->
+                    <div class="limitations road-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these are shares of each group's
+                                hospitalisations, not rates, and there is no data on how
+                                much each group walks, rides or drives. "Other" combines bus,
+                                heavy transport, pick-up or van, and unknown road users.
+                                Sixty-two suppressed (n.p.) values in these small categories
+                                are treated as missing.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <!-- Prompt to next section -->
+                <p class="road-next-prompt">
+                    Next: where do these patients live?
+                    <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+        <!-- ==================================================
+             STEP 3: WHERE AND HOW (Charts 5 and 6)
+        ================================================== -->
+        <section class="where-how-section" id="where-and-how">
+
+            <div class="where-how-divider"></div>
+
+            <div class="where-how-content">
+
+                <div class="where-how-label"><b>03 — WHERE AND WHAT</b></div>
+
+                <h2 class="where-how-heading">Where and How Do Crash Patterns Differ?</h2>
+
+
+                <!-- ----------------------------------------
+                     Chart 5: Remoteness
+                ---------------------------------------- -->
+                <article class="where-how-card">
+
+                    <span class="where-how-badge">CHART 05 · REMOTENESS</span>
+
+                    <h3 class="where-how-title">
+                        About one in four First Nations hospitalisations involve patients
+                        from Remote areas, against about one in fifty for Non-Indigenous patients
+                    </h3>
+
+                    <p class="where-how-question">
+                        How are each group's hospitalisations distributed across remoteness areas?
+                    </p>
+
+                    <p class="where-how-explanation">
+                        Each bar shows the percentage of a group's own hospitalisations in a remoteness area.
+                        The areas are based on where the patient lives, not where the crash happened.
+                        Hover over a bar, or focus it with the keyboard, to see the exact share and number of admissions.
+                    </p>
+
+                    <!-- Three KPI cards -->
+                    <div class="where-how-kpi-grid">
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>First Nations: largest share</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">Regional</strong>
+                            <span class="where-how-kpi-note"><b>39.8%</b> of admissions</span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Non-Indigenous: largest share</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">Major Cities</strong>
+                            <span class="where-how-kpi-note"><b>69.2%</b> of admissions</span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Remote areas</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">25.9% vs 2.1%</strong>
+                            <span class="where-how-kpi-note"><b>First Nations</b> vs <b>Non-Indigenous</b></span>
+                        </div>
+
+                    </div>
+
+                    <div class="where-how-chart-divider"></div>
+
+                    <!-- Chart 5 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart5-remoteness-distribution"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares by remoteness for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 5 -->
+                    <section class="what-we-see where-how-finding" aria-labelledby="chart5-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="chart5-finding-title">What we see</h4>
+                            <p>
+                                A larger proportion of recorded 
+                                First Nations hospitalisations involved people living in Regional and Remote areas. Around 
+                                25.9% were associated with Remote areas, compared with 2.1% of Non-Indigenous hospitalisations. 
+                                In contrast, 69.2% of Non-Indigenous hospitalisations were associated with Major Cities, compared 
+                                with 34.3% of First Nations hospitalisations.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis where-how-finding-kpis">
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>REMOTE ADMISSIONS (COUNT)</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>4,796</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>7,736</strong>
+                                </div>
+                            </div>
+
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>REGIONAL SHARE</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>39.8%</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>28.7%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 5 -->
+                    <div class="where-how-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these are shares, not rates, and the data has no population
+                                figures. Part of the difference may reflect where each population lives: an earlier
+                                AIHW report found that 23% of Aboriginal and Torres Strait Islander people lived in
+                                Remote and Very remote areas, against 2.3% of other Australians (2010–11 to 2014–15).
+                                Regional includes Inner and Outer Regional, and Remote includes Remote and Very remote.
+                                Totals here (18,523 and 376,765) differ slightly from other charts because they cover
+                                patients with a recorded remoteness area.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <!-- ----------------------------------------
+                     Chart 6: Counterparty
+                ---------------------------------------- -->
+                <article class="where-how-card">
+
+                    <span class="where-how-badge">CHART 06 · COUNTERPARTY</span>
+
+                    <h3 class="where-how-title">
+                        Non-collision transport accidents account for a larger share
+                        of First Nations hospitalisations, while car-related
+                        counterparties account for a larger share of
+                        Non-Indigenous hospitalisations
+                    </h3>
+
+                    <p class="where-how-question">
+                        How does the distribution of recorded counterparties differ
+                        between First Nations and Non-Indigenous patients?
+                    </p>
+
+                    <p class="where-how-explanation">
+                        Each bar shows the percentage of a group's own
+                        hospitalisations within a recorded counterparty category.
+                        Comparing the bars helps identify differences in
+                        the distribution of recorded crash contexts. Hover over
+                        a bar, or focus it with the keyboard, to see the exact
+                        percentage and hospitalisation count.
+                    </p>
+
+                    <!-- Three KPI cards -->
+                    <div class="where-how-kpi-grid">
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Non-collision accidents</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">33.6% vs 26.1%</strong>
+                            <span class="where-how-kpi-note"><b>First Nations</b> vs <b>Non-Indigenous</b></span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Car, pick-up truck or van</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">32.6% vs 41.8%</strong>
+                            <span class="where-how-kpi-note"><b>First Nations</b> vs <b>Non-Indigenous</b></span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Fixed or stationary object</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">17.9% vs 14.0%</strong>
+                            <span class="where-how-kpi-note"><b>First Nations</b> vs <b>Non-Indigenous</b></span>
+                        </div>
+
+                    </div>
+
+                    <div class="where-how-chart-divider"></div>
+
+                    <!-- Chart 6 (D3.js mount point, drawn by js/main.js) -->
+                    <div
+                        id="chart6-counterparty"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Chart comparing hospitalised road crash injury shares by counterparty for First Nations and Non-Indigenous Australians, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 6 -->
+                    <section class="what-we-see where-how-finding" aria-labelledby="chart6-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="chart6-finding-title">What we see</h4>
+                            <p>
+                                Non-collision transport accidents accounted for the largest 
+                                share of First Nations hospitalisations (33.6%), followed closely 
+                                by incidents involving a car, pick-up truck or van (32.6%). Among 
+                                Non-Indigenous hospitalisations, incidents involving a car, pick-up 
+                                truck or van represented the largest share (41.8%), while non-collision 
+                                transport accidents accounted for 26.1%. Fixed or stationary objects 
+                                represented a larger share of First Nations hospitalisations (17.9%) 
+                                than Non-Indigenous hospitalisations (14.0%).
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis where-how-finding-kpis">
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>NON-COLLISION ACCIDENTS</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>33.6%</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>26.1%</strong>
+                                </div>
+                            </div>
+
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>CAR / PICK-UP / VAN</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>32.6%</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>41.8%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 6 -->
+                    <div class="where-how-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: these percentages represent
+                                shares of recorded hospitalisations, not population-based
+                                injury rates. Counterparty categories describe the
+                                recorded transport context and should not be interpreted
+                                as proof of the cause of a crash. Totals differ slightly 
+                                from other charts because each table
+                                leaves out records where that attribute is unknown.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+                <p class="road-next-prompt">
+                Next: how long do patients stay in hospital?
+                <span aria-hidden="true">↓</span>
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- ==================================================
+             STEP 4: HOSPITALISATION BURDEN (Chart 7)
+        ================================================== -->
+        <section class="where-how-section" id="burden-section">
+
+            <div class="where-how-divider"></div>
+
+            <div class="where-how-content">
+
+                <div class="where-how-label"><b>04 — TIME IN HOSPITAL</b></div>
+
+                <h2 class="where-how-heading">Where patients live, and what was involved</h2>
+
+                <article class="where-how-card">
+
+                    <span class="where-how-badge">CHART 07 · BED DAYS BY AGE</span>
+
+                    <h3 class="where-how-title">
+                        Average hospital stays are longer for First Nations patients
+                        in five of six age groups
+                    </h3>
+
+                    <p class="where-how-question">
+                        How many bed days does each hospitalisation use, by age group?
+                    </p>
+
+                    <p class="where-how-explanation">
+                        Each pair of points shows the average bed days per hospitalisation for 
+                        an age group. Hover over a point, or focus it with the keyboard, to see 
+                        the exact value.
+                    </p>
+
+                    <!-- Three KPI cards (replace the X.X placeholders with real values) -->
+                    <div class="where-how-kpi-grid">
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Largest gap</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">26–39</strong>
+                            <span class="where-how-kpi-note"><b>5.8</b> vs <b>4.0</b> bed days</span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>Only age group reversed</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">65 and over</strong>
+                            <span class="where-how-kpi-note"><b>8.0</b> vs <b>8.6</b> bed days</span>
+                        </div>
+
+                        <div class="where-how-kpi">
+                            <span class="where-how-kpi-label"><b>All ages</b></span>
+                            <strong class="where-how-kpi-value where-how-accent">5.4 vs 4.8</strong>
+                            <span class="where-how-kpi-note"><b>First Nations</b> vs <b>Non-Indigenous</b></span>
+                        </div>
+
+                    </div>
+
+                    <div class="where-how-chart-divider"></div>
+
+                    <!-- Chart 7 (id must match js/main.js) -->
+                    <div
+                        id="chart7-bed-days"
+                        class="chart-container"
+                        role="img"
+                        aria-label="Dumbbell chart comparing bed days per hospitalisation for First Nations and Non-Indigenous Australians by age group, 2011–2021">
+                    </div>
+
+                    <!-- What we see: Chart 7 -->
+                    <section class="what-we-see where-how-finding" aria-labelledby="chart7-finding-title">
+                        <div class="finding-copy">
+                            <h4 id="chart7-finding-title">What we see</h4>
+                            <p>
+                                Average bed days per hospitalisation generally increased with 
+                                age in both population groups. The largest difference occurred 
+                                among patients aged 26–39, where First Nations hospitalisations 
+                                averaged 5.83 bed days compared with 4.02 days for Non-Indigenous 
+                                hospitalisations. Among patients aged 65 and over, the pattern reversed: 
+                                Non-Indigenous hospitalisations averaged 8.59 bed days, compared with 7.97 
+                                days for First Nations hospitalisations.
+                            </p>
+                        </div>
+
+                        <div class="finding-kpis where-how-finding-kpis">
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>26–39</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>5.8</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>4.0</strong>
+                                </div>
+                            </div>
+
+                            <div class="where-how-compare-kpi">
+                                <span class="where-how-compare-label"><b>65 AND OVER</b></span>
+                                <div class="where-how-compare-values">
+                                    <strong>8.0</strong>
+                                    <span class="where-how-vs">vs</span>
+                                    <strong>8.6</strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Limitations: Chart 7 -->
+                    <div class="where-how-limitations">
+                        <p>
+                            <i>
+                                What this cannot tell us: bed days are an average per
+                                hospitalisation, not a direct measure of injury severity
+                                or cost. Small-cell counts marked n.p. are treated as
+                                missing. The data dictionary documents different bed-day
+                                counting before and from 2015–16, so this chart compares
+                                the two groups across the whole period and should not be
+                                read as a trend over time.
+                            </i>
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+        </section>
+
+
+    </main>
+
+        <!-- ==================================================
+             CONCLUSION: WHAT WE CAN SAY, AND WHAT WE CANNOT
+        ================================================== -->
+        <section class="conclusion-section" id="conclusion-section" aria-labelledby="conclusion-heading">
+
+            <div class="where-how-divider"></div>
+
+            <div class="conclusion-content">
+
+                <div class="conclusion-label"><b>CONCLUSION</b></div>
+
+                <h2 id="conclusion-heading" class="conclusion-heading">
+                    What we can say, and what we cannot
+                </h2>
+
+                <div class="conclusion-card">
+
+                    <div class="conclusion-block">
+                        <span class="conclusion-pill">We can say</span>
+                        <p class="conclusion-text">
+                            Hospitalisations rose nationally by 16.1% between 2011 and 2021.
+                            Recorded First Nations hospitalisations had a younger age profile,
+                            included a larger share of pedestrians, and involved a much larger
+                            share of patients from Remote areas. First Nations hospitalisation
+                            counts also increased faster than Non-Indigenous counts over the
+                            period (+90% vs +15%).
+                        </p>
+                    </div>
+
+                    <div class="conclusion-block">
+                        <span class="conclusion-pill">We cannot say</span>
+                        <p class="conclusion-text">
+                            Which group was at higher risk, why the observed differences
+                            occurred, or how First Nations hospitalisations varied by state.
+                            The datasets do not provide population denominators for calculating
+                            injury rates, and the First Nations data used here does not include
+                            a state-level breakdown.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- ==================================================
+             FOOTER: SOURCE & CREDIT
+        ================================================== -->
+        <footer class="site-footer" id="site-footer">
+            <div class="footer-content">
+                <p class="conclusion-source">
+                    <strong>Source:</strong> Bureau of Infrastructure and Transport Research
+                    Economics (BITRE), Hospitalised Injury data (2023), compiled from
+                    Australian Institute of Health and Welfare hospital data, 2011–2021.
+                </p>
+
+                <p class="conclusion-credit">The Brain Cell</p>
+            </div>
+        </footer>
+
+    <!-- ==================================================
+         SCRIPTS
+         d3.js must load before js/main.js
+    ================================================== -->
     <script src="https://d3js.org/d3.v7.min.js"></script>
-    <!-- Load the application entry module that fetches CSV data and renders all charts. -->
     <script type="module" src="js/main.js"></script>
+
 </body>
 </html>
