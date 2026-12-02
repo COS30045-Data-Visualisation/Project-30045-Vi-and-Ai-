@@ -410,7 +410,7 @@ export function createDataTable(selector, { caption, headers, numericCols = [] }
 
     const scroll = details.append('div')
         .attr('class', 'chart-table-scroll')
-        .attr('tabindex', 0)
+        .attr('tabindex', -1)
         .attr('role', 'region')
         .attr('aria-label', `${caption} (table)`);
 
@@ -426,11 +426,37 @@ export function createDataTable(selector, { caption, headers, numericCols = [] }
         .text(h => h);
 
     const tbody = table.append('tbody');
+    tbody.on('keydown', event => {
+        const row = event.target.closest('tr');
+        if (!row) return;
+
+        const rows = [...tbody.node().querySelectorAll('tr')];
+        const index = rows.indexOf(row);
+        let nextIndex;
+
+        if (event.key === 'ArrowDown') nextIndex = index + 1;
+        else if (event.key === 'ArrowUp') nextIndex = index - 1;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = rows.length - 1;
+        else return;
+
+        event.preventDefault();
+        const nextRow = rows[Math.max(0, Math.min(nextIndex, rows.length - 1))];
+        if (!nextRow || nextRow === row) return;
+
+        row.setAttribute('tabindex', '-1');
+        nextRow.setAttribute('tabindex', '0');
+        nextRow.focus();
+    });
+
     if (container) container.after(details.node());
 
     return {
         update(rows) {
             // Rebinding the complete row set removes stale cells after filters change the visible data.
+            const activeRow = tbody.node().contains(document.activeElement)
+                ? document.activeElement.closest('tr')
+                : null;
             tbody.selectAll('tr')
                 .data(rows)
                 .join('tr')
@@ -439,6 +465,10 @@ export function createDataTable(selector, { caption, headers, numericCols = [] }
                 .join('td')
                 .attr('class', (_, colIndex) => (numericCols.includes(colIndex) ? 'num' : null))
                 .text(cell => cell);
+
+            const tableRows = [...tbody.node().querySelectorAll('tr')];
+            const tabStop = tableRows.includes(activeRow) ? activeRow : tableRows[0];
+            tableRows.forEach(row => row.setAttribute('tabindex', row === tabStop ? '0' : '-1'));
         }
     };
 }
