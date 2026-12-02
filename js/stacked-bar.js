@@ -238,7 +238,7 @@ function renderStackedBar(selector, categories, rows) {
                 .attr('x', d => x((d.start + d.end) / 2))
                 .attr('y', d => y(d.status) - 7)
                 .attr('text-anchor', 'middle')
-                .attr('font-size', 13)
+                .attr('font-size', 14)
                 .attr('font-weight', 700)
                 .text(d => formatPercentage(d.percentage));
 

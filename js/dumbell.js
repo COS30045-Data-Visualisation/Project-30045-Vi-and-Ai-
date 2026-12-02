@@ -95,6 +95,32 @@ export function renderDumbbellChart(selector, data, {
             return { category, values };
         });
 
+
+        const summaries = category => {
+            if (allSeries.length < 2) return '';
+
+            const values = groupedRows.find(row => row.category === category)?.values || [];
+            const first = values.find(value => value.series === allSeries[0]);
+            const second = values.find(value => value.series === allSeries[1]);
+
+            if (!first || !second) {
+                return ' Difference is unavailable because a comparison value is missing.';
+            }
+
+            const difference = first.value - second.value;
+
+            const signedDifference = difference > 0
+                ? `+${formatDecimal(difference)}`
+                : formatDecimal(difference);
+
+            const trendText = difference === 0
+                ? ' no increase or decrease'
+                : ` a ${formatDecimal(Math.abs(difference))} ${difference > 0 ? 'increase' : 'decrease'}`;
+
+            return ` Difference: ${signedDifference},${trendText} from ${second.series} to ${first.series}.`;
+        };
+
+
         addLegend(selector, allSeries.map(name => ({
             label: name,
             draw: swatch => swatch.append('circle')
@@ -131,7 +157,7 @@ export function renderDumbbellChart(selector, data, {
                 })
                 .attr('y', d => y(d.category) + y.bandwidth() / 2 - 7)
                 .attr('text-anchor', 'middle')
-                .attr('font-size', 12)
+                .attr('font-size', 14)
                 .attr('font-weight', 700)
                 .text(d => {
                     const first = d.values.find(v => v.series === allSeries[0]);
@@ -157,7 +183,12 @@ export function renderDumbbellChart(selector, data, {
         attachTooltip(
             circles,
             d => `<strong>${d.category}</strong><br/><strong>${d.series}:</strong> <b>${formatDecimal(d.value)}</b>`,
-            d => `${d.category}, ${d.series}: ${formatDecimal(d.value)} ${xLabel.toLowerCase()}`
+            d => {
+                const firstPoint = groupedRows.find(row => row.category === d.category)?.values[0];
+                const differenceText = firstPoint?.series === d.series ? summaries(d.category) : '';
+
+                return `${d.category}, ${d.series}: ${formatDecimal(d.value)} ${xLabel.toLowerCase()}.${differenceText}`;
+            }
         );
 
         ensureTabStop(svg);
