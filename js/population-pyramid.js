@@ -167,8 +167,8 @@ function renderPopulationPyramid(selector, data) {
                 !filters.category || category === filters.category
             );
 
-            const maxValue = d3.max(shown, d => d.value) || 1;
-            // A symmetric domain gives both statuses the same visual scale on either side of the center line.
+            const maxValue = d3.max(data, d => d.value) || 1;
+            // Keep the symmetric domain fixed from the full dataset so filtering never rescales the chart.
             x.domain([-maxValue * 1.1, maxValue * 1.1]);
             y.domain(shownCategories);
 
