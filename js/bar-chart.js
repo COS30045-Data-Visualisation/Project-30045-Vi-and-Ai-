@@ -104,7 +104,7 @@ export function renderBarChart(selector, data, {
 
         const axes = setupGridAndAxes(svg, x0, y, dims, {
             rotate: dims.rotate,
-            yFmt: isPercentage ? v => `${d3.format('.3f')(v)}%` : d3.format(',')
+            yFmt: isPercentage ? v => `${d3.format('.2~f')(v)}%` : d3.format(',')
         });
 
         const barLayer = svg.append('g');

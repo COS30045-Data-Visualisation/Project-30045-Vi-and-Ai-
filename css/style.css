@@ -7,13 +7,14 @@
    5.  Scroll button
    6.  Shared section layout (wrappers, labels, headings, prompts)
    7.  Shared cards (card, badge, title, text, KPI cards)
-   8.  Step-specific: Step 1 summary
+   8.  Step 1 summary
    9.  D3 chart container (chart, legend, tooltip)
    10. Chart filters (pills)
    11. Accessible data table
    12. Findings: "What we see", compare KPIs, limitations
-   13. Responsive: tablet (max-width: 900px)
-   14. Responsive: mobile (max-width: 600px)
+   13. Conclusion & footer
+   14. Responsive: tablet (max-width: 900px)
+   15. Responsive: mobile (max-width: 600px)
 ================================================== */
 
 
@@ -523,10 +524,8 @@ body {
 
 
 /* ==================================================
-   8. STEP-SPECIFIC
+   8. STEP 1 SUMMARY (explanation + KPI side by side)
 ================================================== */
-
-/* ----- Step 1: explanation + KPI side by side ----- */
 
 .trend-summary {
     display: grid;
@@ -560,6 +559,7 @@ body {
     height: auto;
     overflow: visible;
     margin: 0 auto;
+    min-width: 600px;
 }
 
 /* Screen-reader instructions: visually hidden but still announced */
@@ -826,9 +826,10 @@ body {
     max-width: 650px;
 }
 
+/* The small boxes always share the height of the tallest one */
 .finding-kpis {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 18px;
 }
 
@@ -896,10 +897,6 @@ body {
     text-align: center;
 }
 
-.road-compare-kpi {
-    min-height: 168px;
-}
-
 .age-compare-label,
 .road-compare-label,
 .where-how-compare-label {
@@ -947,7 +944,112 @@ body {
 
 
 /* ==================================================
-   13. RESPONSIVE: TABLET (max-width: 900px)
+   13. CONCLUSION & FOOTER
+================================================== */
+
+.conclusion-section {
+    width: 100%;
+    margin-top: 68px;
+    scroll-margin-top: 95px;
+}
+
+.conclusion-content {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 56px 42px 0;
+}
+
+.conclusion-label {
+    color: #b84a27;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.conclusion-heading {
+    font-size: clamp(34px, 4.2vw, 48px);
+    line-height: 1.15;
+    font-weight: 700;
+    color: #25282d;
+    margin: 0 0 34px;
+}
+
+.conclusion-card {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #dcdcdc;
+    border-radius: 22px;
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.conclusion-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.conclusion-pill {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: #f7ede1;
+    color: #d9822b;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.conclusion-text {
+    color: #3a3f47;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+/* ----- Footer ----- */
+
+.site-footer {
+    width: 100%;
+    margin-top: 28px;
+    padding: 0 42px 64px;
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 1356px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.conclusion-source {
+    color: #555e68;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.conclusion-source strong {
+    color: #25282d;
+    font-weight: 700;
+}
+
+.conclusion-credit {
+    color: #b84a27;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+/* ==================================================
+   14. RESPONSIVE: TABLET (max-width: 900px)
 ================================================== */
 
 @media (max-width: 900px) {
@@ -955,14 +1057,16 @@ body {
     /* ----- Header ----- */
     .header-inner {
         flex-direction: column;
+        align-items: center;
         gap: 14px;
         padding: 18px 22px;
     }
 
     .main-nav {
+        width: 100%;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 12px;
     }
 
     .main-content {
@@ -980,7 +1084,7 @@ body {
         justify-self: end;
     }
 
-    /* ----- KPI grids (steps 2-7): 2 columns, last card full width ----- */
+    /* ----- KPI grids: 2 columns, last card full width ----- */
     .change-kpi-grid,
     .age-kpi-grid,
     .road-kpi-grid,
@@ -1007,18 +1111,28 @@ body {
         justify-content: flex-start;
         flex-wrap: wrap;
     }
+
+    /* ----- Conclusion & footer ----- */
+    .conclusion-content {
+        padding: 48px 28px 0;
+    }
+
+    .site-footer {
+        padding: 0 28px 50px;
+    }
 }
 
 
 /* ==================================================
-   14. RESPONSIVE: MOBILE (max-width: 600px)
+   15. RESPONSIVE: MOBILE (max-width: 600px)
 ================================================== */
 
 @media (max-width: 600px) {
 
-    /* ----- Header ----- */
+    /* ----- Header: nav scrolls sideways ----- */
     .header-inner {
         align-items: flex-start;
+        gap: 12px;
     }
 
     .brand-name {
@@ -1026,21 +1140,34 @@ body {
     }
 
     .main-nav {
+        width: 100%;
         justify-content: flex-start;
-        gap: 8px;
+        flex-wrap: nowrap;
+        gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .main-nav::-webkit-scrollbar {
+        display: none;
     }
 
     .main-nav a {
+        flex: 0 0 auto;
         font-size: 12px;
     }
 
     .nav-dot {
+        flex: 0 0 auto;
         width: 4px;
         height: 4px;
     }
 
     .main-content {
-        padding: 48px 18px 45px;
+        padding: 45px 18px 40px;
     }
 
     /* ----- Hero + reading guide ----- */
@@ -1077,7 +1204,7 @@ body {
     .age-section,
     .road-section,
     .where-how-section {
-        margin-top: 55px;
+        margin-top: 40px;
     }
 
     .national-content,
@@ -1097,7 +1224,7 @@ body {
     .national-heading,
     .change-heading,
     .where-how-heading {
-        font-size: 36px;
+        font-size: 32px;
     }
 
     .next-prompt,
@@ -1200,8 +1327,12 @@ body {
 
     /* ----- Chart container + filters ----- */
     .chart-container {
-        min-height: 280px;
+        min-height: 250px;
         overflow-x: auto;
+    }
+
+    .chart-filters {
+        gap: 10px;
     }
 
     .filter-pills {
@@ -1236,173 +1367,45 @@ body {
         width: auto;
         min-width: 0;
         min-height: 130px;
-    }
-}
-
-/* ==================================================
-13. CONCLUSION SECTION & SITE FOOTER
-================================================== */
-
-.conclusion-section {
-    width: 100%;
-    margin-top: 68px;
-    box-sizing: border-box;
-    scroll-margin-top: 95px;
-}
-
-.conclusion-divider {
-    width: 100%;
-    height: 1px;
-    background-color: #d8d8d8;
-}
-
-/* Conclusion content */
-.conclusion-content {
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 56px 42px 0;
-    box-sizing: border-box;
-}
-
-.conclusion-label {
-    color: #b84a27;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-}
-
-.conclusion-heading {
-    font-size: clamp(34px, 4.2vw, 48px);
-    line-height: 1.15;
-    font-weight: 700;
-    color: #25282d;
-    margin: 0 0 34px;
-}
-
-.conclusion-card {
-    width: 100%;
-    background-color: #ffffff;
-    border: 1px solid #dcdcdc;
-    border-radius: 22px;
-    padding: 32px 34px;
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    box-sizing: border-box;
-}
-
-.conclusion-block {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-}
-
-.conclusion-pill {
-    display: inline-block;
-    padding: 7px 16px;
-    border-radius: 999px;
-    background-color: #f7ede1;
-    color: #d9822b;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.conclusion-text {
-    margin: 0;
-    color: #3a3f47;
-    font-size: 16px;
-    line-height: 1.65;
-}
-
-/* Footer */
-.site-footer {
-    width: 100%;
-    margin-top: 28px;
-    padding: 0 42px 64px;
-    box-sizing: border-box;
-}
-
-.footer-content {
-    width: 100%;
-    max-width: 1356px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-    box-sizing: border-box;
-}
-
-.conclusion-source {
-    margin: 0;
-    color: #555e68;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.conclusion-source strong {
-    color: #25282d;
-    font-weight: 700;
-}
-
-.conclusion-credit {
-    margin: 0;
-    color: #b84a27;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-/* Tablet */
-@media (max-width: 900px) {
-    .conclusion-content {
-        padding: 48px 28px 0;
+        padding: 12px 8px;
     }
 
-    .site-footer {
-        padding: 0 28px 48px;
+    .age-compare-values strong,
+    .road-compare-values strong,
+    .where-how-compare-values strong {
+        font-size: 22px;
     }
 
-    .conclusion-card {
-        padding: 28px 26px;
+    .age-vs,
+    .road-vs,
+    .where-how-vs {
+        font-size: 13px;
     }
-}
 
-/* Mobile */
-@media (max-width: 600px) {
+    /* ----- Conclusion & footer ----- */
     .conclusion-section {
-        margin-top: 52px;
+        margin-top: 45px;
     }
 
     .conclusion-content {
         padding: 40px 18px 0;
     }
 
-    .conclusion-heading {
-        font-size: 32px;
-        margin-bottom: 26px;
-    }
-
     .conclusion-card {
         padding: 22px 18px;
-        border-radius: 18px;
-        gap: 22px;
+        border-radius: 17px;
     }
 
     .conclusion-text {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .site-footer {
-        margin-top: 24px;
-        padding: 0 18px 36px;
+        padding: 0 18px 40px;
     }
 
     .conclusion-source {
         font-size: 12px;
+        line-height: 1.6;
     }
 }

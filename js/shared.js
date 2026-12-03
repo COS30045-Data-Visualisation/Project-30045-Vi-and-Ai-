@@ -2,6 +2,7 @@
 // GenAI assisted coding and documentation; the project vision and final checking are the authors' original work.
 
 export const MAX_WIDTH = 1000;
+export const MIN_WIDTH = 600; // below this the chart keeps its size and scrolls sideways
 export const DEFAULT_COLORS = ['#2A7B88', '#B84A39'];
 
 // Clamp chart width to container bounds so 14px typography stays legible on mobile screens.
@@ -9,7 +10,7 @@ export const containerWidth = selector => {
     const node = document.querySelector(selector);
     const width = node ? Math.round(node.clientWidth) : 0;
     // A zero-width container can occur during initial layout; use the standard width until it is measurable.
-    return Math.max(300, Math.min(width || MAX_WIDTH, MAX_WIDTH));
+    return Math.max(MIN_WIDTH, Math.min(width || MAX_WIDTH, MAX_WIDTH));
 };
 
 // Return 0ms when the user prefers reduced motion.
@@ -22,8 +23,15 @@ export const toSafeId = selector => selector.replace(/[^a-z0-9]/gi, '-');
 // Compute responsive margins, inner chart dimensions, and whether x-axis labels need rotation.
 export function getDims(selector, { categories = [] } = {}) {
     const W = containerWidth(selector);
-    const narrow = W < 700;
-    const margin = { top: 36, right: narrow ? 16 : 84, bottom: 60, left: narrow ? 74 : 96 };
+    const narrow = W < 560;
+    // Medium screens (tablet) need a wider left margin for long tick labels
+    const medium = !narrow && W < 900;
+    const margin = {
+        top: 36,
+        right: narrow ? 16 : 84,
+        bottom: 60,
+        left: narrow ? 74 : medium ? 110 : 96
+    };
     const width = W - margin.left - margin.right;
 
     // Long category names wrap onto several lines instead of rotating.
@@ -140,7 +148,16 @@ function hideFocusRing(el) {
     }
 }
 
+// Keep the tooltip inside the visible screen width
+function placeTooltip(x, y) {
+    const w = tooltip.node().offsetWidth;
+    const maxLeft = window.scrollX + document.documentElement.clientWidth - w - 8;
+    tooltip
+        .style('left', `${Math.max(8, Math.min(x, maxLeft))}px`)
+        .style('top', `${y}px`);
+}
 
+// Attach hover, focus, and keyboard navigation handlers to chart marks.
 // Attach hover, focus, and keyboard navigation handlers to chart marks.
 export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
     const show = d => tooltip.style('opacity', 1).html(fmtHtml(d));
@@ -150,9 +167,7 @@ export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
     const showAtElement = (el, d) => {
         show(d);
         const rect = el.getBoundingClientRect();
-        tooltip
-            .style('left', `${rect.right + window.scrollX + 8}px`)
-            .style('top', `${rect.top + window.scrollY}px`);
+        placeTooltip(rect.right + window.scrollX + 8, rect.top + window.scrollY);
     };
 
     const hasLiveFocus = () =>
@@ -168,9 +183,7 @@ export function attachTooltip(sel, fmtHtml, fmtAriaLabel) {
             show(d);
         })
         .on('mousemove', e => {
-            tooltip
-                .style('left', `${e.pageX + 12}px`)
-                .style('top', `${e.pageY - 28}px`);
+            placeTooltip(e.pageX + 12, e.pageY - 28);
         })
         .on('mouseout', () => {
             if (hasLiveFocus()) showAtElement(focusedEl, focusedData);
