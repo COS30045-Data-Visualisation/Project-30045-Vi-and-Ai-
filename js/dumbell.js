@@ -15,8 +15,8 @@ import {
 } from './shared.js';
 
 const formatDecimal = value => value.toLocaleString(undefined, {
-    minimumFractionDigits: 3,
-    maximumFractionDigits: 3
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
 });
 
 // Build paired points and connectors for each category, then publish the same values accessibly.
@@ -70,7 +70,7 @@ export function renderDumbbellChart(selector, data, {
             .attr('class', 'x-axis')
             .attr('transform', `translate(0,${height})`)
             .attr('aria-hidden', 'true')
-            .call(d3.axisBottom(x).ticks(dims.narrow ? 5 : 8).tickFormat(d3.format('.3f')))
+            .call(d3.axisBottom(x).ticks(dims.narrow ? 5 : 8).tickFormat(d3.format('.1f')))
             .attr('font-size', 14);
 
         svg.append('g')

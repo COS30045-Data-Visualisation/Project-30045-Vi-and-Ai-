@@ -15,8 +15,6 @@ const STATUSES = ['First Nations people', 'Non-Indigenous'];
 // Round once before chart data is shared across scales, summaries, tooltips, and tables.
 const roundToOneDecimal = value =>
     Math.round((Number(value) + Number.EPSILON) * 10) / 10;
-const roundToThreeDecimals = value =>
-    Math.round((Number(value) + Number.EPSILON) * 1000) / 1000;
 
 // Render an accessible alert message when a chart fails to load its data.
 function showError(selector, label) {
@@ -331,7 +329,7 @@ d3.csv('./data/chart7_bed_days_by_age.csv')
         const data = rows.map(row => ({
             category: row['Age group'],
             series: row[STATUS_COL],
-            value: roundToThreeDecimals(row['new column'])
+            value: roundToOneDecimal(row['new column'])
         }));
 
         renderDumbbellChart('#chart7-bed-days', data, {
