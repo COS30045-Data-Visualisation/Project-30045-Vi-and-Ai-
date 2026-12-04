@@ -266,7 +266,7 @@ Promise.all([
             xLabel: 'Calendar year',
             yLabel: 'Population index (2011 = 100%)',
             yIsPercentage: true,
-            showYearOverYearChange: true,
+            showYearOverYearIndexChange: true,
             colors: DEFAULT_COLORS,
             description: 'Line chart comparing the population index as a percentage of its 2011 baseline for First Nations people and Non-Indigenous people.'
         });

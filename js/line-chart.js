@@ -24,9 +24,9 @@ const SERIES_BREAKS = [
 const BREAK_COLOR = '#444';
 const formatInteger = value => value.toLocaleString();
 // Format whole-number counts with the viewer's locale for readable axes and tooltip values.
-const formatPercentChange = (current, previous) => {
-    if (!Number.isFinite(current) || !Number.isFinite(previous) || previous === 0) return null;
-    return `${d3.format('+.1f')(((current - previous) / previous) * 100)}%`;
+const formatIndexPointChange = (current, previous) => {
+    if (!Number.isFinite(current) || !Number.isFinite(previous)) return null;
+    return `${d3.format('+.1f')(current - previous)} percentage points`;
 };
 
 // Group and format the input records, build the chart and its accessible table, then return filter controls.
@@ -37,7 +37,7 @@ export function renderLineChart(selector, data, {
     description = '',
     symbolIndex = 0,
     yIsPercentage = false,
-    showYearOverYearChange = false
+    showYearOverYearIndexChange = false
 } = {}) {
     // Keep percentages and counts in their expected display units across every chart output.
     const formatY = yIsPercentage
@@ -50,7 +50,7 @@ export function renderLineChart(selector, data, {
         values: [...values].sort((a, b) => a.x - b.x)
     }));
 
-    const pointBySeriesAndYear = showYearOverYearChange
+    const pointBySeriesAndYear = showYearOverYearIndexChange
         ? new Map(data.map(point => [`${point.series}|${point.x}`, point]))
         : null;
 
@@ -244,16 +244,16 @@ export function renderLineChart(selector, data, {
                             d => {
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
-                                    ? formatPercentChange(d.y, previousPoint.y)
+                                    ? formatIndexPointChange(d.y, previousPoint.y)
                                     : null;
-                                const pointChangeHtml = showYearOverYearChange
-                                    ? `<br/><span class="tooltip-change">Change from previous year: <b>${pointChange ?? 'unavailable'}</b></span>`
+                                const pointChangeHtml = showYearOverYearIndexChange
+                                    ? `<br/><span class="tooltip-change">Index change from previous year: <b>${pointChange ?? 'unavailable'}</b></span>`
                                     : '';
 
                                 const previousIndexHtml = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
-                                        ? `<br/>Population index (${d.previousYearIndex.year}): <b>${formatY(d.previousYearIndex.value)}</b>`
-                                        : '<br/>Previous year population index: unavailable'
+                                        ? `<br/>Previous population index (${d.previousYearIndex.year}): <b>${formatY(d.previousYearIndex.value)}</b>`
+                                        : '<br/>Previous population index: unavailable'
                                     : '';
 
                                 const currentCountsHtml = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined
@@ -271,16 +271,16 @@ export function renderLineChart(selector, data, {
                             d => {
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
-                                    ? formatPercentChange(d.y, previousPoint.y)
+                                    ? formatIndexPointChange(d.y, previousPoint.y)
                                     : null;
-                                const pointChangeAria = showYearOverYearChange
-                                    ? `, change from previous year ${pointChange ?? 'unavailable'}`
+                                const pointChangeAria = showYearOverYearIndexChange
+                                    ? `, index change from previous year ${pointChange ?? 'unavailable'}`
                                     : '';
 
                                 const previousIndexAria = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
-                                        ? `, population index in ${d.previousYearIndex.year} ${formatY(d.previousYearIndex.value)}`
-                                        : ', previous year population index unavailable'
+                                        ? `, previous population index in ${d.previousYearIndex.year} ${formatY(d.previousYearIndex.value)}`
+                                        : ', previous population index unavailable'
                                     : '';
 
                                 const currentCountsAria = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined
