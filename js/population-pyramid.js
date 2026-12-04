@@ -167,8 +167,8 @@ function renderPopulationPyramid(selector, data) {
                 !filters.category || category === filters.category
             );
 
-            const maxValue = d3.max(shown, d => d.value) || 1;
-            // A symmetric domain gives both statuses the same visual scale on either side of the center line.
+            const maxValue = d3.max(data, d => d.value) || 1;
+            // Keep the symmetric domain based on the full dataset so filtering never rescales the X-axis.
             // Leave ~80px at each end so the outside value labels never reach the age-group labels.
             const half = width / 2;
             const k = half / Math.max(half - 80, half * 0.5);
