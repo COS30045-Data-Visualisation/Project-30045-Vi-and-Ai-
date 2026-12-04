@@ -276,54 +276,6 @@ export function addLegend(selector, items) {
     });
 }
 
-// Pattern generators for double encoding series alongside color.
-const PATTERNS = [
-    // Diagonal stripes
-    (p, color) => {
-        p.append('rect').attr('width', 8).attr('height', 8).attr('fill', color);
-        p.append('path')
-            .attr('d', 'M-2,2 l4,-4 M0,8 l8,-8 M6,10 l4,-4')
-            .attr('stroke', '#fff')
-            .attr('stroke-width', 2)
-            .attr('stroke-opacity', 0.6);
-    },
-    // Polka dots
-    (p, color) => {
-        p.append('rect').attr('width', 8).attr('height', 8).attr('fill', color);
-        p.append('circle')
-            .attr('cx', 4)
-            .attr('cy', 4)
-            .attr('r', 1.9)
-            .attr('fill', '#fff')
-            .attr('fill-opacity', 0.7);
-    },
-    // Crosshatch grid
-    (p, color) => {
-        p.append('rect').attr('width', 8).attr('height', 8).attr('fill', color);
-        p.append('path')
-            .attr('d', 'M0,4 h8 M4,0 v8')
-            .attr('stroke', '#fff')
-            .attr('stroke-width', 1.5)
-            .attr('stroke-opacity', 0.6);
-    }
-];
-
-// Register SVG <pattern> definitions and return a fill(name) lookup helper.
-export function addPatterns(g, prefix, names, colors) {
-    const defs = d3.select(g.node().ownerSVGElement).append('defs');
-
-    names.forEach((name, i) => {
-        const pattern = defs.append('pattern')
-            .attr('id', `${prefix}-${i}`)
-            .attr('width', 8)
-            .attr('height', 8)
-            .attr('patternUnits', 'userSpaceOnUse');
-
-        PATTERNS[i % PATTERNS.length](pattern, colors[i % colors.length]);
-    });
-
-    return { fill: name => `url(#${prefix}-${names.indexOf(name)})` };
-}
 // Wrap long x-axis labels onto multiple lines, centred under each tick.
 export function wrapTickLabels(axisGroup, maxWidth) {
     axisGroup.selectAll('.tick text').each(function () {

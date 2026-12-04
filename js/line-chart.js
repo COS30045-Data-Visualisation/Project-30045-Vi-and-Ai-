@@ -17,13 +17,16 @@ import {
 } from './shared.js';
 
 const SYMBOLS = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
-const BREAK_YEARS = [2012.5, 2017.5];
+const SERIES_BREAKS = [
+    { year: 2012.5, label: 'July 2012' },
+    { year: 2017 + 5 / 12, label: 'June 2017' }
+];
 const BREAK_COLOR = '#444';
 const formatInteger = value => value.toLocaleString();
 // Format whole-number counts with the viewer's locale for readable axes and tooltip values.
-const formatPercentChange = (current, previous) => {
-    if (!Number.isFinite(current) || !Number.isFinite(previous) || previous === 0) return null;
-    return `${d3.format('+.2f')(((current - previous) / previous) * 100)}%`;
+const formatIndexPointChange = (current, previous) => {
+    if (!Number.isFinite(current) || !Number.isFinite(previous)) return null;
+    return `${d3.format('+.1f')(current - previous)} percentage points`;
 };
 
 // Group and format the input records, build the chart and its accessible table, then return filter controls.
@@ -34,11 +37,11 @@ export function renderLineChart(selector, data, {
     description = '',
     symbolIndex = 0,
     yIsPercentage = false,
-    showYearOverYearChange = false
+    showYearOverYearIndexChange = false
 } = {}) {
     // Keep percentages and counts in their expected display units across every chart output.
     const formatY = yIsPercentage
-        ? value => `${d3.format('.3f')(value)}%`
+        ? value => `${d3.format('.1f')(value)}%`
         : formatInteger;
 
     const groups = Array.from(d3.group(data, d => d.series), ([key, values]) => ({
@@ -47,7 +50,7 @@ export function renderLineChart(selector, data, {
         values: [...values].sort((a, b) => a.x - b.x)
     }));
 
-    const pointBySeriesAndYear = showYearOverYearChange
+    const pointBySeriesAndYear = showYearOverYearIndexChange
         ? new Map(data.map(point => [`${point.series}|${point.x}`, point]))
         : null;
 
@@ -58,7 +61,7 @@ export function renderLineChart(selector, data, {
         .size(110)();
 
     const xDomain = d3.extent(data, d => d.x);
-    const breaks = BREAK_YEARS.filter(year => year >= xDomain[0] && year <= xDomain[1]);
+    const breaks = SERIES_BREAKS.filter(({ year }) => year >= xDomain[0] && year <= xDomain[1]);
 
     let selectedSeries = null;
     // A null selection means all groups; the same selection drives marks, summary text, and table rows.
@@ -116,7 +119,7 @@ export function renderLineChart(selector, data, {
         const axes = setupGridAndAxes(svg, x, y, dims, {
             xFmt: d3.format('d'),
             xTicks: dims.narrow ? 5 : Math.max(2, yearSpan + 1),
-            yFmt: yIsPercentage ? value => `${d3.format('.0f')(value)}%` : d3.format(',')
+            yFmt: yIsPercentage ? value => `${d3.format('.1f')(value)}%` : d3.format(',')
         });
 
         const lineGenerator = d3.line()
@@ -141,8 +144,8 @@ export function renderLineChart(selector, data, {
         breakLayer.selectAll('line')
             .data(breaks)
             .join('line')
-            .attr('x1', year => x(year))
-            .attr('x2', year => x(year))
+            .attr('x1', item => x(item.year))
+            .attr('x2', item => x(item.year))
             .attr('y1', 0)
             .attr('y2', height)
             .attr('stroke', BREAK_COLOR)
@@ -152,11 +155,11 @@ export function renderLineChart(selector, data, {
         breakLayer.selectAll('text')
             .data(breaks)
             .join('text')
-            .attr('x', year => x(year))
+            .attr('x', item => x(item.year))
             .attr('y', -10)
             .attr('text-anchor', 'middle')
             .attr('font-size', 14)
-            .text('Series break');
+            .text(item => item.label);
 
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), 'rotate(-90)');
@@ -239,18 +242,24 @@ export function renderLineChart(selector, data, {
                         attachTooltip(
                             dots,
                             d => {
+                                if (showYearOverYearIndexChange && d.x === xDomain[0] && d.tooltipCounts) {
+                                    return `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b>` +
+                                        `<br/>First Nations people hospitalisations in ${d.x}: <b>${formatInteger(d.tooltipCounts['First Nations people'])}</b>` +
+                                        `<br/>Non-Indigenous hospitalisations in ${d.x}: <b>${formatInteger(d.tooltipCounts['Non-Indigenous'])}</b>`;
+                                }
+
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
-                                    ? formatPercentChange(d.y, previousPoint.y)
+                                    ? formatIndexPointChange(d.y, previousPoint.y)
                                     : null;
-                                const pointChangeHtml = showYearOverYearChange
-                                    ? `<br/><span class="tooltip-change">Change from previous year: <b>${pointChange ?? 'unavailable'}</b></span>`
+                                const pointChangeHtml = showYearOverYearIndexChange
+                                    ? `<br/><span class="tooltip-change">Index change from previous year: <b>${pointChange ?? 'unavailable'}</b></span>`
                                     : '';
 
                                 const previousIndexHtml = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
-                                        ? `<br/>Population index (${d.previousYearIndex.year}): <b>${formatY(d.previousYearIndex.value)}</b>`
-                                        : '<br/>Previous year population index: unavailable'
+                                        ? `<br/>Previous population index (${d.previousYearIndex.year}): <b>${formatY(d.previousYearIndex.value)}</b>`
+                                        : '<br/>Previous population index: unavailable'
                                     : '';
 
                                 const currentCountsHtml = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined
@@ -266,18 +275,24 @@ export function renderLineChart(selector, data, {
                                 return `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${formatY(d.y)}</b>${previousIndexHtml}${pointChangeHtml}${currentCountsHtml}${previousCountsHtml}`;
                             },
                             d => {
+                                if (showYearOverYearIndexChange && d.x === xDomain[0] && d.tooltipCounts) {
+                                    return `${d.series}, ${xLabel} ${d.x}: First Nations people hospitalisations ` +
+                                        `${formatInteger(d.tooltipCounts['First Nations people'])}; Non-Indigenous hospitalisations ` +
+                                        `${formatInteger(d.tooltipCounts['Non-Indigenous'])}`;
+                                }
+
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
-                                    ? formatPercentChange(d.y, previousPoint.y)
+                                    ? formatIndexPointChange(d.y, previousPoint.y)
                                     : null;
-                                const pointChangeAria = showYearOverYearChange
-                                    ? `, change from previous year ${pointChange ?? 'unavailable'}`
+                                const pointChangeAria = showYearOverYearIndexChange
+                                    ? `, index change from previous year ${pointChange ?? 'unavailable'}`
                                     : '';
 
                                 const previousIndexAria = d.previousYearIndex !== undefined
                                     ? d.previousYearIndex
-                                        ? `, population index in ${d.previousYearIndex.year} ${formatY(d.previousYearIndex.value)}`
-                                        : ', previous year population index unavailable'
+                                        ? `, previous population index in ${d.previousYearIndex.year} ${formatY(d.previousYearIndex.value)}`
+                                        : ', previous population index unavailable'
                                     : '';
 
                                 const currentCountsAria = d.tooltipCounts && d.tooltipCounts[d.series] !== undefined

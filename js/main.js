@@ -13,7 +13,9 @@ const STATUS_COL = 'First Nations status';
 const STATUSES = ['First Nations people', 'Non-Indigenous'];
 
 // Round once before chart data is shared across scales, summaries, tooltips, and tables.
-const roundToThirdDecimal = value =>
+const roundToOneDecimal = value =>
+    Math.round((Number(value) + Number.EPSILON) * 10) / 10;
+const roundToThreeDecimals = value =>
     Math.round((Number(value) + Number.EPSILON) * 1000) / 1000;
 
 // Render an accessible alert message when a chart fails to load its data.
@@ -85,7 +87,7 @@ function renderWidePercentageChart(
                 STATUSES.map(status => ({
                     category: row[categoryColumn],
                     series: status,
-                    value: roundToThirdDecimal(row[status]),
+                    value: roundToOneDecimal(row[status]),
                     tooltipValue: countByKey.get(`${row[categoryColumn]}|${status}`)
                 }))
             );
@@ -237,7 +239,7 @@ Promise.all([
         const indexByStatusAndYear = new Map(
             indexRows.map(row => [
                 `${row[STATUS_COL]}|${+row['Calendar year']}`,
-                roundToThirdDecimal(row.Index)
+                roundToOneDecimal(row.Index)
             ])
         );
 
@@ -249,7 +251,7 @@ Promise.all([
             return {
                 series: row[STATUS_COL],
                 x: year,
-                y: roundToThirdDecimal(row.Index),
+                y: roundToOneDecimal(row.Index),
                 previousYearIndex: indexByStatusAndYear.has(previousIndexKey)
                     ? { year: previousYear, value: indexByStatusAndYear.get(previousIndexKey) }
                     : null,
@@ -264,7 +266,7 @@ Promise.all([
             xLabel: 'Calendar year',
             yLabel: 'Population index (2011 = 100%)',
             yIsPercentage: true,
-            showYearOverYearChange: true,
+            showYearOverYearIndexChange: true,
             colors: DEFAULT_COLORS,
             description: 'Line chart comparing the population index as a percentage of its 2011 baseline for First Nations people and Non-Indigenous people.'
         });
@@ -304,7 +306,7 @@ d3.csv('./data/chart6_counterparty.csv')
         const data = rows.map(row => ({
             category: row.Counterparty,
             series: row[STATUS_COL],
-            value: roundToThirdDecimal(row.Percentage),
+            value: roundToOneDecimal(row.Percentage),
             tooltipValue: +row['Sum(Hospitalisations)']
         }));
 
@@ -329,7 +331,7 @@ d3.csv('./data/chart7_bed_days_by_age.csv')
         const data = rows.map(row => ({
             category: row['Age group'],
             series: row[STATUS_COL],
-            value: roundToThirdDecimal(row['new column'])
+            value: roundToThreeDecimals(row['new column'])
         }));
 
         renderDumbbellChart('#chart7-bed-days', data, {

@@ -8,20 +8,18 @@ import {
     createBaseSvg,
     addAxisLabel,
     addLegend,
-    addPatterns,
     ensureTabStop,
     setDescription,
     createDataTable,
     motionDuration,
-    redrawOnResize,
-    toSafeId
+    redrawOnResize
 } from './shared.js';
 
 const STATUS_COL = 'First Nations status';
 const STATUSES = ['First Nations people', 'Non-Indigenous'];
 const AGE_ORDER = ['65+', '40-64', '26-39', '17-25', '8-16', '0-7'];
 const formatNumber = d3.format(',');
-const formatPercentage = value => `${d3.format('.3f')(value)}%`;
+const formatPercentage = value => `${d3.format('.1f')(value)}%`;
 
 // Extract parenthesized age ranges (e.g., "0-7 years (0-7)" -> "0-7") to match CSV categories.
 function normalizeAgeGroup(label) {
@@ -79,7 +77,6 @@ function renderPopulationPyramid(selector, data) {
     const categories = [...new Set(data.map(d => d.category))]
         .sort((a, b) => AGE_ORDER.indexOf(a) - AGE_ORDER.indexOf(b));
 
-    const patternPrefix = `pat-${toSafeId(selector)}`;
     const filters = { series: null, category: null };
 
     // Keep filters composable so a selected status and age group can be applied at the same time.
@@ -144,7 +141,7 @@ function renderPopulationPyramid(selector, data) {
         addAxisLabel(svg, 'Percentage', width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, 'Age group', -height / 2, -(margin.left - 16), 'rotate(-90)');
 
-        const { fill } = addPatterns(svg, patternPrefix, STATUSES, DEFAULT_COLORS);
+        const fill = d3.scaleOrdinal(STATUSES, DEFAULT_COLORS);
         addLegend(selector, STATUSES.map(status => ({
             label: status,
             draw: swatch => swatch.append('rect')
