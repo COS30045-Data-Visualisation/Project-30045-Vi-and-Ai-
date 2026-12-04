@@ -21,7 +21,7 @@ const STATUS_COL = 'First Nations status';
 const STATUSES = ['First Nations people', 'Non-Indigenous'];
 const AGE_ORDER = ['65+', '40-64', '26-39', '17-25', '8-16', '0-7'];
 const formatNumber = d3.format(',');
-const formatPercentage = value => `${d3.format('.3f')(value)}%`;
+const formatPercentage = value => `${d3.format('.1f')(value)}%`;
 
 // Extract parenthesized age ranges (e.g., "0-7 years (0-7)" -> "0-7") to match CSV categories.
 function normalizeAgeGroup(label) {

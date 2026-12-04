@@ -23,7 +23,7 @@ const formatInteger = value => value.toLocaleString();
 // Format whole-number counts with the viewer's locale for readable axes and tooltip values.
 const formatPercentChange = (current, previous) => {
     if (!Number.isFinite(current) || !Number.isFinite(previous) || previous === 0) return null;
-    return `${d3.format('+.2f')(((current - previous) / previous) * 100)}%`;
+    return `${d3.format('+.1f')(((current - previous) / previous) * 100)}%`;
 };
 
 // Group and format the input records, build the chart and its accessible table, then return filter controls.
@@ -38,7 +38,7 @@ export function renderLineChart(selector, data, {
 } = {}) {
     // Keep percentages and counts in their expected display units across every chart output.
     const formatY = yIsPercentage
-        ? value => `${d3.format('.3f')(value)}%`
+        ? value => `${d3.format('.1f')(value)}%`
         : formatInteger;
 
     const groups = Array.from(d3.group(data, d => d.series), ([key, values]) => ({
@@ -116,7 +116,7 @@ export function renderLineChart(selector, data, {
         const axes = setupGridAndAxes(svg, x, y, dims, {
             xFmt: d3.format('d'),
             xTicks: dims.narrow ? 5 : Math.max(2, yearSpan + 1),
-            yFmt: yIsPercentage ? value => `${d3.format('.0f')(value)}%` : d3.format(',')
+            yFmt: yIsPercentage ? value => `${d3.format('.1f')(value)}%` : d3.format(',')
         });
 
         const lineGenerator = d3.line()

@@ -29,11 +29,12 @@ export function renderBarChart(selector, data, {
 } = {}) {
     const categories = [...new Set(data.map(d => d.category))];
     const allSeries = [...new Set(data.map(d => d.series))];
+    const patternPrefix = `pat-${toSafeId(selector)}`;
     // Values are already percentages in the source; formatting adds the unit without rescaling them.
     const isPercentage = yLabel.toLowerCase() === 'percentage';
 
     const formatValue = v => isPercentage
-        ? `${v.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}%`
+        ? `${v.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
         : formatInteger(v);
 
     // Keep DOM order aligned with visual left-to-right order for predictable keyboard navigation.
@@ -42,7 +43,6 @@ export function renderBarChart(selector, data, {
         allSeries.indexOf(a.series) - allSeries.indexOf(b.series)
     );
 
-    const patternPrefix = `pat-${toSafeId(selector)}`;
     const filters = { series: null, category: null };
     // Stable keys let D3 update the same bar when filtering or resizing instead of replacing its DOM node.
     const markKey = d => `${d.category}-${d.series}`;
@@ -104,7 +104,7 @@ export function renderBarChart(selector, data, {
 
         const axes = setupGridAndAxes(svg, x0, y, dims, {
             rotate: dims.rotate,
-            yFmt: isPercentage ? v => `${d3.format('.2~f')(v)}%` : d3.format(',')
+            yFmt: isPercentage ? v => `${d3.format('.1f')(v)}%` : d3.format(',')
         });
 
         const barLayer = svg.append('g');
@@ -113,7 +113,6 @@ export function renderBarChart(selector, data, {
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), 'rotate(-90)');
 
-        // Pair series colors with patterns so status remains identifiable without color alone.
         const { fill } = addPatterns(svg, patternPrefix, allSeries, colors);
         addLegend(selector, allSeries.map(name => ({
             label: name,

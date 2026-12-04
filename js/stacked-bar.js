@@ -20,7 +20,7 @@ const STATUS_COLUMN = 'First Nations status';
 const STATUSES = ['First Nations people', 'Non-Indigenous'];
 const STACK_COLORS = ['#2A7B88', '#B84A39', '#6A4C93'];
 const formatNumber = d3.format(',');
-const formatPercentage = value => `${d3.format('.3f')(value)}%`;
+const formatPercentage = value => `${d3.format('.1f')(value)}%`;
 
 // Log the load failure and show an accessible alert in place of the unavailable chart.
 function showLoadError(selector, error) {
@@ -80,7 +80,6 @@ export function loadAndRenderStackedBar(selector) {
 // Convert each status row into cumulative segments, then expose rendering and filtering controls.
 function renderStackedBar(selector, categories, rows) {
     const patternPrefix = `pat-${toSafeId(selector)}`;
-
     // Normalize each status row so segments sum cleanly to 100%.
     const segments = rows.flatMap(row => {
         let cursor = 0;
