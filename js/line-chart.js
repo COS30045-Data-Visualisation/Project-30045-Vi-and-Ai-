@@ -242,6 +242,12 @@ export function renderLineChart(selector, data, {
                         attachTooltip(
                             dots,
                             d => {
+                                if (showYearOverYearIndexChange && d.x === xDomain[0] && d.tooltipCounts) {
+                                    return `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b>` +
+                                        `<br/>First Nations people hospitalisations in ${d.x}: <b>${formatInteger(d.tooltipCounts['First Nations people'])}</b>` +
+                                        `<br/>Non-Indigenous hospitalisations in ${d.x}: <b>${formatInteger(d.tooltipCounts['Non-Indigenous'])}</b>`;
+                                }
+
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
                                     ? formatIndexPointChange(d.y, previousPoint.y)
@@ -269,6 +275,12 @@ export function renderLineChart(selector, data, {
                                 return `<strong>${d.series}</strong><br/>${xLabel}: <b>${d.x}</b><br/>${yLabel}: <b>${formatY(d.y)}</b>${previousIndexHtml}${pointChangeHtml}${currentCountsHtml}${previousCountsHtml}`;
                             },
                             d => {
+                                if (showYearOverYearIndexChange && d.x === xDomain[0] && d.tooltipCounts) {
+                                    return `${d.series}, ${xLabel} ${d.x}: First Nations people hospitalisations ` +
+                                        `${formatInteger(d.tooltipCounts['First Nations people'])}; Non-Indigenous hospitalisations ` +
+                                        `${formatInteger(d.tooltipCounts['Non-Indigenous'])}`;
+                                }
+
                                 const previousPoint = pointBySeriesAndYear?.get(`${d.series}|${d.x - 1}`);
                                 const pointChange = previousPoint
                                     ? formatIndexPointChange(d.y, previousPoint.y)
