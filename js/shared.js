@@ -276,38 +276,6 @@ export function addLegend(selector, items) {
     });
 }
 
-// Register SVG patterns and return a fill(name) lookup helper.
-export function addPatterns(g, prefix, names, colors) {
-    const patternSize = 48;
-    const linePaths = [
-        'M-12,12 l24,-24 M0,48 l48,-48 M36,60 l24,-24',
-        'M-12,36 l24,24 M0,0 l48,48 M36,-12 l24,24',
-        'M0,8 h48 M0,24 h48 M0,40 h48'
-    ];
-    const defs = d3.select(g.node().ownerSVGElement).append('defs');
-
-    names.forEach((name, i) => {
-        const pattern = defs.append('pattern')
-            .attr('id', `${prefix}-${i}`)
-            .attr('width', patternSize)
-            .attr('height', patternSize)
-            .attr('patternUnits', 'userSpaceOnUse');
-
-        pattern.append('rect')
-            .attr('width', patternSize)
-            .attr('height', patternSize)
-            .attr('fill', colors[i % colors.length]);
-        pattern.append('path')
-            .attr('d', linePaths[i % linePaths.length])
-            .attr('fill', 'none')
-            .attr('stroke', '#fff')
-            .attr('stroke-width', 3)
-            .attr('stroke-opacity', 0.8);
-    });
-
-    return { fill: name => `url(#${prefix}-${names.indexOf(name)})` };
-}
-
 // Wrap long x-axis labels onto multiple lines, centred under each tick.
 export function wrapTickLabels(axisGroup, maxWidth) {
     axisGroup.selectAll('.tick text').each(function () {

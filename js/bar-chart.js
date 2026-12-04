@@ -9,13 +9,11 @@ import {
     addAxisLabel,
     setupGridAndAxes,
     addLegend,
-    addPatterns,
     ensureTabStop,
     setDescription,
     createDataTable,
     motionDuration,
-    redrawOnResize,
-    toSafeId
+    redrawOnResize
 } from './shared.js';
 
 const formatInteger = v => v.toLocaleString();
@@ -29,7 +27,6 @@ export function renderBarChart(selector, data, {
 } = {}) {
     const categories = [...new Set(data.map(d => d.category))];
     const allSeries = [...new Set(data.map(d => d.series))];
-    const patternPrefix = `pat-${toSafeId(selector)}`;
     // Values are already percentages in the source; formatting adds the unit without rescaling them.
     const isPercentage = yLabel.toLowerCase() === 'percentage';
 
@@ -113,7 +110,7 @@ export function renderBarChart(selector, data, {
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), 'rotate(-90)');
 
-        const { fill } = addPatterns(svg, patternPrefix, allSeries, colors);
+        const fill = d3.scaleOrdinal(allSeries, colors);
         addLegend(selector, allSeries.map(name => ({
             label: name,
             draw: swatch => swatch.append('rect')

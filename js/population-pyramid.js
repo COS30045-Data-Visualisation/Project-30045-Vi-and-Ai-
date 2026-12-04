@@ -8,13 +8,11 @@ import {
     createBaseSvg,
     addAxisLabel,
     addLegend,
-    addPatterns,
     ensureTabStop,
     setDescription,
     createDataTable,
     motionDuration,
-    redrawOnResize,
-    toSafeId
+    redrawOnResize
 } from './shared.js';
 
 const STATUS_COL = 'First Nations status';
@@ -79,7 +77,6 @@ function renderPopulationPyramid(selector, data) {
     const categories = [...new Set(data.map(d => d.category))]
         .sort((a, b) => AGE_ORDER.indexOf(a) - AGE_ORDER.indexOf(b));
 
-    const patternPrefix = `pat-${toSafeId(selector)}`;
     const filters = { series: null, category: null };
 
     // Keep filters composable so a selected status and age group can be applied at the same time.
@@ -144,7 +141,7 @@ function renderPopulationPyramid(selector, data) {
         addAxisLabel(svg, 'Percentage', width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, 'Age group', -height / 2, -(margin.left - 16), 'rotate(-90)');
 
-        const { fill } = addPatterns(svg, patternPrefix, STATUSES, DEFAULT_COLORS);
+        const fill = d3.scaleOrdinal(STATUSES, DEFAULT_COLORS);
         addLegend(selector, STATUSES.map(status => ({
             label: status,
             draw: swatch => swatch.append('rect')
