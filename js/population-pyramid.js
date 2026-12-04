@@ -76,6 +76,7 @@ export function loadAndRenderPopulationPyramid(selector) {
 function renderPopulationPyramid(selector, data) {
     const categories = [...new Set(data.map(d => d.category))]
         .sort((a, b) => AGE_ORDER.indexOf(a) - AGE_ORDER.indexOf(b));
+    const maxValue = d3.max(data, d => d.value) || 1;
 
     const filters = { series: null, category: null };
 
@@ -164,7 +165,6 @@ function renderPopulationPyramid(selector, data) {
                 !filters.category || category === filters.category
             );
 
-            const maxValue = d3.max(shown, d => d.value) || 1;
             // A symmetric domain gives both statuses the same visual scale on either side of the center line.
             // Leave ~80px at each end so the outside value labels never reach the age-group labels.
             const half = width / 2;
