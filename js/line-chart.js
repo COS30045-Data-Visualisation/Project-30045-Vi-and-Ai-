@@ -17,7 +17,10 @@ import {
 } from './shared.js';
 
 const SYMBOLS = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
-const BREAK_YEARS = [2012.5, 2017.5];
+const SERIES_BREAKS = [
+    { year: 2012.5, label: 'July 2012' },
+    { year: 2017 + 5 / 12, label: 'June 2017' }
+];
 const BREAK_COLOR = '#444';
 const formatInteger = value => value.toLocaleString();
 // Format whole-number counts with the viewer's locale for readable axes and tooltip values.
@@ -58,7 +61,7 @@ export function renderLineChart(selector, data, {
         .size(110)();
 
     const xDomain = d3.extent(data, d => d.x);
-    const breaks = BREAK_YEARS.filter(year => year >= xDomain[0] && year <= xDomain[1]);
+    const breaks = SERIES_BREAKS.filter(({ year }) => year >= xDomain[0] && year <= xDomain[1]);
 
     let selectedSeries = null;
     // A null selection means all groups; the same selection drives marks, summary text, and table rows.
@@ -141,8 +144,8 @@ export function renderLineChart(selector, data, {
         breakLayer.selectAll('line')
             .data(breaks)
             .join('line')
-            .attr('x1', year => x(year))
-            .attr('x2', year => x(year))
+            .attr('x1', item => x(item.year))
+            .attr('x2', item => x(item.year))
             .attr('y1', 0)
             .attr('y2', height)
             .attr('stroke', BREAK_COLOR)
@@ -152,11 +155,11 @@ export function renderLineChart(selector, data, {
         breakLayer.selectAll('text')
             .data(breaks)
             .join('text')
-            .attr('x', year => x(year))
+            .attr('x', item => x(item.year))
             .attr('y', -10)
             .attr('text-anchor', 'middle')
             .attr('font-size', 14)
-            .text('Series break');
+            .text(item => item.label);
 
         addAxisLabel(svg, xLabel, width / 2, height + margin.bottom - 10);
         addAxisLabel(svg, yLabel, -height / 2, -(margin.left - 16), 'rotate(-90)');
