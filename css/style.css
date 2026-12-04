@@ -732,7 +732,8 @@ body {
     list-style-position: inside;
 }
 
-.chart-table-wrap summary:hover {
+.chart-table-wrap summary:hover,
+.chart-table-wrap summary:focus-visible {
     background-color: #f3ece4;
 }
 
@@ -783,6 +784,13 @@ body {
 
 .chart-table tbody tr:hover {
     background-color: #f3ece4;
+}
+
+.chart-table tbody tr:focus-visible,
+.chart-table tbody tr:focus-visible:nth-child(even) {
+    background-color: #f3ece4;
+    outline: 3px solid #a65338;
+    outline-offset: -3px;
 }
 
 /* Numeric columns: right-aligned, equal-width digits */
