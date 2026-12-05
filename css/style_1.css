@@ -1653,3 +1653,14 @@ summary:focus-visible {
         font-size: 12px;
     }
 }
+
+
+.chart-tooltip .tooltip-change {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: #ffe082;
+    color: #111;
+    font-weight: bold;
+}
