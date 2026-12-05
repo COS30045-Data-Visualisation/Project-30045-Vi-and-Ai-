@@ -218,22 +218,16 @@ d3.csv('./data/chart1_national_trend.csv')
         showError('#chart1-national-trend', 'national trend chart');
     });
 
-// Chart 2: Population index (2011 = 100%) with previous-year values and counts in tooltips.
-Promise.all([
-    d3.csv('./data/chart2_population_index.csv'),
-    d3.csv('./data/FirstNationsstatusoveryear.csv')
-])
-    .then(([indexRows, countRows]) => {
-        const countsByYear = new Map(
-            countRows.map(row => [
-                +row['Calendar year'],
-                {
-                    'First Nations people': +row['First Nations people'],
-                    'Non-Indigenous': +row['Non-Indigenous']
-                }
-            ])
-        );
-        // Include status in the key so previous-year index values never cross population groups.
+// Chart 2: Population index (2011 = 100%) with raw counts from the same source in tooltips.
+d3.csv('./data/chart2_population_index.csv')
+    .then(indexRows => {
+        const countsByYear = new Map();
+        indexRows.forEach(row => {
+            const year = +row['Calendar year'];
+            if (!countsByYear.has(year)) countsByYear.set(year, {});
+            countsByYear.get(year)[row[STATUS_COL]] = +row['Sum(Hospitalisations)'];
+        });
+
         const indexByStatusAndYear = new Map(
             indexRows.map(row => [
                 `${row[STATUS_COL]}|${+row['Calendar year']}`,
@@ -244,7 +238,6 @@ Promise.all([
         const data = indexRows.map(row => {
             const year = +row['Calendar year'];
             const previousYear = year - 1;
-            // The status-and-year lookup prevents a previous-year value from being borrowed from the other series.
             const previousIndexKey = `${row[STATUS_COL]}|${previousYear}`;
             return {
                 series: row[STATUS_COL],
