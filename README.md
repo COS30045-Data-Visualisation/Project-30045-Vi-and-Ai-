@@ -4,8 +4,8 @@ An interactive data story about hospitalised road crash injuries in Australia, 2
 comparing First Nations and Non-Indigenous patients. Built for COS30045 Data Visualisation
 (Swinburne University of Technology).
 
-**Live site:** [Mercury URL]
-**Design Book:** [link or "submitted as PDF on Canvas"]
+**Live site:** https://mercury.swin.edu.au/cos30045/s106391519/Project-30045-Vi-and-Ai-/
+**Design Book:** submitted as PDF on Canvas
 
 ## Team
 The Brain Cell: Trần Hồng Vy Ái, Hứa Triều Vĩ
