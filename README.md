@@ -38,7 +38,7 @@ knime/                  # KNIME workflow (.knwf)          [if included]
 ## Data
 - **Source:** Bureau of Infrastructure and Transport Research Economics (BITRE), *Hospitalised Injury*
   data (2023), compiled from Australian Institute of Health and Welfare hospital data, 2011–2021.
-  [link to the BITRE page]
+[  \[link to the BITRE page\]](https://www.bitre.gov.au/resource/road-safety/hospitalised-injury)
 - **Processing:** the CSV files in `data/` were produced in KNIME from the raw sheets of the BITRE
   workbooks. The workflow (`[team name].knwf`) contains the source data and every step.
 - **Measure:** Hospitalisations (admissions, excluding in-hospital deaths where recorded).
@@ -52,9 +52,15 @@ knime/                  # KNIME workflow (.knwf)          [if included]
 - Bed-day counting rules changed before and from 2015–16; Chart 7 compares groups, not years.
 
 ## Accessibility
-[List only what is implemented and tested, for example: chart descriptions for screen readers,
-keyboard focus and tooltips, reduced-motion support. Results of the automated, keyboard and
-screen reader tests are in Section 6 of the Design Book.]
+- Skip link to move directly to the main content.
+- Screen-reader descriptions and labels for all seven charts.
+- Keyboard-accessible chart marks with roving focus, arrow-key and Tab navigation, visible focus
+  rings, and Escape to dismiss tooltips.
+- Accessible tooltips that expose chart values and collapsible data tables for every chart.
+- Keyboard-accessible chart jump navigation and filter controls.
+- Live filter status updates and reduced-motion support.
+
+Results of the automated, keyboard and screen reader tests are in Section 6 of the Design Book.
 
 ## Credits
 D3.js (https://d3js.org) · Lato font (Google Fonts) · BITRE and AIHW for the data.
