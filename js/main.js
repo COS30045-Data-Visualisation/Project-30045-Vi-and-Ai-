@@ -115,7 +115,7 @@ function upgradeSelectsToPills(filterContainerSelector) {
     const selects = Array.from(container.querySelectorAll('select'));
     if (!selects.length) return;
 
-    // Xóa cụm pill cũ nếu có (tránh nhân đôi khi re-render)
+    // Remove any existing pill group, if present (prevent duplication during re-render)
     container.querySelectorAll('.chart-filters').forEach(el => el.remove());
 
     const filterRow = document.createElement('div');
@@ -125,7 +125,7 @@ function upgradeSelectsToPills(filterContainerSelector) {
         const group = document.createElement('div');
         group.className = 'filter-group';
 
-        // Tìm nhãn chữ đứng cạnh <select> (hỗ trợ cả <label for="..."> lẫn text node)
+        // Find the text label beside <select> (supports both <label for="..."> and text nodes)
         const labelEl = select.id
             ? container.querySelector(`label[for="${select.id}"]`)
             : null;
@@ -148,12 +148,12 @@ function upgradeSelectsToPills(filterContainerSelector) {
         title.textContent = `${cleanLabel}:`;
 
         const pillTrack = document.createElement('div');
-        // Bộ lọc đầu tiên (Status) dùng tông tối, bộ lọc thứ hai (Age group) dùng tông cam ấm
+        // The first filter (Status) uses a dark tone; the second filter (Age group) uses a warm orange tone
         pillTrack.className = `filter-pills ${index === 0 ? 'filter-pills--dark' : 'filter-pills--warm'}`;
         pillTrack.setAttribute('role', 'group');
         pillTrack.setAttribute('aria-label', cleanLabel);
 
-        // Cập nhật trạng thái active cho các nút pill theo select.value hiện tại
+        // Update the active state of the pill buttons based on the current select.value
         const syncPills = () => {
             pillTrack.querySelectorAll('.filter-pill').forEach(btn => {
                 const active = btn.dataset.value === select.value;
@@ -162,7 +162,7 @@ function upgradeSelectsToPills(filterContainerSelector) {
             });
         };
 
-        // Tạo 1 nút pill cho mỗi <option> trong <select>
+        // Create one pill button for each <option> in the <select>
         Array.from(select.options).forEach(opt => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -181,10 +181,10 @@ function upgradeSelectsToPills(filterContainerSelector) {
             pillTrack.appendChild(btn);
         });
 
-        // Nếu có code nào đổi select.value từ bên ngoài thì pill cũng cập nhật theo
+        // If external code changes select.value, keep the pills in sync
         select.addEventListener('change', syncPills);
 
-        // Ẩn dropdown gốc nhưng giữ lại trong DOM
+        // Hide the original dropdown while keeping it in the DOM
         select.style.display = 'none';
 
         group.appendChild(title);

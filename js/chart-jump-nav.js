@@ -16,7 +16,7 @@ const closeMenu = () => { menu.hidden = true;  btn.setAttribute('aria-expanded',
 
 btn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
 
-// Hover chỉ mở cho thiết bị có chuột; bấm hoặc chạm vẫn là cách chính
+// Hover only opens it on devices with a mouse; click or touch remains the primary way
 const canHover = window.matchMedia('(hover: hover)');
 jump.addEventListener('mouseenter', () => { if (canHover.matches) openMenu(); });
 jump.addEventListener('mouseleave', () => {
@@ -32,7 +32,7 @@ jump.addEventListener('focusout', (e) => {
   if (!jump.contains(e.relatedTarget)) closeMenu();
 });
 
-// Đánh dấu chart đang xem
+// Mark the chart currently being viewed
 const links = [...menu.querySelectorAll('a')];
 const linkById = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
 const observer = new IntersectionObserver((entries) => {
